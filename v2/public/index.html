@@ -165,6 +165,36 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .chip-denom{font-size:6px}
  .player-hands{width:46px;height:14px}
 }
+
+/* Deep blue casino felt */
+.table{background:radial-gradient(ellipse at 50% 42%,#27618c 0,#17496f 48%,#0b2b49 100%);box-shadow:inset 0 0 0 3px #a8c8dd,inset 0 0 0 7px #182f49,inset 0 0 75px #06192d,0 22px 45px #0009;border-color:#263e59}
+.table:before{border-color:#d6e8f366}
+.table:after{color:#d7e8f377}
+.table-wrap .seat{width:clamp(88px,9%,112px);min-height:64px;padding:5px 5px 4px;border-radius:12px;background:linear-gradient(145deg,#101d2cf0,#0a1422f5);border-color:#9bbbd088;box-shadow:0 6px 16px #0009,0 0 0 2px #07172988}
+.table-wrap .avatar{width:25px;height:25px;flex-basis:25px;font-size:12px}
+.table-wrap .seat-name{font-size:10px;line-height:1.1;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.table-wrap .stack{font-size:10px;margin-top:2px}
+.table-wrap .seat-meta{font-size:7px;letter-spacing:.08em}
+.table-wrap .cards{min-height:30px;gap:3px}
+.table-wrap .cards .card{width:23px;height:32px;font-size:11px}
+.table-wrap .player-hands{width:40px;height:12px;margin:1px auto -2px}
+.table-wrap .seat .chip-stack{display:none}
+.table-wrap .felt-stack{position:absolute;z-index:2;transform:translate(-50%,-50%);height:34px;min-width:52px;padding:3px 6px;border-radius:9px;background:#071b2a88;border:1px solid #a9c8dd44;box-shadow:0 4px 10px #0006;pointer-events:none}
+.table-wrap .felt-stack .stack-chip{width:17px;height:7px}
+.table-wrap .felt-stack .chip-denom{font-size:7px;color:#f5fbff}
+.table-wrap .center{z-index:3}
+.table-wrap .pot-chips{min-height:32px}
+@media(max-width:700px){
+ .table-wrap .seat{width:clamp(76px,21%,94px);min-height:57px;padding:4px 3px;border-radius:10px}
+ .table-wrap .avatar{width:21px;height:21px;flex-basis:21px;font-size:10px}
+ .table-wrap .seat-name{font-size:8px;max-width:64px}
+ .table-wrap .stack{font-size:9px}
+ .table-wrap .seat-meta{font-size:6px}
+ .table-wrap .cards .card{width:19px;height:27px;font-size:9px}
+ .table-wrap .felt-stack{min-width:42px;height:28px;padding:2px 4px}
+ .table-wrap .felt-stack .stack-chip{width:14px;height:6px}
+ .table-wrap .felt-stack .chip-denom{font-size:6px}
+}
 </style>
 </head>
 <body>
@@ -238,16 +268,36 @@ let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled
 const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
-const soundSamples={
- deal:new Audio("https://sfxmint.com/dl/card-deal-slide-02.mp3"),
- slide:new Audio("https://sfxmint.com/dl/card-deal-slide-01.mp3"),
- chips:new Audio("https://bigsoundbank.com/UPLOAD/mp3/0942.mp3")
-};
-Object.values(soundSamples).forEach(a=>{a.preload="auto";a.volume=.82});
+function noiseBuffer(duration){
+ const ctx=audioCtx;if(!ctx)return null;
+ const n=Math.max(1,Math.floor(ctx.sampleRate*duration)),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ return b;
+}
+function tone(freq,duration,volume,type="sine",when=0){
+ const ctx=audioCtx;if(!ctx)return;
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;
+ o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01);
+}
+function noise(duration,volume,filterType,frequency,when=0){
+ const ctx=audioCtx;if(!ctx)return;
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime+when,b=noiseBuffer(duration);
+ if(!b)return;src.buffer=b;filter.type=filterType;filter.frequency.value=frequency;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start(t);src.stop(t+duration+.01);
+}
 function playSample(name,volume=.82,rate=1){
- if(!soundEnabled)return;
- const source=soundSamples[name];if(!source)return;
- try{const a=source.cloneNode();a.volume=volume;a.playbackRate=rate;a.preservesPitch=true;a.play().catch(()=>{});}catch{}
+ if(!soundEnabled||!audioCtx)return;
+ const v=Math.max(.1,Math.min(1,volume));
+ if(name==="deal"||name==="slide"){
+  noise(.13,.16*v,"bandpass",1800,0);noise(.075,.10*v,"highpass",4300,.045);
+  tone(720,.045,.025*v,"triangle",.012);
+  if(name==="deal"){noise(.10,.12*v,"bandpass",1050,.105);tone(410,.055,.022*v,"triangle",.11)}
+ }else if(name==="chips"){
+  [0,.035,.071,.11].forEach((t,i)=>{tone(1250-i*145,.045,(.07-i*.012)*v,"triangle",t);noise(.035,.045*v,"highpass",3200,t)});
+  tone(190,.11,.055*v,"sine",.025);
+ }
 }
 function playCardSound(){playSample("slide",.9,.98)}
 function playChipSound(action){
@@ -311,14 +361,16 @@ function makeSeat(p){
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
- const chips=document.createElement("div");chips.className="stack-visual";seat.append(chips);
+ const chips=document.createElement("div");chips.className="stack-visual felt-stack";chips.dataset.playerId=p.id;document.querySelector(".table").append(chips);
  const cards=document.createElement("div");cards.className="cards";seat.append(cards);
  const hands=document.createElement("div");hands.innerHTML="<svg class=\"player-hands\" viewBox=\"0 0 100 30\" aria-hidden=\"true\"><path d=\"M4 23 Q10 13 22 13 L34 14 Q39 7 43 9 Q46 10 43 16 L53 8 Q57 5 60 8 Q62 10 58 15 L67 10 Q72 8 74 12 Q75 15 69 19 L80 17 Q86 17 85 22 Q83 27 68 27 L22 28 Q10 29 4 23Z\"/><path class=\"cuff\" d=\"M3 19 Q10 12 18 13 L24 25 Q14 31 5 25Z\"/></svg>";seat.append(hands.firstElementChild);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
- const [line,stack,meta,bet,stackVisual,cards]=seat.children;
+ const [line,stack,meta,bet,cards]=seat.children;
+ const stackVisual=document.querySelector('.felt-stack[data-player-id="'+CSS.escape(p.id)+'"]');
+ if(stackVisual){const pos=[[50,19],[70,23],[82,40],[82,63],[70,78],[50,82],[30,78],[18,63],[18,40]][((Number(p.seat)||0)%9+9)%9];stackVisual.style.left=pos[0]+"%";stackVisual.style.top=pos[1]+"%";}
  const [avatar,name,dealer]=line.children;
  avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
@@ -340,6 +392,7 @@ function updateSeat(seat,p,state,isNewHand){
  else if(cards.childElementCount)cards.replaceChildren();
 }
 function render(state){
+ const activeIds=new Set((state.players||[]).map(p=>p.id));document.querySelectorAll(".felt-stack").forEach(n=>{if(!activeIds.has(n.dataset.playerId))n.remove()});
  const previousHand=lastState&&lastState.hand;
  const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
  syncTableSounds(state);
