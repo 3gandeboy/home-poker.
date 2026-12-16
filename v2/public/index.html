@@ -350,6 +350,22 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 
 .room-head-bottom{margin:18px 2px 8px;padding:14px 16px;border:1px solid #ffffff18;border-radius:14px;background:linear-gradient(145deg,#17231cdd,#101713dd)}
 @media(max-width:600px){.room-head-bottom{margin:12px 0 8px;padding:11px;gap:8px}.room-head-bottom .room-code{font-size:20px}.room-head-bottom button{font-size:10px;padding:9px 10px}}
+/* Compact player cards: nickname and chip stack only */
+.table-wrap .avatar{display:none!important}
+.table-wrap .playerline{justify-content:center;gap:5px}
+.table-wrap .seat{min-height:54px;padding:6px 5px}
+.table-wrap .seat-name{max-width:100%;font-size:11px}
+.action-feed{margin:0 auto 14px;max-width:760px;padding:11px 14px;border:1px solid #6f8da755;border-radius:13px;background:linear-gradient(145deg,#101d2b,#0a1420);box-shadow:0 8px 22px #0005}
+.action-feed-title{font-size:9px;letter-spacing:.16em;font-weight:900;color:#a9bfd1;margin-bottom:7px}
+.action-feed-list{display:flex;flex-direction:column;gap:5px;max-height:138px;overflow:auto}
+.action-row{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border-radius:8px;background:#ffffff08;font-size:11px}
+.action-player{font-weight:850;color:#f2f4f7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+.action-verb{font-weight:900;color:#d9c18a}
+.action-detail{margin-left:auto;color:#b9c9d5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.action-street{font-size:8px;color:#8298aa;letter-spacing:.08em}
+.action-empty{font-size:10px;color:#91a5b5;padding:4px}
+.room-head-bottom{margin-top:14px;padding:12px 14px;border:1px solid #6f8da744;border-radius:14px;background:#0d1722}
+@media(max-width:700px){.action-feed{margin:0 4px 12px;padding:9px}.action-row{font-size:10px}.table-wrap .seat{min-height:48px}.table-wrap .seat-name{font-size:9px}}
 </style>
 </head>
 <body>
@@ -384,9 +400,9 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
       </div>
       <div class="seats" id="seats"></div>
     </div>
-    <div class="room-head room-head-bottom">
-      <div><div class="section-title">ПРИВАТНЫЙ СТОЛ · КОД ПОДКЛЮЧЕНИЯ</div><div class="room-code" id="codeLabel">------</div></div>
-      <div style="display:flex;gap:8px;align-items:center"><button class="secondary" id="soundToggle" aria-pressed="false">♫ ЗВУК ВЫКЛ</button><button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button></div>
+    <div class="action-feed" id="actionFeed" aria-live="polite">
+      <div class="action-feed-title">ДЕЙСТВИЯ ИГРОКОВ</div>
+      <div class="action-feed-list" id="actionFeedList"><div class="action-empty">Действий пока нет</div></div>
     </div>
     <div class="panel" style="margin-top:16px">
       <div class="section-title">УПРАВЛЕНИЕ ИГРОЙ</div>
@@ -394,11 +410,11 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
       <div class="game-controls hidden" id="playerActions">
         <button class="danger" id="fold">ФОЛД</button>
         <button class="secondary" id="checkCall">ЧЕК</button>
-        <button class="gold" id="raiseToggle">ПОВЫСИТЬ</button>
+        <button class="gold" id="raiseToggle">РЕЙЗ</button>
         <button class="gold" id="allin">ALL-IN</button>
       </div>
       <div class="raise-panel hidden" id="raiseField">
-        <div class="raise-head"><span>РАЗМЕР ПОВЫШЕНИЯ</span><strong id="raisePreview">—</strong></div>
+        <div class="raise-head"><span>РАЗМЕР РЕЙЗА</span><strong id="raisePreview">—</strong></div>
         <div class="raise-presets">
           <button type="button" class="secondary" data-raise-preset="min">МИН.</button>
           <button type="button" class="secondary" data-raise-preset="half">½ БАНКА</button>
@@ -407,9 +423,13 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
         </div>
         <input id="raiseSlider" type="range" min="1" max="1000" value="40">
         <div class="raise-edit"><input id="raiseAmount" type="number" min="1" value="40" inputmode="numeric"><span id="raiseLimits">Мин. — · Макс. —</span></div>
-        <button class="primary" id="raise" type="button">ПОДТВЕРДИТЬ ПОВЫШЕНИЕ</button>
+        <button class="primary" id="raise" type="button">ПОДТВЕРДИТЬ РЕЙЗ</button>
       </div>
       <div class="hint">Фишки виртуальные. Карты и действия обрабатываются сервером.</div>
+    </div>
+    <div class="room-head room-head-bottom">
+      <div><div class="section-title">ПРИВАТНЫЙ СТОЛ · КОД ПОДКЛЮЧЕНИЯ</div><div class="room-code" id="codeLabel">------</div></div>
+      <div style="display:flex;gap:8px;align-items:center"><button class="secondary" id="soundToggle" aria-pressed="false">♫ ЗВУК ВЫКЛ</button><button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button></div>
     </div>
   </section>
 </main>
@@ -516,11 +536,9 @@ function syncCardRow(container,cards,back=false,animate=false){
 function makeSeat(p){
  const seat=document.createElement("div");seat.className="seat";seat.dataset.playerId=p.id;
  const line=document.createElement("div");line.className="playerline";
- const avatar=document.createElement("span");avatar.className="avatar";
  const name=document.createElement("div");name.className="seat-name";
  const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";dealer.hidden=true;
- avatar.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M17 56V31a4 4 0 0 1 4-4h5v25h-5a4 4 0 0 0-4 4Z" fill="#806b50" stroke="#d7bd88" stroke-width="2"/><path d="M23 51h35v7H23z" fill="#806b50" stroke="#d7bd88" stroke-width="2"/><path d="M27 58v7m27-7v7" stroke="#d7bd88" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="17" r="9" fill="#e2b995" stroke="#f4d8bd" stroke-width="1.5"/><path d="M30 16c1-10 18-13 20 1-4-3-7-5-11-5-3 3-5 4-9 4Z" fill="#342b27"/><path d="M28 48c0-12 5-19 12-19s13 7 13 19v4H28z" fill="#315b82" stroke="#8eb4d4" stroke-width="2"/><path d="M31 34l-8 9m26-9 8 9" stroke="#e2b995" stroke-width="5" stroke-linecap="round"/><path d="M35 51v5m11-5v5" stroke="#d7bd88" stroke-width="2"/></svg>';
- line.append(avatar,name,dealer);seat.append(line);
+ line.append(name,dealer);seat.append(line);
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
@@ -530,7 +548,7 @@ function makeSeat(p){
 function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
  const [line,stack,meta,bet,cards]=seat.children;
- const [avatar,name,dealer]=line.children;
+ const [name,dealer]=line.children;
 
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
@@ -550,12 +568,30 @@ function updateSeat(seat,p,state,isNewHand){
  else if(state.hand&&state.hand.status==="playing"&&!p.folded)syncCardRow(cards,[null,null],true,isNewHand);
  else if(cards.childElementCount)cards.replaceChildren();
 }
+function renderActionHistory(hand,players){
+ const list=$("actionFeedList");if(!list)return;
+ const history=hand&&Array.isArray(hand.actionHistory)?hand.actionHistory:[];
+ if(!history.length){list.innerHTML='<div class="action-empty">Действий пока нет</div>';return}
+ const labels={fold:"ПАС",check:"ЧЕК",call:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",all_in:"ALL-IN"};
+ const rows=history.slice(-14).reverse().map(item=>{
+  const player=players.find(p=>p.id===item.playerId);
+  const row=document.createElement("div");row.className="action-row";
+  const who=document.createElement("span");who.className="action-player";who.textContent=player?player.name:"Игрок";
+  const verb=document.createElement("span");verb.className="action-verb";verb.textContent=labels[item.action]||String(item.action||"ДЕЙСТВИЕ").toUpperCase();
+  const street=document.createElement("span");street.className="action-street";street.textContent=String(item.street||"").toUpperCase();
+  row.append(who,verb,street);
+  if(Number(item.amount)>0){const detail=document.createElement("span");detail.className="action-detail";detail.textContent=Number(item.amount).toLocaleString("ru-RU");row.append(detail)}
+  return row;
+ });
+ list.replaceChildren(...rows);
+}
 function render(state){
  if(typeof state.isHost==="boolean")isHost=state.isHost;
  $("hostActions").classList.toggle("hidden",!isHost||Boolean(state.hand&&state.hand.status==="playing"));
  const previousHand=lastState&&lastState.hand;
  const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
  syncTableSounds(state);
+ renderActionHistory(state.hand,state.players);
  lastState=state;
  const seats=$("seats"), existing=new Map([...seats.children].map(n=>[n.dataset.playerId,n]));
  const ordered=[];
