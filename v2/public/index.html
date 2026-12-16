@@ -734,11 +734,6 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opaci
 main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 12px 22px}
 .top{display:none!important}
 #game{position:relative;min-height:100svh;padding:0 0 12px}
-.club-topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:5px 3px 0}
-.club-tools{display:flex;gap:7px;align-items:center}
-.tool-tile{width:39px;height:39px;display:grid;place-items:center;border-radius:10px;border:1px solid #86745a88;background:linear-gradient(145deg,#30271f,#100e0c);box-shadow:0 3px 0 #050403, inset 0 1px #ffffff25,0 5px 12px #0009;color:#f8eedc;font-size:19px;font-weight:900;text-shadow:0 2px 3px #000}
-.hamburger{width:17px;height:13px;border-top:2px solid #fff;border-bottom:2px solid #fff;position:relative}.hamburger:after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid #fff}
-.deck-icon{font-size:23px}.mode-2d{font-size:13px}.pig-icon{font-size:23px}.scroll-icon{font-size:20px}.dice-icon{position:relative}.dice-icon b{position:absolute;right:-5px;top:-6px;background:#d3312e;color:white;border:1px solid #ffaaa0;border-radius:50%;width:17px;height:17px;font-size:10px;display:grid;place-items:center}
 .club-roomline{height:27px;display:flex;justify-content:space-between;align-items:center;padding:0 7px;color:#d6c49c;font-size:9px;letter-spacing:.22em;font-weight:950;text-shadow:0 2px 3px #000}
 .club-roomline .room-code{font-size:13px;letter-spacing:.15em;margin:0;color:#ffe4a0}
 .winter-room{position:relative;min-height:calc(100svh - 226px);display:flex;align-items:center;justify-content:center;overflow:visible}
@@ -810,7 +805,6 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
 #lobby .secondary{background:linear-gradient(180deg,#354a5b,#172431);color:#fff;border-color:#75899a}
 @media(max-width:420px){
  main{padding-left:9px;padding-right:9px}
- .club-topbar{height:52px}.tool-tile{width:35px;height:35px}
  .winter-room{min-height:calc(100svh - 212px)}
  .table-wrap{height:calc(100svh - 245px);min-height:470px}
  .table-wrap>.table{inset:35px 53px 34px;border-width:12px}
@@ -822,7 +816,6 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
  .table-wrap .cards .card{width:21px;height:30px;font-size:10px}
  .center{width:83%}
  .board .card{width:29px;height:43px}
- .empty-seat{width:26px;height:26px;font-size:20px}
  .club-bottom{padding-left:9px;padding-right:9px}
  #playerActions button{height:54px}
 }
