@@ -19,7 +19,7 @@ test("deal removes exactly the requested number of cards", () => {
 });
 
 test("recognizes a wheel straight with five high", () => {
-  const hand = evaluateFive([c(14), c(2), c(3), c(4), c(5)]);
+  const hand = evaluateFive([c(14, "spades"), c(2, "hearts"), c(3, "clubs"), c(4, "diamonds"), c(5, "spades")]);
   assert.equal(hand.name, "straight");
   assert.deepEqual(hand.score, [4, 5]);
 });
