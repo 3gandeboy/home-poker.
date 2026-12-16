@@ -7,7 +7,8 @@ const { createTable, addPlayer, startHand, act, disconnectPlayer, publicTableSta
 
 const PORT = Number(process.env.PORT) || 3000;
 const server = http.createServer((req, res) => {
-  if (req.url === "/") {
+  const pathname = new URL(req.url, "http://localhost").pathname;
+  if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
     res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
     return res.end(fs.readFileSync(path.join(__dirname, "../public/index.html")));
   }
@@ -15,8 +16,8 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
   }
-  res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
-  res.end("HOME POKER v2 multiplayer server is running.");
+  res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
+  res.end("Not found");
 });
 
 const io = new Server(server, { cors: { origin: true } });
