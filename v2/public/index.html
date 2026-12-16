@@ -568,7 +568,16 @@ function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
  const [line,stack,meta,bet,cards]=seat.children;
  const [avatar,name,dealer]=line.children;
- avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
+ const portraitKey=String(p.id||p.name||"player");
+  if(avatar.dataset.portraitKey!==portraitKey){
+   avatar.dataset.portraitKey=portraitKey;
+   const palettes=[["#294d68","#d9a77d","#20212a","#e0b65f"],["#665044","#edc39a","#33251f","#83a9a0"],["#3c5960","#9b6549","#171b27","#c47e63"],["#57466d","#e2b58f","#3a2528","#8eb3d1"],["#52633e","#c98e69","#29201c","#d2ad71"],["#694d43","#f0cba6","#604437","#9aafce"]];
+   let hash=0;for(let i=0;i<portraitKey.length;i++)hash=(hash*31+portraitKey.charCodeAt(i))>>>0;
+   const [bg,skin,hair,shirt]=palettes[hash%palettes.length];
+   const hairShape=hash%3===0?"M23 32c-2-15 5-23 17-23 13 0 20 9 17 24l-5-7-4-7c-8 5-15 6-24 5z":hash%3===1?"M22 30c-2-14 5-22 18-22 12 0 20 8 18 23l-5-3-3-9c-9 5-18 6-27 4z":"M21 34c-3-17 6-26 19-26 14 0 22 11 17 27l-6-9c-8 2-17 1-25-3z";
+   avatar.innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><defs><linearGradient id="bg'+hash+'" x2="1" y2="1"><stop stop-color="'+bg+'"/><stop offset="1" stop-color="#101b2a"/></linearGradient><linearGradient id="shirt'+hash+'" x2="0" y2="1"><stop stop-color="'+shirt+'"/><stop offset="1" stop-color="#172637"/></linearGradient></defs><rect width="80" height="80" fill="url(#bg'+hash+')"/><circle cx="63" cy="15" r="18" fill="#ffffff" opacity=".07"/><path d="M8 82c2-17 14-26 32-26s30 9 32 26" fill="url(#shirt'+hash+')"/><path d="M31 52h18v13H31z" fill="'+skin+'"/><ellipse cx="40" cy="34" rx="17" ry="21" fill="'+skin+'"/><path d="'+hairShape+'" fill="'+hair+'"/><path d="M31 36q3 2 6 0M44 36q3 2 6 0" stroke="#382a27" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M36 46q4 3 8 0" stroke="#8d5145" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M24 33q-4 9 1 17M56 33q4 9-1 17" stroke="'+hair+'" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M31 58l9 8 9-8" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/></svg>';
+  }
+  avatar.setAttribute("aria-label","Портрет игрока "+p.name);
  avatar.setAttribute("aria-label","Игрок "+p.name);
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
