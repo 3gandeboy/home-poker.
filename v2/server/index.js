@@ -1,10 +1,16 @@
 const http = require("node:http");
 const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
 const { Server } = require("socket.io");
 const { createTable, addPlayer, startHand, act, publicTableState } = require("./poker/engine");
 
 const PORT = Number(process.env.PORT) || 3000;
 const server = http.createServer((req, res) => {
+  if (req.url === "/") {
+    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+    return res.end(fs.readFileSync(path.join(__dirname, "../public/index.html")));
+  }
   if (req.url === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
     return res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
