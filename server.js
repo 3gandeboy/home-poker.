@@ -11,6 +11,7 @@ const io = new Server(server);
 app.use(express.static('public'));
 
 const rooms = new Map();
+const TURN_TIME_MS = 30000;
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 
@@ -128,6 +129,8 @@ function snapshot(room, viewerId) {
       board: hand.board,
       currentBet: hand.currentBet,
       turnId: hand.turnId,
+      turnDeadline: hand.turnDeadline || null,
+      turnTimeLimit: TURN_TIME_MS,
       winners: hand.winners,
 
       players: hand.players.map(p => ({
@@ -145,7 +148,40 @@ function snapshot(room, viewerId) {
   };
 }
 
+function scheduleTurn(room) {
+  const hand = room.hand;
+  if (!hand || hand.phase === 'showdown' || !hand.turnId) {
+    if (hand?.turnTimer) clearTimeout(hand.turnTimer);
+    if (hand) {
+      hand.turnTimer = null;
+      hand.timerTurnId = null;
+      hand.turnDeadline = null;
+    }
+    return;
+  }
+
+  if (hand.timerTurnId === hand.turnId && hand.turnTimer) return;
+
+  if (hand.turnTimer) clearTimeout(hand.turnTimer);
+  const timedPlayerId = hand.turnId;
+  hand.timerTurnId = timedPlayerId;
+  hand.turnDeadline = Date.now() + TURN_TIME_MS;
+  hand.turnTimer = setTimeout(() => {
+    if (room.hand !== hand || hand.phase === 'showdown' || hand.turnId !== timedPlayerId) return;
+
+    const player = hand.players.find(p => p.id === timedPlayerId);
+    hand.turnTimer = null;
+    if (player && !player.folded && !player.allIn) {
+      player.folded = true;
+      hand.acted.add(player.id);
+      advance(room);
+      publish(room);
+    }
+  }, TURN_TIME_MS);
+}
+
 function publish(room) {
+  scheduleTurn(room);
   for (const player of room.players.values()) {
     if (player.connected) {
       io.to(player.id).emit('room:update', snapshot(room, player.id));
