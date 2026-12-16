@@ -46,6 +46,60 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .actions input{grid-column:1/-1}
 .status{text-align:center;color:#aaa;font-size:12px;margin-top:15px}
 @media(max-width:420px){.panel{padding:16px}.wrap{width:calc(100% - 20px)}}
+
+/* PREMIUM PRIVATE CLUB SKIN */
+:root{color-scheme:dark;--gold:#d8b875;--gold2:#f2dda0;--felt:#124b35;--ink:#080b09}
+body{background:radial-gradient(ellipse at 50% -10%,#26372b 0,#101611 42%,#070908 100%);color:#f5efdf}
+.wrap{width:min(100% - 24px,760px);padding:18px 0 42px}
+.logo{font-size:29px;letter-spacing:5px;text-shadow:0 2px 18px #d8b87544}
+.sub{letter-spacing:3px;color:#a69b7d}
+.panel{background:linear-gradient(145deg,#191d18,#101410);border:1px solid #55472d;border-radius:17px;box-shadow:0 12px 32px #0008,inset 0 1px #ffffff0a}
+h2{color:#ead9ad;letter-spacing:.3px}
+input,select{background:#090e0b;border:1px solid #655638;box-shadow:inset 0 2px 8px #0008}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d8b87522}
+button{background:linear-gradient(180deg,#f0d99c,#b9914d);box-shadow:0 4px 0 #71552e,0 8px 18px #0007,inset 0 1px #fff8;transition:transform .12s,filter .12s}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
+.secondary{background:linear-gradient(180deg,#42473d,#242a23);color:#f5edda;box-shadow:0 4px 0 #141812,0 8px 16px #0007,inset 0 1px #ffffff22}
+.danger{background:linear-gradient(180deg,#9a5147,#572a27);box-shadow:0 4px 0 #351916,0 8px 16px #0007}
+.players{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 18px;padding:8px 2px 12px}
+.player{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 1 112px;min-width:88px;padding:3px 2px;background:transparent;border:0;border-radius:0;text-align:center;overflow:visible}
+.player.active{border:0;box-shadow:none}
+.player .avatar{position:relative;width:66px;height:76px;border-radius:34px 34px 22px 22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#e8c39b 0 19%,transparent 20%),linear-gradient(135deg,var(--coat1),var(--coat2));box-shadow:0 7px 14px #0009,inset 0 0 0 2px #d8bd7a55}
+.player .avatar:before{content:"";position:absolute;z-index:2;width:31px;height:36px;border-radius:48% 48% 42% 42%;left:17px;top:8px;background:radial-gradient(ellipse at 35% 48%,#38251f 0 2px,transparent 3px),radial-gradient(ellipse at 68% 48%,#38251f 0 2px,transparent 3px),radial-gradient(ellipse at 50% 72%,#9b5141 0 2px,transparent 3px),linear-gradient(90deg,#bd8d69,#f0c49b 48%,#b9815f);box-shadow:inset 0 -5px 0 #815b49}
+.player .avatar:after{content:"";position:absolute;left:8px;right:8px;bottom:-13px;height:43px;border-radius:50% 50% 0 0;background:linear-gradient(110deg,var(--coat2),var(--coat1));box-shadow:inset 0 3px 0 #ffffff22}
+.player .avatar .hair{position:absolute;z-index:3;left:16px;top:5px;width:34px;height:17px;border-radius:50% 50% 25% 25%;background:var(--hair);box-shadow:0 3px 0 #0003}
+.player .name{position:relative;z-index:4;font-size:12px;max-width:110px;padding:5px 9px;border-radius:8px;background:linear-gradient(180deg,#25251f,#10120f);border:1px solid #76613a;color:#f1dfb1;box-shadow:0 3px 8px #0008;overflow-wrap:anywhere}
+.player .info{position:relative;z-index:4;margin:0;padding:3px 7px;border-radius:6px;background:#090d0be8;color:#d5c9a8;font-size:10px;line-height:1.35}
+.player.active .avatar{box-shadow:0 0 0 2px #f4d88b,0 0 17px 5px #e6bd5d77,0 8px 14px #0009}
+.player.active .name{border-color:#e9cb7b;box-shadow:0 0 12px #d7b45b55,0 3px 8px #0008}
+.player .bet-stack{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:27px;margin-top:1px}
+.chip{width:24px;height:8px;border-radius:50%;border:2px dashed #f8f0dc;background:linear-gradient(90deg,#b92d2d,#7b1717);box-shadow:0 2px 0 #4b1111,0 4px 0 #d9d0b6,0 6px 0 #7e1717,0 8px 5px #0009}
+.chip:nth-child(2){background:linear-gradient(90deg,#e5e0d1,#9b978d);box-shadow:0 2px 0 #68645b,0 4px 0 #eee9dc,0 6px 0 #77736a,0 8px 5px #0009}
+.chip:nth-child(3){background:linear-gradient(90deg,#287b58,#155239);box-shadow:0 2px 0 #0b3525,0 4px 0 #5da17c,0 6px 0 #12452e,0 8px 5px #0009}
+.bet-label{font-size:10px;color:#f2d58d;background:linear-gradient(180deg,#3b3020,#17130d);border:1px solid #8b6b37;padding:3px 7px;border-radius:5px;box-shadow:0 3px 6px #0009}
+.table{position:relative;isolation:isolate;overflow:visible;background:radial-gradient(ellipse at 50% 42%,#26724d 0,#145238 46%,#0b3424 76%,#09271c 100%);border:10px solid #392a1b;border-radius:48% / 43%;min-height:440px;margin:25px 0 18px;padding:20px 14px;box-shadow:0 0 0 3px #8c6b3d,0 0 0 6px #20180f,0 18px 35px #000b,inset 0 0 30px #020d08,inset 0 2px 0 #ffffff20}
+.table:before{content:"";position:absolute;inset:-9px;border-radius:inherit;border:2px solid #c5a366;pointer-events:none;z-index:5;box-shadow:inset 0 0 5px #e8ca85}
+.table:after{content:"";position:absolute;inset:5px;border-radius:inherit;border:1px solid #bca16a55;pointer-events:none;z-index:0}
+.table>*{position:relative;z-index:1}
+#players{min-height:140px}
+#phase{color:#e9d8a8;letter-spacing:2px;font-weight:800;text-shadow:0 2px 8px #000}
+.board{gap:7px;min-height:72px;align-items:center}
+.card{position:relative;display:block;width:48px;height:68px;padding:5px 4px;border-radius:6px;background:linear-gradient(135deg,#fffdf5,#e8e1d1);color:#171717;font-size:17px;font-weight:900;box-shadow:0 5px 12px #0008,inset 0 0 0 1px #d6cebd;border:1px solid #fff}
+.card .corner{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:12px}
+.card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
+.card .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:27px}
+.card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:#b38a45;text-shadow:1px 1px #fff}
+.card.red{color:#bd252c}
+.mycards{gap:0;margin:0;justify-content:center;min-height:100px;align-items:center}
+.mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px;transform:rotate(-7deg);box-shadow:0 9px 18px #0009}
+.mycards .card+ .card{transform:rotate(7deg) translateY(-2px)}
+.pot{padding:7px 15px;border-radius:18px;border:1px solid #a48a56;background:linear-gradient(180deg,#27251a,#11130e);box-shadow:0 4px 12px #0008;color:#f2d895;font-weight:800}
+.notice{color:#f3dda2;text-shadow:0 2px 8px #000}
+.actions{gap:11px}
+.actions button{border-radius:11px;min-height:48px;letter-spacing:.6px}
+.status{color:#aaa18a}
+@media(max-width:480px){.wrap{width:calc(100% - 16px)}.table{min-height:420px;padding:14px 8px;border-width:8px}.players{gap:10px 8px}.player{flex-basis:92px;min-width:80px}.player .avatar{width:58px;height:68px}.player .avatar:before{left:14px}.player .avatar .hair{left:13px}.card{width:43px;height:62px}.mycards .card{width:62px;height:87px}}
+
 </style>
 </head>
 <body>
@@ -101,14 +155,9 @@ button:disabled{opacity:.35;cursor:not-allowed}
     </div>
 
     <div class="panel">
-      <h2>Игроки за столом</h2>
-      <div class="players" id="players"></div>
-      <button class="primary" id="startBtn">НАЧАТЬ ИГРУ</button>
-    </div>
-
-    <div class="panel">
-      <div class="muted" style="text-align:center">ИГРОВОЙ СТОЛ</div>
+      <div class="row"><h2 style="margin:0">Игровой стол</h2><button class="secondary" id="startBtn" style="flex:0 0 auto">НАЧАТЬ</button></div>
       <div class="table">
+        <div class="players" id="players"></div>
         <div class="muted" id="phase">Ожидание игры</div>
         <div class="board" id="board"></div>
         <div class="pot" id="pot">Банк: 0</div>
@@ -186,8 +235,12 @@ function cardHTML(card) {
   })[String(suit).toLowerCase()] || suit;
 
   const red = symbol === "♥" || symbol === "♦";
-  return '<div class="card '+(red ? "red" : "")+'">'+
-    escapeHTML(value + symbol)+'</div>';
+  const rank = String(value).toUpperCase();
+  const face = ["J","Q","K","A"].includes(rank);
+  return '<div class="card '+(red ? "red " : "")+(face ? "face" : "")+'">'+
+    '<span class="corner">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span>'+
+    '<span class="center">'+escapeHTML(symbol)+'</span>'+
+    '<span class="corner bottom">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span></div>';
 }
 
 function render() {
@@ -211,10 +264,19 @@ function render() {
     const chips = Number(player.chips || 0);
     const bet = Number(player.bet || 0);
 
-    return '<div class="player '+(active ? "active" : "")+'">'+
+    const palette = [
+      ["#345b50","#172d28","#302019"],["#5a3d58","#2b1d32","#171313"],
+      ["#8b5836","#3b2920","#1e1713"],["#315477","#182c45","#201713"],
+      ["#6b4d32","#30251c","#201511"],["#6b3838","#351b22","#1c1212"],
+      ["#4c6250","#25372b","#17130f"],["#675b36","#30291d","#17120f"],
+      ["#3e5362","#1d2c37","#161313"]
+    ][players.indexOf(player) % 9];
+    const stack = bet > 0 ? '<div class="bet-stack"><i class="chip"></i><i class="chip"></i>'+(bet > 20 ? '<i class="chip"></i>' : '')+'</div><div class="bet-label">Ставка · '+bet+'</div>' : '';
+    return '<div class="player '+(active ? "active" : "")+'" style="--coat1:'+palette[0]+';--coat2:'+palette[1]+';--hair:'+palette[2]+'">'+
+      '<div class="avatar"><i class="hair"></i></div>'+
       '<div class="name">'+escapeHTML(player.nick || player.name || "Игрок")+
-      (player.id === myId ? " (Вы)" : "")+'</div>'+
-      '<div class="info">Фишки: '+chips+' · Ставка: '+bet+escapeHTML(folded)+'</div>'+
+      (player.id === myId ? " · Вы" : "")+'</div>'+
+      '<div class="info">'+chips+' фишек'+escapeHTML(folded)+'</div>'+stack+
       '</div>';
   }).join("");
 
