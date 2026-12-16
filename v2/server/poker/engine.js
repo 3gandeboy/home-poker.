@@ -175,22 +175,26 @@ function act(table, playerId, action, amount = 0) {
     if (player.stack === 0) player.allIn = true;
   } else if (action === "bet" || action === "raise" || action === "all_in") {
     const target = action === "all_in" ? player.streetContribution + player.stack : amount;
-    if (!Number.isSafeInteger(target) || target <= hand.currentBet) throw new Error("Bet must exceed the current bet");
+    if (!Number.isSafeInteger(target) || target <= player.streetContribution) throw new Error("Invalid bet amount");
+    if (action !== "all_in" && target <= hand.currentBet) throw new Error("Bet must exceed the current bet");
     if (action === "bet" && hand.currentBet !== 0) throw new Error("A bet is not available; use raise");
     if (action === "raise" && hand.currentBet === 0) throw new Error("Use bet when no bet exists");
-    const increase = target - hand.currentBet;
-    if (increase < hand.minRaise && target < player.streetContribution + player.stack) {
-      throw new Error("Raise is below the minimum");
-    }
     const due = target - player.streetContribution;
     if (due > player.stack) throw new Error("Bet exceeds stack");
+    const increase = target - hand.currentBet;
+    const isShortAllInCall = action === "all_in" && target <= hand.currentBet;
+    if (!isShortAllInCall && action !== "all_in" && increase < hand.minRaise && due < player.stack) {
+      throw new Error("Raise is below the minimum");
+    }
     paid = postChips(player, due);
     if (player.stack === 0) player.allIn = true;
-    const actualIncrease = player.streetContribution - hand.currentBet;
-    if (actualIncrease > 0) {
-      hand.minRaise = Math.max(hand.minRaise, actualIncrease);
+    if (!isShortAllInCall && player.streetContribution > hand.currentBet) {
+      const actualIncrease = player.streetContribution - hand.currentBet;
+      if (actualIncrease >= hand.minRaise) {
+        hand.minRaise = actualIncrease;
+        hand.acted = [];
+      }
       hand.currentBet = player.streetContribution;
-      hand.acted = [];
     }
   }
 
