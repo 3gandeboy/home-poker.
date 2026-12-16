@@ -71,7 +71,7 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .avatar{flex-basis:27px;width:27px;height:27px}
  .seat:nth-child(1){top:10%}.seat:nth-child(2){left:76%;top:21%}.seat:nth-child(3){left:86%;top:48%}.seat:nth-child(4){left:76%;top:75%}.seat:nth-child(5){top:87%}.seat:nth-child(6){left:24%;top:75%}.seat:nth-child(7){left:14%;top:48%}.seat:nth-child(8){left:24%;top:21%}.seat:nth-child(9){top:10%}
 }
-</style>
+.raise-panel{margin:12px auto 0;max-width:520px;padding:14px;border:1px solid #536c59;border-radius:16px;background:linear-gradient(145deg,#17271d,#0c160f);box-shadow:0 12px 30px #0006}.raise-head,.raise-edit{display:flex;align-items:center;justify-content:space-between;gap:12px}.raise-head{font-size:10px;font-weight:900;letter-spacing:.13em;color:#aab9ac}.raise-head strong{font-size:20px;color:#f2d58c;letter-spacing:0}.raise-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.raise-presets button{padding:10px 5px;font-size:10px}.raise-panel input[type=range]{width:100%;accent-color:#e5c27b;margin:8px 0}.raise-edit{margin:4px 0 12px}.raise-edit input{width:120px;background:#0b130e;color:white;border:1px solid #536c59;border-radius:10px;padding:10px;font:700 16px inherit}.raise-edit span{font-size:10px;color:#a2b1a5;text-align:right}.raise-panel>#raise{width:100%}@media(max-width:700px){.raise-panel{padding:11px}.raise-presets{gap:5px}.raise-presets button{font-size:9px}}</style>
 </head>
 <body>
 <main>
@@ -113,11 +113,20 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
       <div class="game-controls hidden" id="playerActions">
         <button class="danger" id="fold">ФОЛД</button>
         <button class="secondary" id="checkCall">ЧЕК</button>
+        <button class="gold" id="raiseToggle">ПОВЫСИТЬ</button>
         <button class="gold" id="allin">ALL-IN</button>
       </div>
-      <div class="field hidden" id="raiseField" style="margin-top:12px;max-width:260px;margin-left:auto;margin-right:auto">
-        <label for="raiseAmount">РАЗМЕР СТАВКИ (ОБЩАЯ СУММА НА УЛИЦЕ)</label><input id="raiseAmount" type="number" min="1" value="40">
-        <button class="primary" id="raise" style="margin-top:8px">ПОСТАВИТЬ / ПОВЫСИТЬ</button>
+      <div class="raise-panel hidden" id="raiseField">
+        <div class="raise-head"><span>РАЗМЕР ПОВЫШЕНИЯ</span><strong id="raisePreview">—</strong></div>
+        <div class="raise-presets">
+          <button type="button" class="secondary" data-raise-preset="min">МИН.</button>
+          <button type="button" class="secondary" data-raise-preset="half">½ БАНКА</button>
+          <button type="button" class="secondary" data-raise-preset="pot">БАНК</button>
+          <button type="button" class="secondary" data-raise-preset="max">МАКС.</button>
+        </div>
+        <input id="raiseSlider" type="range" min="1" max="1000" value="40">
+        <div class="raise-edit"><input id="raiseAmount" type="number" min="1" value="40" inputmode="numeric"><span id="raiseLimits">Мин. — · Макс. —</span></div>
+        <button class="primary" id="raise" type="button">ПОДТВЕРДИТЬ ПОВЫШЕНИЕ</button>
       </div>
       <div class="hint">Фишки виртуальные. Карты и действия обрабатываются сервером.</div>
     </div>
@@ -244,14 +253,22 @@ function render(state){
  const me=state.players.find(p=>p.id===myId);
  const myTurn=Boolean(hand&&hand.status==="playing"&&hand.currentPlayerId===myId);
  $("playerActions").classList.toggle("hidden",!myTurn);
- $("raiseField").classList.toggle("hidden",!myTurn);
+ $("raiseToggle").classList.toggle("hidden",!myTurn);
+ $("raiseField").classList.toggle("hidden",!myTurn||$("raiseField").dataset.open!=="yes");
  $("hostActions").classList.toggle("hidden",!isHost||Boolean(hand&&hand.status==="playing"));
  if(myTurn&&me){
   const call=Math.max(0,hand.currentBet-me.streetContribution);
   $("checkCall").textContent=call>0?"КОЛЛ · "+call:"ЧЕК";
   $("checkCall").onclick=()=>socket.emit("playerAction",{action:call>0?"call":"check"});
-  $("raiseAmount").value=Math.max(hand.currentBet+hand.minRaise,hand.currentBet===0?20:hand.currentBet+20);
- }
+  const max=me.streetContribution+me.stack;
+  const min=Math.min(max,Math.max(1,hand.currentBet===0?hand.minRaise:hand.currentBet+hand.minRaise));
+  const half=Math.min(max,Math.max(min,hand.currentBet+Math.ceil((hand.pot+call)/2)));
+  const pot=Math.min(max,Math.max(min,hand.currentBet+hand.pot+call));
+  $("raiseAmount").min=min;$("raiseAmount").max=max;$("raiseSlider").min=min;$("raiseSlider").max=Math.max(min,max);
+  $("raiseLimits").textContent="Мин. "+min.toLocaleString("ru-RU")+" · Макс. "+max.toLocaleString("ru-RU");
+  if(!$("raiseField").dataset.userEdited)setRaiseValue(pot);
+  document.querySelectorAll("[data-raise-preset]").forEach(b=>b.onclick=()=>setRaiseValue(b.dataset.raisePreset==="min"?min:b.dataset.raisePreset==="half"?half:b.dataset.raisePreset==="pot"?pot:max));
+ }else{$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""}
 }
 socket.on("connect",()=>{myId=socket.id});
 socket.on("connected",()=>{});
@@ -270,7 +287,11 @@ $("start").onclick=()=>socket.emit("startHand");
 $("addBot").onclick=()=>socket.emit("addBot",{count:1});
 $("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
 $("allin").onclick=()=>socket.emit("playerAction",{action:"all_in"});
-$("raise").onclick=()=>{const amount=Number($("raiseAmount").value);if(!Number.isSafeInteger(amount)||amount<1)return toast("Проверь размер ставки");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount})};
+function setRaiseValue(value){const input=$("raiseAmount"),slider=$("raiseSlider"),min=Number(input.min),max=Number(input.max),v=Math.max(min,Math.min(max,Math.round(Number(value)||min)));input.value=v;slider.value=v;$("raisePreview").textContent=v.toLocaleString("ru-RU")+" фишек";$("raiseField").dataset.userEdited="yes"}
+$("raiseToggle").onclick=()=>{$("raiseField").dataset.open=$("raiseField").dataset.open==="yes"?"":"yes";$("raiseField").classList.toggle("hidden",$("raiseField").dataset.open!=="yes")};
+$("raiseAmount").oninput=()=>setRaiseValue($("raiseAmount").value);
+$("raiseSlider").oninput=()=>setRaiseValue($("raiseSlider").value);
+$("raise").onclick=()=>{const amount=Number($("raiseAmount").value),min=Number($("raiseAmount").min),max=Number($("raiseAmount").max);if(!Number.isSafeInteger(amount)||amount<min||amount>max)return toast("Выбери сумму в допустимом диапазоне");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount});$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""};
 $("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ ЗВУК ВКЛ":"♫ ЗВУК ВЫКЛ";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();toast("Звуки включены")}else toast("Звуки выключены")};
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
 $("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
