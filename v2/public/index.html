@@ -843,6 +843,7 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
  .club-bottom{padding-left:9px;padding-right:9px}
  #playerActions button{height:54px}
 }
+.table-wrap .seat.me{left:50%!important;top:88%!important;transform:translate(-50%,-50%)!important;z-index:8}
 @media(min-width:700px){
  .poker-screen{max-width:520px;margin:0 auto;border-left:1px solid #ffffff12;border-right:1px solid #ffffff12}
 }
@@ -1159,7 +1160,8 @@ function render(state){
   ordered.push(seat);
  }
  // Reorder existing seat nodes without destroying them; player cards stay mounted.
- ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
+ ordered.sort((a,b)=>Number(a.dataset.playerId===myId)-Number(b.dataset.playerId===myId));
+  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
 
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
