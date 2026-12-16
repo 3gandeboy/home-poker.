@@ -366,14 +366,27 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 .action-empty{font-size:10px;color:#91a5b5;padding:4px}
 .room-head-bottom{margin-top:14px;padding:12px 14px;border:1px solid #6f8da744;border-radius:14px;background:#0d1722}
 @media(max-width:700px){.action-feed{margin:0 4px 12px;padding:9px}.action-row{font-size:10px}.table-wrap .seat{min-height:48px}.table-wrap .seat-name{font-size:9px}}
-/* Action notifications float above each player's own seat */
-.table-wrap .seat{position:relative;overflow:visible}
-.action-bubble{position:absolute;z-index:20;left:50%;top:-31px;transform:translateX(-50%);white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:9px;background:linear-gradient(145deg,#f3d48b,#d9ad54);border:1px solid #fff0c4;color:#17202a;font-size:10px;font-weight:1000;letter-spacing:.04em;box-shadow:0 4px 14px #0009;pointer-events:none}
+/* Circular player portraits, balanced like a polished poker client */
+.table-wrap .seat{position:relative;overflow:visible;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;border-radius:15px}
+.table-wrap .playerline{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.table-wrap .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#f8e6bf,#c49b58 65%,#76532c);border:2px solid #f4dfb2;box-shadow:0 3px 9px #0009,inset 0 1px 3px #fff8;color:#18251d;font-size:17px;font-weight:950}
+.table-wrap .seat-name{max-width:100%;font-size:11px;line-height:1.15;text-align:center}
+.table-wrap .stack{font-size:11px;margin-top:1px}
+.table-wrap .seat-meta{font-size:8px;margin-top:1px}
+.table-wrap .dealer{position:absolute;right:4px;top:3px}
+
+.action-bubble{position:absolute;z-index:20;left:50%;top:-39px;transform:translateX(-50%);white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:9px;background:linear-gradient(145deg,#f3d48b,#d9ad54);border:1px solid #fff0c4;color:#17202a;font-size:10px;font-weight:1000;letter-spacing:.04em;box-shadow:0 4px 14px #0009;pointer-events:none}
 .action-bubble[hidden]{display:none}
 .action-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#d9ad54;transform:translateX(-50%) rotate(45deg);border-right:1px solid #fff0c4;border-bottom:1px solid #fff0c4}
 .bubble-pop{animation:bubblePop .22s ease-out}
 @keyframes bubblePop{from{opacity:0;transform:translate(-50%,7px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@media(max-width:600px){.action-bubble{top:-27px;padding:5px 7px;font-size:9px;max-width:112px}}
+@media(max-width:600px){
+ .table-wrap .seat{min-height:96px;padding:5px 3px}
+ .table-wrap .avatar{width:34px;height:34px;flex-basis:34px;font-size:14px}
+ .table-wrap .seat-name{font-size:9px;max-width:95px}
+ .table-wrap .stack{font-size:10px}
+ .action-bubble{top:-33px;padding:5px 7px;font-size:9px;max-width:112px}
+}
 </style>
 </head>
 <body>
@@ -540,9 +553,10 @@ function syncCardRow(container,cards,back=false,animate=false){
 function makeSeat(p){
  const seat=document.createElement("div");seat.className="seat";seat.dataset.playerId=p.id;
  const line=document.createElement("div");line.className="playerline";
+ const avatar=document.createElement("div");avatar.className="avatar";
  const name=document.createElement("div");name.className="seat-name";
  const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";dealer.hidden=true;
- line.append(name,dealer);seat.append(line);
+ line.append(avatar,name,dealer);seat.append(line);
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
@@ -553,8 +567,9 @@ function makeSeat(p){
 function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
  const [line,stack,meta,bet,cards]=seat.children;
- const [name,dealer]=line.children;
-
+ const [avatar,name,dealer]=line.children;
+ avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
+ avatar.setAttribute("aria-label","Игрок "+p.name);
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
  stack.textContent=p.stack.toLocaleString("ru-RU");
