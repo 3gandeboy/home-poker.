@@ -1725,6 +1725,10 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
 .table-wrap .seat .action-badge.action-fold{border-color:#b78f7d;background:linear-gradient(180deg,#39241f,#1c1513);color:#f2cdbd}
 @keyframes actionBadgeIn{from{opacity:0;transform:translate(-50%,5px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(max-width:700px){.table-wrap .seat .action-badge{top:-42px;padding:4px 7px;font-size:8px;max-width:44vw}.table-wrap .seat-clock{z-index:8}}
+
+/* Visibility hardening: the hidden attribute is removed only while a badge is active. */
+.table-wrap .seat .action-badge:not([hidden]){display:flex!important;opacity:1!important;visibility:visible!important;z-index:80!important;pointer-events:none!important}
+.table-wrap .seat .action-badge.is-hiding{opacity:0!important;visibility:visible!important}
 </style>
 </head>
 <body>
@@ -1973,19 +1977,21 @@ function actionBadgeSignature(hand,action){return [hand.number??"",action.player
 function showActionBadge(playerId,action){
  const seat=[...document.querySelectorAll("#seats .seat")].find(el=>String(el.dataset.playerId)===String(playerId));
  if(!seat)return;
- const badge=seat.querySelector(".action-badge");if(!badge)return;
- const names={check:"ЧЕК",call:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",all_in:"ОЛЛ-ИН",fold:"ФОЛД"};
- const key=String(action.action||"").toLowerCase();const label=names[key];if(!label)return;
- const amount=Number(action.amount)||0;
- badge.textContent=label+(amount>0&&key!=="check"&&key!=="fold"?" · "+amount.toLocaleString("ru-RU"):"");
- badge.className="action-badge"+(key==="all_in"?" action-all-in":key==="fold"?" action-fold":" action-"+key);
- badge.hidden=false;badge.classList.remove("is-hiding");
- // Restart the 180 ms entrance animation even when the same player acts again.
- void badge.offsetWidth;
- const old=actionBadgeTimers.get(String(playerId));if(old){clearTimeout(old.hide);clearTimeout(old.remove)}
- const hide=setTimeout(()=>{badge.classList.add("is-hiding")},2400);
- const remove=setTimeout(()=>{badge.hidden=true;badge.classList.remove("is-hiding")},2700);
- actionBadgeTimers.set(String(playerId),{hide,remove});
+ let badge=seat.querySelector(".action-badge");
+ if(!badge){badge=document.createElement("div");badge.className="action-badge";badge.setAttribute("aria-live","polite");seat.append(badge)}
+ const raw=String(action.action||action.type||action.name||"").toLowerCase().replace(/[ -]/g,"_");
+ const aliases={check:"ЧЕК",checked:"ЧЕК",call:"КОЛЛ",called:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",raised:"РЕЙЗ",all_in:"ОЛЛ-ИН",allin:"ОЛЛ-ИН",fold:"ФОЛД",folded:"ФОЛД"};
+ const label=aliases[raw];if(!label)return;
+ const key=raw==="allin"?"all_in":raw;
+ const amount=Number(action.amount??action.total??action.bet)||0;
+ badge.textContent=label+(amount>0&&!["check","checked","fold","folded"].includes(raw)?" · "+amount.toLocaleString("ru-RU"):"");
+ badge.className="action-badge"+(key==="all_in"||key==="allin"?" action-all-in":key==="fold"||key==="folded"?" action-fold":" action-"+key);
+ badge.removeAttribute("hidden");badge.style.setProperty("display","flex","important");badge.style.setProperty("opacity","1","important");badge.style.setProperty("visibility","visible","important");badge.style.setProperty("z-index","80","important");badge.style.pointerEvents="none";
+ badge.classList.remove("is-hiding");void badge.offsetWidth;
+ const id=String(playerId),old=actionBadgeTimers.get(id);if(old){clearTimeout(old.hide);clearTimeout(old.remove)}
+ const hide=setTimeout(()=>badge.classList.add("is-hiding"),3200);
+ const remove=setTimeout(()=>{badge.style.removeProperty("display");badge.style.removeProperty("opacity");badge.style.removeProperty("visibility");badge.style.removeProperty("z-index");badge.setAttribute("hidden","");badge.classList.remove("is-hiding")},3600);
+ actionBadgeTimers.set(id,{hide,remove});
 }
 function syncActionBadges(state,isNewHand,previousHand){
  const hand=state.hand;
@@ -2019,6 +2025,7 @@ function render(state){
  ordered.sort((a,b)=>Number(a.dataset.playerId===myId)-Number(b.dataset.playerId===myId));
   ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
+ syncActionBadges(state,isNewHand,previousHand);
 
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
  const potChips=$("potChips");if(potChips)renderChipStacks(potChips,state.hand?state.hand.pot:0,state.bigBlind||20,true);
