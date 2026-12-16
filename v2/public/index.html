@@ -59,6 +59,18 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 @keyframes glow{50%{box-shadow:0 0 0 3px #e4c27a99,0 0 38px #e4c27a66}}
 .status{font-size:12px;letter-spacing:.045em;color:#fff4d8}
 @media(max-width:700px){.center{width:60%;padding:12px 5px}.board{gap:5px;margin:13px 0}.board .card{width:34px;height:48px;font-size:14px}.card{width:27px;height:38px}.table{box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 5px #302318,inset 0 0 0 8px #8e6a3d,inset 0 0 65px #06190e,0 20px 40px #000b}}
+/* Seat labels stay inside the felt and never push past the oval rail */
+.seat{width:clamp(104px,12.5%,138px);max-width:138px;min-width:0;padding:7px 5px;overflow:hidden}
+.playerline{gap:5px;min-width:0;max-width:100%;overflow:hidden}
+.seat-name{min-width:0;max-width:calc(100% - 42px);font-size:clamp(10px,1.15vw,13px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.avatar{flex-basis:30px;width:30px;height:30px;flex-shrink:0}
+.seat:nth-child(1){top:10%}.seat:nth-child(2){left:75%;top:20%}.seat:nth-child(3){left:86%;top:46%}.seat:nth-child(4){left:75%;top:73%}.seat:nth-child(5){top:85%}.seat:nth-child(6){left:25%;top:73%}.seat:nth-child(7){left:14%;top:46%}.seat:nth-child(8){left:25%;top:20%}.seat:nth-child(9){top:10%}
+@media(max-width:700px){
+ .seat{width:clamp(96px,29%,116px);padding:6px 4px}
+ .seat-name{font-size:10px;max-width:calc(100% - 38px)}
+ .avatar{flex-basis:27px;width:27px;height:27px}
+ .seat:nth-child(1){top:10%}.seat:nth-child(2){left:76%;top:21%}.seat:nth-child(3){left:86%;top:48%}.seat:nth-child(4){left:76%;top:75%}.seat:nth-child(5){top:87%}.seat:nth-child(6){left:24%;top:75%}.seat:nth-child(7){left:14%;top:48%}.seat:nth-child(8){left:24%;top:21%}.seat:nth-child(9){top:10%}
+}
 </style>
 </head>
 <body>
@@ -120,8 +132,31 @@ const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
 function playTone(freq,duration=0.09,type="sine",volume=0.045){if(!soundEnabled)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(Math.max(50,freq*0.62),audioCtx.currentTime+duration);gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch{}}
-function playCardSound(){playTone(1250,.055,"triangle",.035);setTimeout(()=>playTone(820,.07,"triangle",.025),55)}
-function playChipSound(){playTone(520,.11,"sine",.035);setTimeout(()=>playTone(760,.08,"triangle",.02),45)}
+function noiseBurst(duration,filterType,frequency,volume){
+ if(!soundEnabled)return;
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  const length=Math.max(1,Math.floor(audioCtx.sampleRate*duration));
+  const buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate),data=buffer.getChannelData(0);
+  for(let i=0;i<length;i++){const fade=1-i/length;data[i]=(Math.random()*2-1)*fade*fade;}
+  const source=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();
+  source.buffer=buffer;filter.type=filterType;filter.frequency.value=frequency;
+  gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  source.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);source.start();
+ }catch{}
+}
+function playCardSound(){
+ // Короткий шелест бумаги и мягкий щелчок при касании сукна.
+ noiseBurst(.095,"highpass",2600,.11);
+ setTimeout(()=>{noiseBurst(.045,"lowpass",850,.055)},65);
+}
+function playChipSound(){
+ // Несколько разновысотных металлических щелчков фишек.
+ noiseBurst(.075,"highpass",5200,.12);
+ setTimeout(()=>playTone(1850,.045,"triangle",.025),25);
+ setTimeout(()=>noiseBurst(.055,"bandpass",3300,.075),65);
+ setTimeout(()=>playTone(1320,.06,"sine",.018),90);
+}
 function syncTableSounds(state){if(!soundEnabled)return;const hand=state.hand,prev=previousSoundState;if(hand&&(!prev||!prev.hand||hand.number!==prev.hand.number)){[0,1,2,3].forEach((_,i)=>setTimeout(playCardSound,260+i*390));}else if(hand&&prev&&prev.hand){if(hand.board.length>prev.hand.board.length){const added=hand.board.length-prev.hand.board.length;for(let i=0;i<added;i++)setTimeout(playCardSound,220+i*380)}else if(hand.lastAction&&(!prev.hand.lastAction||hand.lastAction!==prev.hand.lastAction))playChipSound();if(hand.currentPlayerId&&hand.currentPlayerId!==prev.hand.currentPlayerId)playTone(440,.045,"sine",.012);}previousSoundState={hand:hand?{number:hand.number,board:[...hand.board],lastAction:hand.lastAction,currentPlayerId:hand.currentPlayerId}:null};}
 function cardNode(card,back=false,delay=0){const el=document.createElement("div");el.className="card deal-slow"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
