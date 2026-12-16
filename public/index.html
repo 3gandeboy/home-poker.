@@ -100,6 +100,12 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .status{color:#aaa18a}
 @media(max-width:480px){.wrap{width:calc(100% - 16px)}.table{min-height:420px;padding:14px 8px;border-width:8px}.players{gap:10px 8px}.player{flex-basis:92px;min-width:80px}.player .avatar{width:58px;height:68px}.player .avatar:before{left:14px}.player .avatar .hair{left:13px}.card{width:43px;height:62px}.mycards .card{width:62px;height:87px}}
 
+
+.turn-timer{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:9px auto 4px;padding:8px 15px;border:1px solid #b99a5c;border-radius:999px;background:linear-gradient(180deg,#30291c,#11150f);color:#f4d995;font-size:12px;font-weight:900;letter-spacing:1.5px;box-shadow:0 4px 12px #0008,inset 0 1px #ffffff20;text-shadow:0 1px 5px #000}
+.turn-timer:before{content:"";width:7px;height:7px;border-radius:50%;background:#79d99c;box-shadow:0 0 8px #79d99c}
+.turn-timer.urgent{border-color:#b94d42;color:#ffb1a6}
+.turn-timer.urgent:before{background:#ff6557;box-shadow:0 0 9px #ff6557}
+
 </style>
 </head>
 <body>
@@ -159,6 +165,7 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
       <div class="table">
         <div class="players" id="players"></div>
         <div class="muted" id="phase">Ожидание игры</div>
+        <div class="turn-timer" id="turnTimer">ТАЙМЕР ХОДА —</div>
         <div class="board" id="board"></div>
         <div class="pot" id="pot">Банк: 0</div>
         <div class="muted" style="text-align:center;color:#d9c99f;font-size:10px;letter-spacing:2px">ВАШИ КАРТЫ</div>
@@ -292,6 +299,8 @@ function render() {
   const myTurn = !!(me && hand.turnId === myId && !me.folded && !me.allIn);
   const need = Math.max(0, currentBet - Number(me?.bet || 0));
 
+  updateTurnTimer();
+
   $("turnNotice").textContent = myTurn
     ? (need > 0 ? "Ваш ход — нужно добавить " + need : "Ваш ход — можно сделать чек или ставку")
     : (phase === "waiting" ? "Ожидаем начала игры" :
@@ -305,6 +314,22 @@ function render() {
   $("startBtn").disabled = players.length < 2;
 }
 
+function updateTurnTimer() {
+  const timer = $("turnTimer");
+  if (!timer) return;
+  const hand = room?.hand;
+  if (!hand || !hand.turnId || !hand.turnDeadline || hand.phase === "waiting" || hand.phase === "showdown") {
+    timer.textContent = "ТАЙМЕР ХОДА —";
+    timer.classList.remove("urgent");
+    return;
+  }
+  const seconds = Math.max(0, Math.ceil((Number(hand.turnDeadline) - Date.now()) / 1000));
+  const mm = String(Math.floor(seconds / 60)).padStart(2, "0");
+  const ss = String(seconds % 60).padStart(2, "0");
+  timer.textContent = "ДО КОНЦА ХОДА · " + mm + ":" + ss;
+  timer.classList.toggle("urgent", seconds <= 10);
+}
+
 function handleResult(result, errorId) {
   if (result && (result.error || result.ok === false)) {
     showError(errorId, result.error || "Не удалось выполнить действие");
@@ -313,6 +338,8 @@ function handleResult(result, errorId) {
   showError(errorId, "");
   return true;
 }
+
+setInterval(updateTurnTimer, 200);
 
 socket.on("connect", () => {
   myId = socket.id;
