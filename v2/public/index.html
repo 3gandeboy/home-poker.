@@ -142,7 +142,7 @@ function render(state){
   $("seats").append(seat);
  }
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
- $("board").innerHTML="";if(state.hand)state.hand.board.forEach(c=>$("board").append(cardNode(c)));
+ $("board").innerHTML="";if(state.hand)state.hand.board.forEach((c,i)=>$("board").append(cardNode(c,false,350+i*390)));
  const hand=state.hand;
  if(!hand)$("gameStatus").textContent="Ожидание начала раздачи";
  else if(hand.status==="complete"){
