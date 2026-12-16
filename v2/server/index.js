@@ -3,7 +3,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 const { Server } = require("socket.io");
-const { createTable, addPlayer, startHand, act, publicTableState } = require("./poker/engine");
+const { createTable, addPlayer, startHand, act, disconnectPlayer, publicTableState } = require("./poker/engine");
 
 const PORT = Number(process.env.PORT) || 3000;
 const server = http.createServer((req, res) => {
@@ -116,7 +116,11 @@ io.on("connection", (socket) => {
     const room = rooms.get(code);
     if (!room) return;
     const player = room.table.players.find((p) => p.id === socket.id);
-    if (player) player.connected = false;
+    if (player) disconnectPlayer(room.table, socket.id);
+    if (room.hostId === socket.id) {
+      const nextHost = room.table.players.find((p) => p.connected);
+      if (nextHost) room.hostId = nextHost.id;
+    }
     sendState(room);
     if (room.table.players.every((p) => !p.connected)) rooms.delete(code);
   });
