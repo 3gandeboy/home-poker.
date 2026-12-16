@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createTable, addPlayer, startHand, act } = require("./engine");
+const { createTable, addPlayer, startHand, act, disconnectPlayer } = require("./engine");
 
 test("creates a private table and deals a hand to seated players", () => {
   const table = createTable({ id: "room1", smallBlind: 5, bigBlind: 10 });
@@ -46,4 +46,20 @@ test("allows a short all-in call that does not cover the big blind", () => {
   assert.equal(short.stack, 0);
   assert.equal(short.allIn, true);
   assert.equal(short.streetContribution, 10);
+});
+
+test("disconnected players are excluded from the next hand", () => {
+  const table = createTable({ id: "room5", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 100 });
+  addPlayer(table, { id: "b", name: "B", stack: 100 });
+  addPlayer(table, { id: "c", name: "C", stack: 100 });
+  startHand(table);
+  disconnectPlayer(table, "c");
+  assert.equal(table.players.find((p) => p.id === "c").folded, true);
+  table.hand.status = "complete";
+  const next = startHand(table);
+  assert.equal(next.players.length, 3);
+  assert.equal(next.players.find((p) => p.id === "c").holeCards, undefined);
+  assert.equal(table.players.find((p) => p.id === "c").folded, true);
+  assert.equal(table.hand.currentPlayerId === "c", false);
 });
