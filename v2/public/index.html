@@ -38,6 +38,27 @@ button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;l
 .board .card{animation-duration:.42s}
 .chip-fly{animation:chipPop .28s ease-out both}
 @keyframes chipPop{from{opacity:0;transform:translateY(12px) scale(.6)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Premium private-club table finish */
+.table{border-color:#3a281b;background:
+radial-gradient(ellipse at 50% 45%,#397a52 0,#286342 42%,#17472f 72%,#103522 100%);
+box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a3d,inset 0 0 90px #06190e,0 28px 65px #000b}
+.table:before{inset:15px;border:1px solid #e6d3a066;box-shadow:inset 0 0 50px #09281755}
+.table:after{bottom:25px;letter-spacing:.42em;color:#e5d7b044}
+.center{width:min(440px,58%);padding:18px 12px;border-radius:22px;background:radial-gradient(ellipse,#0c2819a8 0%,#0c281966 58%,transparent 100%)}
+.pot{background:linear-gradient(180deg,#17291d,#09160f);border:1px solid #d9bd7a;box-shadow:0 0 0 3px #d9bd7a16,0 7px 22px #0008;color:#ffe4a3}
+.board{gap:8px;min-height:74px;margin:17px 0}
+.board .card{width:48px;height:67px;border-radius:8px;font-size:19px;box-shadow:0 8px 18px #0009,0 0 0 1px #fff8}
+.card{width:34px;height:47px;border-radius:6px;box-shadow:0 5px 13px #0009,0 0 0 1px #fff8;backface-visibility:hidden}
+.card.back{background:linear-gradient(135deg,#153b2a,#24583c);background-image:repeating-linear-gradient(45deg,#244b36 0 4px,#d8e6d9 4px 5px,#244b36 5px 9px);border:2px solid #f5e8c8;box-shadow:0 5px 13px #000a,inset 0 0 0 2px #244b36}
+.card.deal-slow{animation:liveDeal .78s cubic-bezier(.16,.76,.22,1) both}
+@keyframes liveDeal{0%{opacity:0;transform:translate(-28px,-24px) rotate(-18deg) scale(.72);filter:blur(2px)}65%{opacity:1;transform:translate(3px,2px) rotate(3deg) scale(1.04);filter:blur(0)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+.seat{border-color:#b9a47788;background:linear-gradient(145deg,#101b15f5,#09130ef7);box-shadow:0 9px 24px #020a06aa, inset 0 1px #ffffff18}
+.seat.me{border-color:#f1d99e;box-shadow:0 0 0 2px #e4c27a55,0 0 30px #e4c27a30,0 9px 24px #020a06aa}
+.seat.turn{border-color:#f1d99e;background:linear-gradient(145deg,#3a4b32f7,#17291cf7);box-shadow:0 0 0 2px #e4c27a66,0 0 34px #e4c27a44;animation:glow 1.8s infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px #e4c27a99,0 0 38px #e4c27a66}}
+.status{font-size:12px;letter-spacing:.045em;color:#fff4d8}
+@media(max-width:700px){.center{width:60%;padding:12px 5px}.board{gap:5px;margin:13px 0}.board .card{width:34px;height:48px;font-size:14px}.card{width:27px;height:38px}.table{box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 5px #302318,inset 0 0 0 8px #8e6a3d,inset 0 0 65px #06190e,0 20px 40px #000b}}
 </style>
 </head>
 <body>
@@ -64,7 +85,7 @@ button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;l
   <section id="game" class="hidden">
     <div class="room-head">
       <div><div class="section-title">ПРИВАТНЫЙ СТОЛ</div><div class="room-code" id="codeLabel">------</div></div>
-      <button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button>
+      <div style="display:flex;gap:8px;align-items:center"><button class="secondary" id="soundToggle" aria-pressed="false">♫ ЗВУК ВЫКЛ</button><button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button></div>
     </div>
     <div class="table">
       <div class="seats" id="seats"></div>
@@ -94,13 +115,18 @@ button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;l
 <script src="/socket.io/socket.io.js"></script>
 <script>
 const socket = io();
-let myId = null, roomCode = null, isHost = false, lastState = null;
+let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled = false, audioCtx = null, previousSoundState = null;
 const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
-function cardNode(card,back=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);el.style.animationDelay=(document.querySelectorAll(".card").length%12*55)+"ms";return el}
+function playTone(freq,duration=0.09,type="sine",volume=0.045){if(!soundEnabled)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);osc.frequency.exponentialRampToValueAtTime(Math.max(50,freq*0.62),audioCtx.currentTime+duration);gain.gain.setValueAtTime(volume,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch{}}
+function playCardSound(){playTone(1250,.055,"triangle",.035);setTimeout(()=>playTone(820,.07,"triangle",.025),55)}
+function playChipSound(){playTone(520,.11,"sine",.035);setTimeout(()=>playTone(760,.08,"triangle",.02),45)}
+function syncTableSounds(state){if(!soundEnabled)return;const hand=state.hand,prev=previousSoundState;if(hand&&(!prev||!prev.hand||hand.number!==prev.hand.number)){[0,1,2,3].forEach((_,i)=>setTimeout(playCardSound,260+i*390));}else if(hand&&prev&&prev.hand){if(hand.board.length>prev.hand.board.length){const added=hand.board.length-prev.hand.board.length;for(let i=0;i<added;i++)setTimeout(playCardSound,220+i*380)}else if(hand.lastAction&&(!prev.hand.lastAction||hand.lastAction!==prev.hand.lastAction))playChipSound();if(hand.currentPlayerId&&hand.currentPlayerId!==prev.hand.currentPlayerId)playTone(440,.045,"sine",.012);}previousSoundState={hand:hand?{number:hand.number,board:[...hand.board],lastAction:hand.lastAction,currentPlayerId:hand.currentPlayerId}:null};}
+function cardNode(card,back=false,delay=0){const el=document.createElement("div");el.className="card deal-slow"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
 function render(state){
+ syncTableSounds(state);
  lastState=state;
  $("seats").innerHTML="";
  for(const [seatIndex,p] of state.players.entries()){
@@ -111,8 +137,8 @@ function render(state){
   const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
   const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
   if(p.streetContribution>0){const bet=document.createElement("div");bet.className="chip-stack";const colors=["red","blue","black","gold"];const count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length]+" chip-fly";chip.textContent="";chip.style.animationDelay=(i*55)+"ms";bet.append(chip)}const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);seat.append(bet)}
-  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach(c=>cards.append(cardNode(c)));seat.append(cards)}
-  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true),cardNode(null,true));seat.append(backs)}
+  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach((c,i)=>cards.append(cardNode(c,false,450+i*620)));seat.append(cards)}
+  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true,450),cardNode(null,true,1070));seat.append(backs)}
   $("seats").append(seat);
  }
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
@@ -156,6 +182,7 @@ $("addBot").onclick=()=>socket.emit("addBot",{count:1});
 $("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
 $("allin").onclick=()=>socket.emit("playerAction",{action:"all_in"});
 $("raise").onclick=()=>{const amount=Number($("raiseAmount").value);if(!Number.isSafeInteger(amount)||amount<1)return toast("Проверь размер ставки");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount})};
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ ЗВУК ВКЛ":"♫ ЗВУК ВЫКЛ";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();playTone(660,.1,"sine",.035);toast("Звуки включены")}else toast("Звуки выключены")};
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
 $("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
 </script>
