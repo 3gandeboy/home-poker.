@@ -826,6 +826,40 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
 
 
 
+
+/* Colored perimeter bulbs and a clear active-player timer halo */
+.table-wrap>.table:after{
+ border:10px dotted transparent!important;
+ background:
+  radial-gradient(circle,#ffe57a 0 2.4px,transparent 3.2px) 0 0/26px 26px,
+  radial-gradient(circle,#e94c45 0 2.4px,transparent 3.2px) 13px 13px/26px 26px,
+  radial-gradient(circle,#69dc80 0 2.4px,transparent 3.2px) 0 13px/26px 26px,
+  radial-gradient(circle,#83dfff 0 2.4px,transparent 3.2px) 13px 0/26px 26px!important;
+ padding:5px!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important
+}
+.table-wrap .seat.clock-active .avatar{
+ box-shadow:0 0 0 2px #ffe18a,0 0 0 5px #6b4c23,0 0 17px #f3cf6caa,0 3px 10px #000d!important;
+ animation:avatarTimerHalo 1.15s ease-in-out infinite alternate!important
+}
+@keyframes avatarTimerHalo{
+ from{filter:brightness(1);box-shadow:0 0 0 2px #ffe18a,0 0 0 5px #6b4c23,0 0 12px #f3cf6c88,0 3px 10px #000d}
+ to{filter:brightness(1.12);box-shadow:0 0 0 3px #fff0b0,0 0 0 6px #8b622a,0 0 21px #f3cf6ccc,0 3px 10px #000d}
+}
+.table-wrap .seat.clock-active .seat-clock.urgent~.avatar{animation:urgentAvatarHalo .45s infinite alternate!important}
+@keyframes urgentAvatarHalo{
+ from{box-shadow:0 0 0 2px #ffb05c,0 0 13px #e74b36aa,0 3px 10px #000d}
+ to{box-shadow:0 0 0 4px #ff6b45,0 0 22px #ef382dcc,0 3px 10px #000d}
+}
+.table-wrap .seat.me .cards .card{width:28px!important;height:40px!important;font-size:13px!important}
+.table-wrap .seat.me .cards{gap:4px!important;margin-top:5px!important}
+@media(max-width:420px){
+ .table-wrap .seat.me .cards .card{width:25px!important;height:36px!important;font-size:12px!important}
+}
+
 /* ===== REF 1: DARK WINTER POKERWORLD FINISH ===== */
 html,body{background:#080604!important;color:#f8f0df!important}
 body{
