@@ -523,7 +523,7 @@ function syncTableSounds(state){
  previousSoundState={hand:hand?{number:hand.number,board:[...hand.board],lastAction:hand.lastAction?{...hand.lastAction}:null,currentPlayerId:hand.currentPlayerId}:null};
 }
 function cardNode(card,back=false,delay=0,animate=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");el.textContent=back?"":cardLabel(card);if(animate)el.style.animationDelay=delay+"ms";return el}
-function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
+function enterRoom(code,host){roomCode=code;isHost=host;try{localStorage.setItem("hp_room_session",JSON.stringify({code,playerName:$("nickname").value.trim()||localStorage.getItem("hp_player_name")||"",host:!!host}))}catch{} $("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
 
 function renderChipStacks(container,amount,bigBlind,isPot=false){
  const value=Math.max(0,Math.floor(Number(amount)||0));
@@ -672,21 +672,22 @@ function render(state){
   document.querySelectorAll("[data-raise-preset]").forEach(b=>b.onclick=()=>setRaiseValue(b.dataset.raisePreset==="min"?min:b.dataset.raisePreset==="half"?half:b.dataset.raisePreset==="pot"?pot:max));
  }else{$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""}
 }
-socket.on("connect",()=>{myId=socket.id;});
+socket.on("connect",()=>{myId=socket.id;try{const saved=JSON.parse(localStorage.getItem("hp_room_session")||"null");if(saved&&saved.code&&saved.playerName){$("nickname").value=saved.playerName;socket.emit("resumeRoom",saved)}}catch{}});
 socket.on("disconnect",()=>toast("Соединение с сервером потеряно. Перезагрузи страницу."));
 socket.on("connect_error",()=>toast("Не удалось подключиться к серверу. Проверь интернет и обнови страницу."));
 socket.on("connected",()=>{});
 socket.on("roomCreated",({code})=>enterRoom(code,true));
 socket.on("roomJoined",({code})=>enterRoom(code,false));
+socket.on("roomResumed",({code,isHost})=>{enterRoom(code,isHost);toast("Ты вернулся за свой стол")});
 socket.on("tableState",render);
 socket.on("actionError",({message})=>toast(message));
-$("create").onclick=()=>{
+$("create").onclick=()=>{try{localStorage.setItem("hp_player_name",$("nickname").value.trim())}catch{}
  const playerName=$("nickname").value.trim(),smallBlind=Number($("smallblind").value),bigBlind=Number($("bigblind").value);
  if(!playerName)return toast("Введи свой ник");
  if(!Number.isSafeInteger(smallBlind)||!Number.isSafeInteger(bigBlind)||smallBlind<1||bigBlind<=smallBlind)return toast("Проверь размеры блайндов");
  socket.emit("createRoom",{playerName,tableName:$("tablename").value,smallBlind,bigBlind,maxPlayers:9});
 };
-$("join").onclick=()=>{const playerName=$("nickname").value.trim(),code=$("roomcode").value.trim();if(!playerName)return toast("Введи свой ник");if(!code)return toast("Введи код стола");socket.emit("joinRoom",{playerName,code})};
+$("join").onclick=()=>{const playerName=$("nickname").value.trim(),code=$("roomcode").value.trim();try{localStorage.setItem("hp_player_name",playerName)}catch{}if(!playerName)return toast("Введи свой ник");if(!code)return toast("Введи код стола");socket.emit("joinRoom",{playerName,code})};
 $("start").onclick=()=>{if(!socket.connected)return toast("Нет соединения с сервером");if(!isHost)return toast("Начать раздачу может только создатель стола");socket.emit("startHand")};
 $("addBot").onclick=()=>{if(!socket.connected)return toast("Нет соединения с сервером");if(!isHost)return toast("Добавлять ботов может только создатель стола");socket.emit("addBot",{count:1})};
 $("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
