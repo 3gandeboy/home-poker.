@@ -49,11 +49,11 @@ function postChips(player, amount) {
 
 function startHand(table) {
   if (table.hand && table.hand.status === "playing") throw new Error("A hand is already running");
-  const ready = table.players.filter((p) => p.stack > 0);
+  const ready = table.players.filter((p) => p.stack > 0 && p.connected);
   if (ready.length < 2) throw new Error("At least two funded players are required");
   table.handNumber += 1;
   for (const p of table.players) {
-    p.folded = false;
+    p.folded = !p.connected;
     p.allIn = false;
     p.holeCards = [];
     p.streetContribution = 0;
