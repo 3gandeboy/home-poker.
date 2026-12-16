@@ -195,6 +195,103 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .table-wrap .felt-stack .stack-chip{width:14px;height:6px}
  .table-wrap .felt-stack .chip-denom{font-size:6px}
 }
+
+/* Unified proportional poker-table layout */
+.table-wrap{
+  width:100%;max-width:1120px;height:660px;margin:0 auto;position:relative;
+  isolation:isolate;overflow:visible;
+}
+.table-wrap>.table{
+  position:absolute;inset:82px 8.5% 82px;height:auto;width:auto;margin:0;
+  overflow:hidden;border-width:11px;border-radius:50% / 43%;
+  background:radial-gradient(ellipse at 50% 42%,#286b9b 0,#174d78 52%,#0a2b49 100%);
+  box-shadow:inset 0 0 0 2px #c0d8e8,inset 0 0 0 6px #19344f,inset 0 0 55px #04182a,0 22px 48px #0009;
+}
+.table-wrap>.table:before{inset:12px;border:1px solid #d6e8f366}
+.table-wrap>.table:after{bottom:17px;font-size:8px;letter-spacing:.3em}
+.table-wrap .center{
+  left:50%;top:50%;width:68%;padding:8px 4px;z-index:3;
+  background:radial-gradient(ellipse,#08243a88 0%,#08243a44 62%,transparent 100%);
+}
+.table-wrap .pot{font-size:12px;padding:7px 15px}
+.table-wrap .board{gap:7px;min-height:64px;margin:12px 0}
+.table-wrap .board .card{width:43px;height:60px;font-size:17px;border-radius:7px}
+.table-wrap .status{font-size:11px}
+.table-wrap .seats{inset:0;z-index:4}
+.table-wrap .seat{
+  width:116px;max-width:116px;min-height:66px;padding:5px 7px 4px;
+  border-radius:11px;overflow:hidden;transform:translate(-50%,-50%);
+  background:linear-gradient(145deg,#101d2cf5,#091522f7);
+  border:1px solid #91b5d088;box-shadow:0 5px 14px #0009,0 0 0 2px #07172977;
+}
+.table-wrap .seat:nth-child(1){left:50%;top:5%}
+.table-wrap .seat:nth-child(2){left:82%;top:16%}
+.table-wrap .seat:nth-child(3){left:94%;top:39%}
+.table-wrap .seat:nth-child(4){left:88%;top:68%}
+.table-wrap .seat:nth-child(5){left:72%;top:91%}
+.table-wrap .seat:nth-child(6){left:50%;top:96%}
+.table-wrap .seat:nth-child(7){left:28%;top:91%}
+.table-wrap .seat:nth-child(8){left:12%;top:68%}
+.table-wrap .seat:nth-child(9){left:6%;top:39%}
+.table-wrap .playerline{gap:5px;justify-content:center}
+.table-wrap .avatar{width:25px;height:25px;flex:0 0 25px;font-size:11px}
+.table-wrap .seat-name{font-size:10px;line-height:1.15;max-width:76px}
+.table-wrap .stack{font-size:10px;line-height:1.15;margin-top:2px}
+.table-wrap .seat-meta{font-size:7px;line-height:1.2;margin-top:2px}
+.table-wrap .cards{gap:3px;min-height:27px;margin-top:4px}
+.table-wrap .cards .card{width:21px;height:29px;font-size:10px;border-radius:4px}
+.table-wrap .player-hands{display:none}
+.table-wrap .felt-stack{
+  min-width:48px;height:29px;padding:2px 5px;border-radius:7px;
+  background:#061b2b99;border-color:#a9c8dd55;
+}
+.table-wrap .felt-stack .stack-chip{width:15px;height:6px}
+.table-wrap .felt-stack .chip-denom{font-size:6px}
+.table-wrap .table-props{opacity:.35}
+.table-wrap .prop-glass{left:13%;top:23%;font-size:20px}
+.table-wrap .prop-cig{right:13%;top:23%;font-size:17px}
+.table-wrap .prop-device{right:14%;bottom:22%;font-size:20px}
+@media(max-width:700px){
+  .table-wrap{height:570px;max-width:100%;margin:0 auto}
+  .table-wrap>.table{inset:70px 3% 70px;border-width:8px}
+  .table-wrap>.table:before{inset:7px}
+  .table-wrap>.table:after{bottom:12px;font-size:6px;letter-spacing:.22em}
+  .table-wrap .center{width:76%;padding:7px 2px}
+  .table-wrap .pot{font-size:10px;padding:6px 10px}
+  .table-wrap .board{gap:4px;min-height:48px;margin:9px 0}
+  .table-wrap .board .card{width:29px;height:41px;font-size:13px;border-radius:5px}
+  .table-wrap .status{font-size:9px}
+  .table-wrap .seat{width:82px;max-width:82px;min-height:58px;padding:4px 3px;border-radius:9px}
+  .table-wrap .seat:nth-child(1){left:50%;top:5%}
+  .table-wrap .seat:nth-child(2){left:82%;top:17%}
+  .table-wrap .seat:nth-child(3){left:91%;top:40%}
+  .table-wrap .seat:nth-child(4){left:88%;top:68%}
+  .table-wrap .seat:nth-child(5){left:72%;top:91%}
+  .table-wrap .seat:nth-child(6){left:50%;top:96%}
+  .table-wrap .seat:nth-child(7){left:28%;top:91%}
+  .table-wrap .seat:nth-child(8){left:12%;top:68%}
+  .table-wrap .seat:nth-child(9){left:9%;top:40%}
+  .table-wrap .avatar{width:20px;height:20px;flex-basis:20px;font-size:9px}
+  .table-wrap .seat-name{font-size:8px;max-width:53px}
+  .table-wrap .stack{font-size:8px}
+  .table-wrap .seat-meta{font-size:6px}
+  .table-wrap .cards{gap:2px;min-height:23px;margin-top:3px}
+  .table-wrap .cards .card{width:17px;height:24px;font-size:8px}
+  .table-wrap .felt-stack{min-width:37px;height:24px;padding:2px 3px;gap:2px}
+  .table-wrap .felt-stack .stack-chip{width:12px;height:5px}
+  .table-wrap .felt-stack .chip-denom{font-size:5px}
+  .table-wrap .prop-glass{left:13%;top:24%;font-size:16px}
+  .table-wrap .prop-cig{right:13%;top:24%;font-size:14px}
+  .table-wrap .prop-device{right:13%;bottom:23%;font-size:16px}
+}
+@media(max-width:380px){
+  .table-wrap{height:545px}
+  .table-wrap .seat{width:76px;max-width:76px}
+  .table-wrap .seat-name{max-width:48px;font-size:7px}
+  .table-wrap .avatar{width:18px;height:18px;flex-basis:18px}
+  .table-wrap .board .card{width:26px;height:37px}
+}
+
 </style>
 </head>
 <body>
