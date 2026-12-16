@@ -1291,6 +1291,22 @@ body:after{opacity:.12!important;pointer-events:none!important}
  #game #playerActions button{height:48px!important;min-height:48px!important}
 }
 
+
+/* Refined corner holly and beer-glass artwork */
+#game .table-decor.holly{width:52px!important;height:38px!important;display:block!important}
+#game .table-decor.holly svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px #000b)}
+#game .table-decor.holly-left{left:2%!important;top:2%!important}
+#game .table-decor.holly-right{right:2%!important;top:2%!important;transform:scaleX(-1)}
+#game .table-decor.beer{
+ left:12%!important;top:20%!important;width:34px!important;height:40px!important;
+ display:block!important;background:none!important;border:0!important;padding:0!important;
+}
+#game .table-decor.beer svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 4px #000b)}
+@media(max-width:700px){
+ #game .table-decor.holly{width:40px!important;height:30px!important}
+ #game .table-decor.beer{left:11%!important;top:22%!important;width:28px!important;height:33px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1322,8 +1338,8 @@ body:after{opacity:.12!important;pointer-events:none!important}
       <div class="table-wrap">
         <div class="table">
           <div class="felt-brand"><span>World Poker Club</span><strong>HOLD 'EM</strong></div>
-          <div class="table-decor holly holly-left">✦</div><div class="table-decor holly holly-right">✦</div>
-          <div class="table-decor beer">◉</div><div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
+          <div class="table-decor holly holly-left" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div><div class="table-decor holly holly-right" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div>
+          <div class="table-decor beer" aria-hidden="true"><svg viewBox="0 0 42 48"><path d="M7 12h25l-3 31H10L7 12Z" fill="#d88a24" stroke="#f5d58b" stroke-width="2"/><path d="M31 19h4c7 0 7 15 0 15h-5" fill="none" stroke="#f5d58b" stroke-width="4"/><path d="M7 13c-3-7 3-10 7-7 3-7 10-6 12 0 6-4 12 2 7 8H8Z" fill="#fff1d2" stroke="#e6d3ad" stroke-width="1.5"/><path d="M12 19h15l-2 19H14Z" fill="#f3b33f" opacity=".8"/></svg></div><div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
           <div class="center">
             <div class="pot" id="pot">БАНК · 0</div>
             <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
