@@ -100,7 +100,72 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .table{margin-left:53px;margin-right:53px;height:500px}
  .seat{width:86px;max-width:86px}
  .center{width:82%}
-}</style>
+}
+/* Players sit around the rail, not on the felt */
+.table-wrap{height:690px;position:relative;margin:0 auto;isolation:isolate}
+.table-wrap>.table{position:absolute;inset:68px 82px 72px;height:auto;overflow:visible}
+.table-wrap>.table:before{inset:12px}
+.table-wrap>.table:after{bottom:15px}
+.table-wrap .center{z-index:1}
+.table-wrap .seats{position:absolute;inset:0;z-index:3;pointer-events:none}
+.table-wrap .seat{width:clamp(104px,12%,138px);min-height:84px;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:7px 6px;background:linear-gradient(145deg,#101b15f7,#08120cf7);border:1px solid #c5a873aa;box-shadow:0 10px 24px #000b,0 0 0 3px #090f0b88}
+.table-wrap .seat:nth-child(1){left:50%;top:3%}
+.table-wrap .seat:nth-child(2){left:73%;top:9%}
+.table-wrap .seat:nth-child(3){left:93%;top:29%}
+.table-wrap .seat:nth-child(4){left:94%;top:67%}
+.table-wrap .seat:nth-child(5){left:73%;top:91%}
+.table-wrap .seat:nth-child(6){left:50%;top:97%}
+.table-wrap .seat:nth-child(7){left:27%;top:91%}
+.table-wrap .seat:nth-child(8){left:6%;top:67%}
+.table-wrap .seat:nth-child(9){left:7%;top:29%}
+.stack-visual{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:24px;margin:3px auto 0;filter:drop-shadow(0 3px 2px #0008)}
+.chip-column{display:flex;flex-direction:column-reverse;align-items:center;min-width:16px;position:relative}
+.stack-chip{width:19px;height:8px;margin-top:-3px;border-radius:50%;border:1.5px dashed #fff9;box-shadow:0 2px 1px #0009,inset 0 1px 1px #fff8;position:relative}
+.stack-chip.green{background:repeating-linear-gradient(90deg,#1d8b54 0 3px,#c3edb4 3px 4px)}
+.stack-chip.red{background:repeating-linear-gradient(90deg,#b92e32 0 3px,#ffd1bd 3px 4px)}
+.stack-chip.blue{background:repeating-linear-gradient(90deg,#2459ad 0 3px,#c5d8ff 3px 4px)}
+.stack-chip.black{background:repeating-linear-gradient(90deg,#252b2a 0 3px,#b8c2bd 3px 4px)}
+.stack-chip.gold{background:repeating-linear-gradient(90deg,#a8781e 0 3px,#ffe9a4 3px 4px)}
+.chip-denom{font-size:7px;color:#f5e6bf;line-height:1;margin-top:3px;font-weight:900}
+.pot-chips{height:28px;display:flex;justify-content:center;align-items:flex-end;gap:7px;margin:7px auto 0;filter:drop-shadow(0 4px 3px #0008)}
+.pot-chips .stack-chip{width:23px;height:9px}
+.pot-chips .chip-column{min-width:20px}
+.player-hands{height:17px;width:58px;margin:3px auto -2px;display:block;opacity:.92;filter:drop-shadow(0 2px 2px #0009)}
+.player-hands path{fill:#c58c63;stroke:#e6b38b;stroke-width:1.2}
+.player-hands .cuff{fill:#263d31;stroke:#8ba38d}
+.table-props{position:absolute;inset:0;pointer-events:none;z-index:0}
+.table-props span{position:absolute;filter:drop-shadow(0 4px 4px #0008);opacity:.85}
+.prop-glass{left:10%;top:20%;font-size:28px;transform:rotate(-12deg)}
+.prop-cig{right:11%;top:22%;font-size:23px;transform:rotate(30deg)}
+.prop-device{right:13%;bottom:21%;font-size:28px;color:#c5c6c0;text-shadow:0 1px 3px #000}
+@media(max-width:700px){
+ .table-wrap{height:610px}
+ .table-wrap>.table{inset:66px 22px 65px}
+ .table-wrap .seat{width:clamp(88px,25%,110px);min-height:78px;padding:5px 3px}
+ .table-wrap .seat:nth-child(1){left:50%;top:3%}
+ .table-wrap .seat:nth-child(2){left:76%;top:10%}
+ .table-wrap .seat:nth-child(3){left:95%;top:31%}
+ .table-wrap .seat:nth-child(4){left:94%;top:70%}
+ .table-wrap .seat:nth-child(5){left:74%;top:92%}
+ .table-wrap .seat:nth-child(6){left:50%;top:98%}
+ .table-wrap .seat:nth-child(7){left:26%;top:92%}
+ .table-wrap .seat:nth-child(8){left:6%;top:70%}
+ .table-wrap .seat:nth-child(9){left:5%;top:31%}
+ .table-wrap .avatar{width:24px;height:24px;flex-basis:24px}
+ .table-wrap .seat-name{font-size:9px}
+ .table-wrap .stack{font-size:9px}
+ .table-wrap .center{width:67%;padding:8px 3px}
+ .table-wrap .board{gap:3px;margin:9px 0;min-height:50px}
+ .table-wrap .board .card{width:29px;height:41px;font-size:13px}
+ .table-wrap .prop-glass{left:8%;top:22%;font-size:21px}
+ .table-wrap .prop-cig{right:8%;top:23%;font-size:18px}
+ .table-wrap .prop-device{right:8%;bottom:20%;font-size:22px}
+ .stack-visual{height:18px;gap:3px}
+ .stack-chip{width:15px;height:7px}
+ .chip-denom{font-size:6px}
+ .player-hands{width:46px;height:14px}
+}
+</style>
 </head>
 <body>
 <main>
@@ -128,13 +193,17 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
       <div><div class="section-title">ПРИВАТНЫЙ СТОЛ</div><div class="room-code" id="codeLabel">------</div></div>
       <div style="display:flex;gap:8px;align-items:center"><button class="secondary" id="soundToggle" aria-pressed="false">♫ ЗВУК ВЫКЛ</button><button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button></div>
     </div>
-    <div class="table">
-      <div class="seats" id="seats"></div>
-      <div class="center">
-        <div class="pot" id="pot">БАНК · 0</div>
-        <div class="board" id="board"></div>
-        <div class="status" id="gameStatus">Ожидание игроков</div>
+    <div class="table-wrap">
+      <div class="table">
+        <div class="center">
+          <div class="pot" id="pot">БАНК · 0</div>
+          <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
+          <div class="board" id="board"></div>
+          <div class="status" id="gameStatus">Ожидание игроков</div>
+        </div>
+        <div class="table-props" aria-hidden="true"><span class="prop-glass">🥃</span><span class="prop-cig">🚬</span><span class="prop-device">▰</span></div>
       </div>
+      <div class="seats" id="seats"></div>
     </div>
     <div class="panel" style="margin-top:16px">
       <div class="section-title">УПРАВЛЕНИЕ ИГРОЙ</div>
@@ -207,6 +276,23 @@ function syncTableSounds(state){
 function cardNode(card,back=false,delay=0,animate=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");el.textContent=back?"":cardLabel(card);if(animate)el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
 
+function renderChipStacks(container,amount,bigBlind,isPot=false){
+ const value=Math.max(0,Math.floor(Number(amount)||0));
+ const unit=Math.max(1,Math.floor(Number(bigBlind)||20));
+ const denoms=[{v:unit*25,c:"black",n:"25 BB"},{v:unit*5,c:"blue",n:"5 BB"},{v:unit,c:"green",n:"1 BB"}];
+ let rest=value;container.replaceChildren();
+ denoms.forEach(d=>{
+  const count=Math.floor(rest/d.v);rest-=count*d.v;
+  if(!count)return;
+  const col=document.createElement("div");col.className="chip-column";
+  const shown=Math.min(count,isPot?12:8);
+  for(let i=0;i<shown;i++){const chip=document.createElement("i");chip.className="stack-chip "+d.c;col.append(chip)}
+  const label=document.createElement("span");label.className="chip-denom";label.textContent=(count>shown?shown+"×":"")+d.n;col.append(label);
+  container.append(col);
+ });
+ if(rest>0){const col=document.createElement("div");col.className="chip-column";const chip=document.createElement("i");chip.className="stack-chip red";col.append(chip);const label=document.createElement("span");label.className="chip-denom";label.textContent=rest.toLocaleString("ru-RU");col.append(label);container.append(col)}
+ if(value>0)container.dataset.amount=String(value);else container.dataset.amount="0";
+}
 function cardKey(c){return c?"face:"+cardLabel(c):"back"}
 function syncCardRow(container,cards,back=false,animate=false){
  const wanted=(cards||[]).map(c=>back?"back":cardKey(c));
@@ -225,17 +311,17 @@ function makeSeat(p){
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
- const cards=document.createElement("div");cards.className="cards";seat.append(cards);
+ const chips=document.createElement("div");chips.className="stack-visual";seat.append(chips);\n const cards=document.createElement("div");cards.className="cards";seat.append(cards);\n const hands=document.createElement("div");hands.innerHTML="<svg class=\"player-hands\" viewBox=\"0 0 100 30\" aria-hidden=\"true\"><path d=\"M4 23 Q10 13 22 13 L34 14 Q39 7 43 9 Q46 10 43 16 L53 8 Q57 5 60 8 Q62 10 58 15 L67 10 Q72 8 74 12 Q75 15 69 19 L80 17 Q86 17 85 22 Q83 27 68 27 L22 28 Q10 29 4 23Z\"/><path class=\"cuff\" d=\"M3 19 Q10 12 18 13 L24 25 Q14 31 5 25Z\"/></svg>";seat.append(hands.firstElementChild);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
- const [line,stack,meta,bet,cards]=seat.children;
+ const [line,stack,meta,bet,stackVisual,cards]=seat.children;
  const [avatar,name,dealer]=line.children;
  avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
- stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";
+ stack.textContent=p.stack.toLocaleString("ru-RU");\n renderChipStacks(stackVisual,p.stack,state.blinds&&state.blinds.big||20);
  meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
  const betKey=String(p.streetContribution||0);
  if(bet.dataset.amount!==betKey){
@@ -267,7 +353,7 @@ function render(state){
  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
 
- $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
+ $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");\n renderChipStacks($("potChips"),state.hand?state.hand.pot:0,state.blinds&&state.blinds.big||20,true);
  const board=$("board");
  if(isNewHand)board.replaceChildren();
  if(state.hand){
