@@ -71,8 +71,9 @@ test("dealer button rotates to the next funded connected seat", () => {
   addPlayer(table, { id: "c", name: "C", stack: 200 });
   const first = startHand(table);
   const firstDealer = first.hand.dealerPlayerId;
-  const actor = table.hand.currentPlayerId;
-  act(table, actor, "fold");
+  act(table, table.hand.currentPlayerId, "fold");
+  act(table, table.hand.currentPlayerId, "fold");
+  assert.equal(table.hand.status, "complete");
   const second = startHand(table);
   assert.notEqual(second.hand.dealerPlayerId, firstDealer);
   assert.equal(second.hand.dealerPlayerId, "b");
