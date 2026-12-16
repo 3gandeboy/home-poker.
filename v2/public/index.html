@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101815">
+<title>HOME POKER — Private Club</title>
+<style>
+:root{color-scheme:dark;--bg:#101815;--panel:#19231e;--panel2:#202d26;--line:#34463b;--text:#f2f5ef;--muted:#a9b8ad;--green:#9ad5a7;--gold:#e4c27a;--red:#e78b83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#294333 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(980px,100%);margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.brand{font-weight:850;letter-spacing:.13em;font-size:19px}.brand span{color:var(--green)}.tag{color:var(--muted);font-size:12px;letter-spacing:.12em}
+h1{font-size:clamp(28px,6vw,48px);line-height:1.04;margin:10px 0}.lead{color:var(--muted);max-width:540px;margin:12px 0 28px}
+.panel{background:linear-gradient(145deg,#1d2a22,#17211b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 16px 50px #0003}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{color:var(--muted);font-size:12px}.field input{width:100%;border:1px solid var(--line);border-radius:11px;background:#101914;color:var(--text);padding:13px;font:inherit;outline:none}.field input:focus{border-color:var(--green)}
+button{border:0;border-radius:12px;padding:13px 18px;font:700 14px system-ui;cursor:pointer;transition:transform .12s,filter .12s}button:active{transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--green);color:#102017}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{background:#462b2a;color:#ffd9d4;border:1px solid #77423e}.gold{background:var(--gold);color:#241b0b}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.section-title{font-size:12px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.hidden{display:none!important}.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}.room-code{font-size:22px;font-weight:850;letter-spacing:.18em;color:var(--gold)}.table{border:1px solid #46624e;border-radius:28px;padding:24px 16px;background:radial-gradient(ellipse,#245337,#173b29 58%,#14251b);min-height:260px;box-shadow:inset 0 0 40px #07150d}
+.seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.seat{background:#101a14c9;border:1px solid #4b6652;border-radius:14px;padding:12px;min-height:78px;text-align:center}.seat.me{border-color:var(--gold);box-shadow:0 0 0 1px #e4c27a55}.seat.turn{background:#2b4934;border-color:var(--green)}.seat-name{font-weight:750;overflow-wrap:anywhere}.stack{color:var(--green);font-size:13px}.seat-meta{color:var(--muted);font-size:11px}.cards{display:flex;justify-content:center;gap:6px;margin-top:7px}.card{width:32px;height:44px;background:#f5f3ed;color:#17221a;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:850;box-shadow:0 2px 4px #0005}.card.red{color:#bd3e3a}.card.back{background:repeating-linear-gradient(45deg,#244b36,#244b36 4px,#d8e6d9 4px,#d8e6d9 6px);color:transparent;border:2px solid #f5f3ed}
+.center{padding:18px 8px;text-align:center}.pot{font-size:22px;font-weight:850;color:var(--gold)}.board{display:flex;justify-content:center;gap:7px;min-height:50px;margin:10px}.status{color:var(--muted);font-size:13px}.game-controls{margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.game-controls button{min-width:100px}.hint{color:var(--muted);font-size:12px;margin-top:14px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#26382d;border:1px solid #59715e;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0008;z-index:5}
+@media(max-width:620px){main{padding:18px 12px 36px}.grid{grid-template-columns:1fr}.panel{padding:16px}.table{padding:14px 9px;border-radius:20px}.seats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.seat{padding:9px;min-height:70px}.card{width:27px;height:38px}.room-code{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">HOME <span>POKER</span></div><div class="tag">PRIVATE CLUB · TEXAS HOLD'EM</div></div>
+  <section id="lobby">
+    <h1>Своя игра.<br><span style="color:var(--green)">Свои правила.</span></h1>
+    <p class="lead">Создай приватный стол и пригласи друзей по коду. До 9 игроков, виртуальные фишки и игра в реальном времени.</p>
+    <div class="panel">
+      <div class="section-title">Новый стол или вход по коду</div>
+      <div class="grid">
+        <div class="field"><label for="nickname">ТВОЙ НИК</label><input id="nickname" maxlength="24" placeholder="Например, Artem" autocomplete="nickname"></div>
+        <div class="field"><label for="tablename">НАЗВАНИЕ СТОЛА</label><input id="tablename" maxlength="40" value="Наша домашняя игра"></div>
+        <div class="field"><label for="smallblind">МАЛЫЙ БЛАЙН</label><input id="smallblind" type="number" min="1" value="10"></div>
+        <div class="field"><label for="bigblind">БОЛЬШОЙ БЛАЙН</label><input id="bigblind" type="number" min="2" value="20"></div>
+      </div>
+      <div class="actions"><button class="primary" id="create">СОЗДАТЬ СТОЛ</button></div>
+      <div style="height:1px;background:var(--line);margin:22px 0"></div>
+      <div class="field"><label for="roomcode">КОД ПРИГЛАШЕНИЯ</label><input id="roomcode" maxlength="6" placeholder="Например, A1B2C3" autocapitalize="characters"></div>
+      <div class="actions"><button class="secondary" id="join">ВОЙТИ ПО КОДУ</button></div>
+    </div>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="room-head">
+      <div><div class="section-title">ПРИВАТНЫЙ СТОЛ</div><div class="room-code" id="codeLabel">------</div></div>
+      <button class="secondary" id="copyCode">КОПИРОВАТЬ КОД</button>
+    </div>
+    <div class="table">
+      <div class="seats" id="seats"></div>
+      <div class="center">
+        <div class="pot" id="pot">БАНК · 0</div>
+        <div class="board" id="board"></div>
+        <div class="status" id="gameStatus">Ожидание игроков</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <div class="section-title">УПРАВЛЕНИЕ ИГРОЙ</div>
+      <div class="actions" id="hostActions"><button class="primary" id="start">НАЧАТЬ РАЗДАЧУ</button></div>
+      <div class="game-controls hidden" id="playerActions">
+        <button class="danger" id="fold">ФОЛД</button>
+        <button class="secondary" id="checkCall">ЧЕК</button>
+        <button class="gold" id="allin">ALL-IN</button>
+      </div>
+      <div class="field hidden" id="raiseField" style="margin-top:12px;max-width:260px;margin-left:auto;margin-right:auto">
+        <label for="raiseAmount">РАЗМЕР СТАВКИ (ОБЩАЯ СУММА НА УЛИЦЕ)</label><input id="raiseAmount" type="number" min="1" value="40">
+        <button class="primary" id="raise" style="margin-top:8px">ПОСТАВИТЬ / ПОВЫСИТЬ</button>
+      </div>
+      <div class="hint">Фишки виртуальные. Карты и действия обрабатываются сервером.</div>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+let myId = null, roomCode = null, isHost = false, lastState = null;
+const $ = (id) => document.getElementById(id);
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
+function cardNode(card,back=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);return el}
+function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
+function render(state){
+ lastState=state;
+ $("seats").innerHTML="";
+ for(const p of state.players){
+  const seat=document.createElement("div");seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
+  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":"");seat.append(name);
+  const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
+  const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
+  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach(c=>cards.append(cardNode(c)));seat.append(cards)}
+  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true),cardNode(null,true));seat.append(backs)}
+  $("seats").append(seat);
+ }
+ $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
+ $("board").innerHTML="";if(state.hand)state.hand.board.forEach(c=>$("board").append(cardNode(c)));
+ const hand=state.hand;
+ if(!hand)$("gameStatus").textContent="Ожидание начала раздачи";
+ else if(hand.status==="complete"){
+  const winners=(hand.winners||[]).map(w=>{const p=state.players.find(x=>x.id===w.playerId);return (p?p.name:"Игрок")+" +"+w.amount+" ("+w.handName+")"}).join(" · ");
+  $("gameStatus").textContent=winners||"Раздача завершена";
+ }else{
+  const actor=state.players.find(p=>p.id===hand.currentPlayerId);
+  $("gameStatus").textContent=hand.street.toUpperCase()+" · "+(actor?"Ход: "+actor.name:"Ожидание")+" · Ставка: "+hand.currentBet;
+ }
+ const me=state.players.find(p=>p.id===myId);
+ const myTurn=Boolean(hand&&hand.status==="playing"&&hand.currentPlayerId===myId);
+ $("playerActions").classList.toggle("hidden",!myTurn);
+ $("raiseField").classList.toggle("hidden",!myTurn);
+ $("hostActions").classList.toggle("hidden",!isHost||Boolean(hand&&hand.status==="playing"));
+ if(myTurn&&me){
+  const call=Math.max(0,hand.currentBet-me.streetContribution);
+  $("checkCall").textContent=call>0?"КОЛЛ · "+call:"ЧЕК";
+  $("checkCall").onclick=()=>socket.emit("playerAction",{action:call>0?"call":"check"});
+  $("raiseAmount").value=Math.max(hand.currentBet+hand.minRaise,hand.currentBet===0?20:hand.currentBet+20);
+ }
+}
+socket.on("connect",()=>{myId=socket.id});
+socket.on("connected",()=>{});
+socket.on("roomCreated",({code})=>enterRoom(code,true));
+socket.on("roomJoined",({code})=>enterRoom(code,false));
+socket.on("tableState",render);
+socket.on("actionError",({message})=>toast(message));
+$("create").onclick=()=>{
+ const playerName=$("nickname").value.trim(),smallBlind=Number($("smallblind").value),bigBlind=Number($("bigblind").value);
+ if(!playerName)return toast("Введи свой ник");
+ if(!Number.isSafeInteger(smallBlind)||!Number.isSafeInteger(bigBlind)||smallBlind<1||bigBlind<=smallBlind)return toast("Проверь размеры блайндов");
+ socket.emit("createRoom",{playerName,tableName:$("tablename").value,smallBlind,bigBlind,maxPlayers:9});
+};
+$("join").onclick=()=>{const playerName=$("nickname").value.trim(),code=$("roomcode").value.trim();if(!playerName)return toast("Введи свой ник");if(!code)return toast("Введи код стола");socket.emit("joinRoom",{playerName,code})};
+$("start").onclick=()=>socket.emit("startHand");
+$("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
+$("allin").onclick=()=>socket.emit("playerAction",{action:"all_in"});
+$("raise").onclick=()=>{const amount=Number($("raiseAmount").value);if(!Number.isSafeInteger(amount)||amount<1)return toast("Проверь размер ставки");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount})};
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
+$("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
+</script>
+</body>
+</html>
