@@ -292,6 +292,41 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
   .table-wrap .board .card{width:26px;height:37px}
 }
 
+
+/* Signature HOME POKER table: sculpted walnut rail and midnight-blue speed cloth */
+.table-wrap{max-width:1180px;height:650px;padding:0 12px}
+.table-wrap>.table{
+ inset:78px 7.5% 78px;width:auto;height:auto;position:absolute;
+ border:18px solid #39251b;border-radius:50% / 46%;
+ background:radial-gradient(ellipse at 50% 46%,rgba(75,139,177,.28),transparent 68%),repeating-linear-gradient(112deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 42%,#174b70 0%,#103b5b 63%,#0a2b45 100%);
+ box-shadow:inset 0 0 0 2px #c79a5b,inset 0 0 0 5px #70472e,inset 0 0 0 7px #d1ad78,inset 0 0 0 10px #0a2941,inset 0 18px 35px #061b2a88,0 10px 0 #21150f,0 16px 0 #725038,0 22px 30px #000b;
+ overflow:hidden;
+}
+.table-wrap>.table:before{content:"";position:absolute;inset:15px;border:1px solid #d9c29a55;border-radius:50% / 46%;pointer-events:none}
+.table-wrap>.table:after{content:"HOME POKER  •  PRIVATE CLUB";position:absolute;bottom:15px;left:50%;transform:translateX(-50%);color:#c9dce6aa;font-size:7px;letter-spacing:.34em;white-space:nowrap}
+.table-wrap .table-props,.table-wrap .felt-stack,.table-wrap .pot-chips{display:none!important}
+.table-wrap .player-hands{display:none!important}
+.table-wrap .center{width:66%;z-index:3}
+.table-wrap .pot{color:#f3e7d4;text-shadow:0 2px 6px #0008}
+.table-wrap .board{gap:8px}
+.table-wrap .board .card{width:44px;height:62px;border-radius:7px;box-shadow:0 5px 12px #0008}
+.table-wrap .seat{z-index:4}
+.table-wrap .seat .chip-stack{display:none!important}
+@media(max-width:700px){
+ .table-wrap{height:570px;padding:0}
+ .table-wrap>.table{inset:69px 3% 69px;border-width:12px}
+ .table-wrap>.table:before{inset:9px}
+ .table-wrap>.table:after{bottom:11px;font-size:5px;letter-spacing:.22em}
+ .table-wrap .center{width:74%}
+ .table-wrap .board{gap:4px}
+ .table-wrap .board .card{width:29px;height:41px;border-radius:5px}
+}
+@media(max-width:380px){
+ .table-wrap{height:545px}
+ .table-wrap>.table{inset:67px 2% 67px;border-width:10px}
+ .table-wrap .center{width:78%}
+}
+
 </style>
 </head>
 <body>
@@ -324,11 +359,9 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
       <div class="table">
         <div class="center">
           <div class="pot" id="pot">БАНК · 0</div>
-          <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
           <div class="board" id="board"></div>
           <div class="status" id="gameStatus">Ожидание игроков</div>
         </div>
-        <div class="table-props" aria-hidden="true"><span class="prop-glass">🥃</span><span class="prop-cig">🚬</span><span class="prop-device">▰</span></div>
       </div>
       <div class="seats" id="seats"></div>
     </div>
@@ -467,16 +500,12 @@ function makeSeat(p){
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
- const chips=document.createElement("div");chips.className="stack-visual felt-stack";chips.dataset.playerId=p.id;document.querySelector(".table").append(chips);
  const cards=document.createElement("div");cards.className="cards";seat.append(cards);
- const hands=document.createElement("div");hands.innerHTML="<svg class=\"player-hands\" viewBox=\"0 0 100 30\" aria-hidden=\"true\"><path d=\"M4 23 Q10 13 22 13 L34 14 Q39 7 43 9 Q46 10 43 16 L53 8 Q57 5 60 8 Q62 10 58 15 L67 10 Q72 8 74 12 Q75 15 69 19 L80 17 Q86 17 85 22 Q83 27 68 27 L22 28 Q10 29 4 23Z\"/><path class=\"cuff\" d=\"M3 19 Q10 12 18 13 L24 25 Q14 31 5 25Z\"/></svg>";seat.append(hands.firstElementChild);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
  const [line,stack,meta,bet,cards]=seat.children;
- const stackVisual=document.querySelector('.felt-stack[data-player-id="'+CSS.escape(p.id)+'"]');
- if(stackVisual){const pos=[[50,19],[70,23],[82,40],[82,63],[70,78],[50,82],[30,78],[18,63],[18,40]][((Number(p.seat)||0)%9+9)%9];stackVisual.style.left=pos[0]+"%";stackVisual.style.top=pos[1]+"%";}
  const [avatar,name,dealer]=line.children;
  avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
@@ -498,7 +527,6 @@ function updateSeat(seat,p,state,isNewHand){
  else if(cards.childElementCount)cards.replaceChildren();
 }
 function render(state){
- const activeIds=new Set((state.players||[]).map(p=>p.id));document.querySelectorAll(".felt-stack").forEach(n=>{if(!activeIds.has(n.dataset.playerId))n.remove()});
  const previousHand=lastState&&lastState.hand;
  const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
  syncTableSounds(state);
