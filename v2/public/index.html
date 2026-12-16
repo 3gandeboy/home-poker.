@@ -600,6 +600,50 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
  #game .game-controls button{font-size:10px;padding:13px 5px;min-height:44px}
 }
 
+
+/* Refined component-level PokerWorld skin: selectors match the live DOM */
+#game .table-wrap>.table{border-radius:9999px!important;background:radial-gradient(ellipse at 50% 48%,#36b56e 0%,#2da25f 43%,#21864c 76%,#54bb7b 100%)!important;border:11px solid #392819!important;box-shadow:inset 0 0 0 3px #f4d99b,inset 0 0 0 7px #805a31,inset 0 0 0 10px #d1aa62,inset 0 0 28px 12px #ffffff42,inset 0 0 70px #07562c66,0 8px 0 #21170f,0 17px 27px #14271c66!important}
+#game .table-wrap>.table:before{inset:12px!important;border:2px solid #ffffff80!important;border-radius:9999px!important;box-shadow:inset 0 0 20px #ffffff35!important}
+#game .table-wrap>.table:after{border-radius:9999px!important}
+#game .table-wrap .seat{background:linear-gradient(155deg,#fffefa 0%,#f0f4ed 55%,#dce7dc 100%)!important;color:#243b2b!important;border:2px solid #fff!important;border-radius:13px!important;box-shadow:0 4px 0 #a88a54,0 8px 18px #07351f66,inset 0 1px 0 #fff!important;backdrop-filter:blur(6px)}
+#game .table-wrap .seat.me{border-color:#f5d477!important;box-shadow:0 0 0 2px #f5d477,0 4px 0 #9c742c,0 9px 18px #07351f77!important}
+#game .table-wrap .seat.turn{background:linear-gradient(155deg,#fffef0,#e4f3df)!important;border-color:#f7d879!important;box-shadow:0 0 0 3px #f7d879,0 0 20px #ffe99b,0 4px 0 #9c742c!important}
+#game .table-wrap .playerline{gap:5px}
+#game .table-wrap .avatar{width:42px!important;height:42px!important;flex:0 0 42px;border:2px solid #fff!important;border-radius:50%!important;overflow:hidden;background:#d9e7df!important;box-shadow:0 0 0 2px #9cb49e,0 3px 7px #18342166!important;position:relative}
+#game .table-wrap .avatar svg{width:100%;height:100%;display:block}
+#game .table-wrap .seat-name{color:#243d2b!important;font-size:12px!important;font-weight:900!important;text-shadow:0 1px #fff}
+#game .table-wrap .stack{color:#23613b!important;font-weight:950!important}
+#game .table-wrap .seat-meta{color:#748779!important}
+#game .table-wrap .seat-clock{background:linear-gradient(135deg,#237c4b,#125b35)!important;border:1px solid #e6f4d8!important;color:white!important}
+#game .table-wrap .seat-clock.urgent{background:linear-gradient(135deg,#e85b43,#a92c24)!important}
+#game .table-wrap .avatar:before{content:none!important}
+#game .table-wrap .seat.turn .avatar:after{content:"";position:absolute;inset:-5px;border-radius:50%;padding:3px;background:conic-gradient(from -90deg,#f6cf60 var(--turn-progress,100%),#ffffff28 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#game .table-wrap .cards .card,#game .table-wrap .board .card{background:linear-gradient(145deg,#fff 0%,#fffef8 72%,#e7e4d8 100%)!important;color:#18251d!important;border:1px solid #d6d3c7!important;box-shadow:0 4px 9px #0a291b66,inset 0 1px 0 #fff!important}
+#game .table-wrap .cards .card.red,#game .table-wrap .board .card.red{color:#d33c42!important}
+#game .table-wrap .card.back{background-color:#721f32!important;background-image:repeating-linear-gradient(45deg,transparent 0 3px,#f2d9d4 3px 4px,transparent 4px 7px),repeating-linear-gradient(-45deg,#7b2639 0 3px,#a94c5b 3px 4px,#7b2639 4px 7px)!important;border:2px solid #fff2df!important;box-shadow:inset 0 0 0 2px #7b2639,0 4px 9px #102d1e88!important}
+#game .table-wrap .chip-stack{display:flex!important;align-items:center;gap:3px}
+#game .table-wrap .chip-stack .chip{width:17px!important;height:17px!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 2px 3px #15291b88,inset 0 1px 2px #fff9!important}
+#game .table-wrap .chip-stack .chip.red{background:repeating-conic-gradient(#d83b40 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .chip-stack .chip.blue{background:repeating-conic-gradient(#2366ce 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .chip-stack .chip.black{background:repeating-conic-gradient(#252c30 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .chip-stack .chip.gold{background:repeating-conic-gradient(#d6a52e 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .bet-label{color:#fff7d9!important;text-shadow:0 1px 3px #173a25!important}
+#game .table-wrap .stack-chip{border-style:solid!important;border-width:2px!important;box-shadow:0 2px 2px #0005,inset 0 1px 2px #fff9!important}
+#game .table-wrap .stack-chip.green{background:repeating-conic-gradient(#168a4b 0 12deg,#f3fff2 12deg 20deg)!important}
+#game .table-wrap .stack-chip.red{background:repeating-conic-gradient(#d83b40 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .stack-chip.blue{background:repeating-conic-gradient(#2366ce 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .stack-chip.black{background:repeating-conic-gradient(#252c30 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .stack-chip.gold{background:repeating-conic-gradient(#d6a52e 0 12deg,#fff 12deg 20deg)!important}
+#game .table-wrap .chip-denom{color:#fff8e6!important;text-shadow:0 1px 3px #173a25}
+#game .table-wrap .action-bubble{background:linear-gradient(135deg,#fff,#e8f2e9)!important;color:#23452d!important;border:1px solid #c8d8c8!important;box-shadow:0 4px 12px #102d1e55!important}
+#game .table-wrap .winner-badge{background:linear-gradient(135deg,#fff1ad,#e6b83d)!important;color:#553a0b!important;border:1px solid #fff0b0!important}
+#game #playerActions{position:sticky;bottom:8px;z-index:10;padding:10px;background:#f8fbf4ed;border:1px solid #c7d7c8;border-radius:18px;box-shadow:0 8px 24px #183a2540;backdrop-filter:blur(12px)}
+#game #playerActions button{min-height:48px;border-radius:13px;font-weight:900;box-shadow:0 3px 0 #0002,0 5px 12px #142b1b20}
+#game #fold{background:linear-gradient(180deg,#e58c80,#bd4e49)!important;color:#fff!important}
+#game #checkCall{background:linear-gradient(180deg,#6ec8e8,#328bbd)!important;color:#fff!important}
+#game #raiseToggle,#game #allin{background:linear-gradient(180deg,#ffd56e,#e69b2e)!important;color:#51330c!important}
+@media(max-width:700px){#game .table-wrap>.table{border-width:8px!important}#game .table-wrap .avatar{width:38px!important;height:38px!important;flex-basis:38px}#game #playerActions{bottom:4px;padding:7px;gap:6px}#game #playerActions button{min-height:44px;font-size:10px;padding:12px 5px}}
+
 </style>
 </head>
 <body>
@@ -736,17 +780,19 @@ function playFoldSound(){
  if(!soundEnabled||!audioCtx)return;
  noise(.13,.12,"lowpass",650,0);noise(.075,.08,"bandpass",1700,.035);
 }
-function playChipSound(action){
+function playChipSound(action,amount=0){
  if(!soundEnabled||!audioCtx)return;
+ // Stake size controls loudness and weight; capped to keep effects comfortable.
+ const stake=Math.max(0,Number(amount)||0),weight=Math.max(.65,Math.min(1.45,.65+Math.log10(stake+1)*.22));
  if(action==="all_in"){
-  noise(.19,.22,"lowpass",480,0);
-  [0,.035,.075,.12,.17,.22,.28].forEach((dt,i)=>{noise(.065,.17-i*.012,"bandpass",1550+i*260,dt);tone(420+i*75,.075,.055,"triangle",dt+.012)});
-  tone(980,.14,.075,"sine",.20);
+  noise(.22,.18*weight,"lowpass",430,0);
+  [0,.035,.075,.12,.17,.22,.28,.34].forEach((dt,i)=>{noise(.075,.12*weight-i*.008,"bandpass",1350+i*230,dt);tone(390+i*62,.085,.045*weight,"triangle",dt+.012)});
+  tone(820,.16,.055*weight,"sine",.25);
  }else if(action==="bet"||action==="raise"){
-  noise(.10,.12,"lowpass",620,0);
-  [0,.04,.085,.13].forEach((dt,i)=>{noise(.05,.15-i*.02,"bandpass",1900+i*360,dt);tone(560+i*110,.055,.045,"triangle",dt+.008)});
+  noise(.11,.10*weight,"lowpass",570,0);
+  [0,.04,.085,.13].forEach((dt,i)=>{noise(.055,.11*weight-i*.012,"bandpass",1650+i*320,dt);tone(480+i*95,.06,.035*weight,"triangle",dt+.008)});
  }else if(action==="call"){
-  [0,.045].forEach((dt,i)=>{noise(.045,.09,"bandpass",1800+i*350,dt);tone(500+i*100,.05,.035,"triangle",dt)});
+  [0,.045].forEach((dt,i)=>{noise(.045,.075*weight,"bandpass",1650+i*320,dt);tone(450+i*90,.05,.028*weight,"triangle",dt)});
  }
 }
 function playWinPotSound(){
@@ -772,7 +818,7 @@ function syncTableSounds(state){
    const a=hand.lastAction,b=prev.hand.lastAction;
    if(a&&(!b||a.playerId!==b.playerId||a.action!==b.action||a.amount!==b.amount)){
     // BET/RAISE/CALL/ALL-IN: chip sounds with increasing weight for larger commitments.
-    if(["bet","raise","all_in","call"].includes(a.action))playChipSound(a.action);
+    if(["bet","raise","all_in","call"].includes(a.action))playChipSound(a.action,a.amount);
     // CHECK: two soft felt-table knocks. FOLD: quiet card swish.
     else if(a.action==="check")playCheckSound();
     else if(a.action==="fold")playFoldSound();
