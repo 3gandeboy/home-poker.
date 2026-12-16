@@ -411,7 +411,7 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 .table-wrap .avatar svg{width:100%;height:100%;display:block}
 .table-wrap .seat-name{max-width:78px;font-size:9px;line-height:1.05;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .table-wrap .stack{font-size:9px;line-height:1.05;margin:1px 0 0;white-space:nowrap}
-.table-wrap .seat-meta,.table-wrap .cards,.table-wrap .chip-stack{display:none!important}
+.table-wrap .seat-meta,.table-wrap .chip-stack{display:none!important}
 .table-wrap .dealer{position:absolute;right:9px;top:8px;width:14px;height:14px;font-size:8px}
 .table-wrap .seat.me{border-color:#f5d36f;box-shadow:0 0 0 2px #f5d36f44,0 5px 16px #000b}
 .table-wrap .seat.turn{border-color:#d7f0ff;box-shadow:0 0 0 3px #9edbff66,0 0 20px #77caff66}
@@ -422,6 +422,25 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 .table-wrap .winner-badge{top:-13px;font-size:7px;padding:2px 6px;z-index:9}
 @media(max-width:700px){.table-wrap{height:620px}.table-wrap>.table{inset:82px 8% 82px;border-width:12px}.table-wrap .seat{width:70px;height:70px;max-width:70px;padding:4px 2px}.table-wrap .seat:nth-child(1){left:50%;top:7%}.table-wrap .seat:nth-child(2){left:78%;top:8%}.table-wrap .seat:nth-child(3){left:97%;top:35%}.table-wrap .seat:nth-child(4){left:97%;top:65%}.table-wrap .seat:nth-child(5){left:78%;top:92%}.table-wrap .seat:nth-child(6){left:50%;top:93%}.table-wrap .seat:nth-child(7){left:22%;top:92%}.table-wrap .seat:nth-child(8){left:3%;top:65%}.table-wrap .seat:nth-child(9){left:3%;top:35%}.table-wrap .avatar{width:27px;height:27px;flex-basis:27px}.table-wrap .seat-name{font-size:8px;max-width:62px}.table-wrap .stack{font-size:8px}.table-wrap .seat-clock{top:-15px;font-size:8px;padding:2px 5px}.table-wrap .center{width:73%}.table-wrap .board .card{width:29px;height:41px}}
 @media(max-width:390px){.table-wrap{height:590px}.table-wrap>.table{inset:78px 7% 78px}.table-wrap .seat{width:64px;height:64px;max-width:64px}.table-wrap .avatar{width:24px;height:24px;flex-basis:24px}.table-wrap .seat-name{font-size:7px;max-width:56px}.table-wrap .stack{font-size:7px}}
+
+
+/* Visibility fix: keep player hole cards visible and let the turn clock sit above the seat */
+.table-wrap .seat{overflow:visible}
+.table-wrap .cards{display:flex!important;position:absolute;left:50%;bottom:4px;transform:translateX(-50%);justify-content:center;gap:2px;margin:0;min-height:0;z-index:7;pointer-events:none}
+.table-wrap .cards .card{width:17px;height:24px;font-size:9px;border-radius:3px;box-shadow:0 2px 5px #0009}
+.table-wrap .playerline{padding-bottom:25px}
+.table-wrap .seat-clock{display:block;position:absolute;left:50%;top:-19px;transform:translateX(-50%);z-index:12;min-width:max-content}
+.table-wrap .seat-clock[hidden]{display:none!important}
+@media(max-width:700px){
+ .table-wrap .cards{bottom:3px;gap:1px}
+ .table-wrap .cards .card{width:13px;height:18px;font-size:7px}
+ .table-wrap .playerline{padding-bottom:20px}
+ .table-wrap .seat-clock{top:-17px;font-size:8px;padding:2px 5px}
+}
+@media(max-width:390px){
+ .table-wrap .cards .card{width:12px;height:17px;font-size:6px}
+ .table-wrap .playerline{padding-bottom:18px}
+}
 
 </style>
 </head>
