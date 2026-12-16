@@ -80,6 +80,7 @@ io.on("connection", (socket) => {
       const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
       if (!name) throw new Error("Enter your nickname");
       addPlayer(room.table, { id: socket.id, name, stack: 1000 });
+      if (!room.hostId || !io.sockets.sockets.has(room.hostId)) room.hostId = socket.id;
       socket.data.roomCode = code;
       socket.join(code);
       socket.emit("roomJoined", { code });
@@ -120,10 +121,11 @@ io.on("connection", (socket) => {
     if (player) disconnectPlayer(room.table, socket.id);
     if (room.hostId === socket.id) {
       const nextHost = room.table.players.find((p) => p.connected);
-      if (nextHost) room.hostId = nextHost.id;
+      room.hostId = nextHost ? nextHost.id : null;
     }
+    // Keep an empty room alive: a mobile browser may disconnect briefly
+    // when its owner switches apps to share the invite code.
     sendState(room);
-    if (room.table.players.every((p) => !p.connected)) rooms.delete(code);
   });
 });
 
