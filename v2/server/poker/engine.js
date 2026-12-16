@@ -259,11 +259,11 @@ function publicTableState(table, viewerId = null) {
       id: p.id, name: p.name, seat: p.seat, stack: p.stack,
       folded: Boolean(p.folded), allIn: Boolean(p.allIn),
       streetContribution: p.streetContribution || 0,
-      holeCards: hand && hand.status === "playing" && p.id === viewerId ? p.holeCards : undefined
+      holeCards: p.id === viewerId ? p.holeCards : undefined
     })),
     hand: hand ? {
       number: hand.number, status: hand.status, street: hand.street,
-      board: hand.board, pot: hand.pot, currentBet: hand.currentBet,
+      board: hand.board, pot: hand.pot, currentBet: hand.currentBet, minRaise: hand.minRaise,
       currentPlayerId: hand.currentPlayerId, dealerPlayerId: hand.dealerPlayerId,
       winners: hand.winners, lastAction: hand.lastAction
     } : null
