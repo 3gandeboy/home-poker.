@@ -1715,6 +1715,16 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
   background:radial-gradient(circle at 30% 23%,#fff 0 10%,#ffe0b0 18%,#f29c48 48%,#814014 100%)!important;color:#f29c48!important
 }
 
+
+/* Action callouts: compact gold club badges, independent from the turn clock. */
+.table-wrap .seat .action-badge{position:absolute;left:50%;top:-45px;z-index:14;display:block;width:max-content;max-width:min(160px,42vw);padding:5px 10px;border:1px solid #d8b66d;border-radius:999px;background:linear-gradient(180deg,#30271b,#15130f);color:#ffe7ad;font-size:9px;line-height:1.15;font-weight:1000;letter-spacing:.075em;white-space:nowrap;text-align:center;text-shadow:0 1px 2px #000;box-shadow:0 4px 12px #000b,0 0 0 1px #e5c27b22;pointer-events:none;opacity:0;transform:translate(-50%,5px) scale(.94);transform-origin:50% 100%;transition:opacity .18s ease,transform .18s ease}
+.table-wrap .seat .action-badge:after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:#17140f;border-right:1px solid #d8b66d;border-bottom:1px solid #d8b66d;transform:translateX(-50%) rotate(45deg)}
+.table-wrap .seat .action-badge:not([hidden]){opacity:1;transform:translate(-50%,0) scale(1);animation:actionBadgeIn .18s ease-out both}
+.table-wrap .seat .action-badge.is-hiding{opacity:0;transform:translate(-50%,-3px) scale(.94)}
+.table-wrap .seat .action-badge.action-all-in{border-color:#f0a64f;background:linear-gradient(180deg,#633914,#28190e);color:#ffe0a2;box-shadow:0 4px 14px #000b,0 0 12px #e99a3b44}
+.table-wrap .seat .action-badge.action-fold{border-color:#b78f7d;background:linear-gradient(180deg,#39241f,#1c1513);color:#f2cdbd}
+@keyframes actionBadgeIn{from{opacity:0;transform:translate(-50%,5px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:700px){.table-wrap .seat .action-badge{top:-42px;padding:4px 7px;font-size:8px;max-width:44vw}.table-wrap .seat-clock{z-index:8}}
 </style>
 </head>
 <body>
@@ -1788,6 +1798,8 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
 <script>
 const socket = io();
 let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled = false, audioCtx = null, previousSoundState = null;
+let actionBadgeLastKey="";
+const actionBadgeTimers=new Map();
 let fallbackTurnKey="",fallbackTurnDeadline=0;
 let lastClockTickKey="",lastClockTickSecond=-1;
 function updateTurnClock(){
@@ -1912,6 +1924,7 @@ function makeSeat(p){
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
  const cards=document.createElement("div");cards.className="cards";seat.append(cards);
  const winner=document.createElement("div");winner.className="winner-badge";winner.textContent="★ WINNER";winner.hidden=true;seat.append(winner);
+ const actionBadge=document.createElement("div");actionBadge.className="action-badge";actionBadge.hidden=true;actionBadge.setAttribute("aria-live","polite");seat.append(actionBadge);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
@@ -1951,6 +1964,41 @@ function updateSeat(seat,p,state,isNewHand){
  else if(state.hand&&state.hand.status==="playing"&&!p.folded)syncCardRow(cards,[null,null],true,isNewHand);
  else if(cards.childElementCount)cards.replaceChildren();
 
+}
+function clearActionBadges(){
+ actionBadgeTimers.forEach(timer=>{clearTimeout(timer.hide);clearTimeout(timer.remove)});actionBadgeTimers.clear();
+ document.querySelectorAll("#seats .action-badge").forEach(el=>{el.hidden=true;el.classList.remove("is-hiding","action-check","action-call","action-bet","action-raise","action-all-in","action-fold")});
+}
+function actionBadgeSignature(hand,action){return [hand.number??"",action.playerId??"",action.action??"",action.amount??""].join("|")}
+function showActionBadge(playerId,action){
+ const seat=[...document.querySelectorAll("#seats .seat")].find(el=>String(el.dataset.playerId)===String(playerId));
+ if(!seat)return;
+ const badge=seat.querySelector(".action-badge");if(!badge)return;
+ const names={check:"ЧЕК",call:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",all_in:"ОЛЛ-ИН",fold:"ФОЛД"};
+ const key=String(action.action||"").toLowerCase();const label=names[key];if(!label)return;
+ const amount=Number(action.amount)||0;
+ badge.textContent=label+(amount>0&&key!=="check"&&key!=="fold"?" · "+amount.toLocaleString("ru-RU"):"");
+ badge.className="action-badge"+(key==="all_in"?" action-all-in":key==="fold"?" action-fold":" action-"+key);
+ badge.hidden=false;badge.classList.remove("is-hiding");
+ // Restart the 180 ms entrance animation even when the same player acts again.
+ void badge.offsetWidth;
+ const old=actionBadgeTimers.get(String(playerId));if(old){clearTimeout(old.hide);clearTimeout(old.remove)}
+ const hide=setTimeout(()=>{badge.classList.add("is-hiding")},2400);
+ const remove=setTimeout(()=>{badge.hidden=true;badge.classList.remove("is-hiding")},2700);
+ actionBadgeTimers.set(String(playerId),{hide,remove});
+}
+function syncActionBadges(state,isNewHand,previousHand){
+ const hand=state.hand;
+ const streetChanged=Boolean(hand&&previousHand&&hand.number===previousHand.number&&hand.street!==previousHand.street);
+ if(!hand){clearActionBadges();actionBadgeLastKey="";return}
+ if(isNewHand||streetChanged){
+  clearActionBadges();
+  actionBadgeLastKey=hand.lastAction?actionBadgeSignature(hand,hand.lastAction):"";
+  return;
+ }
+ const action=hand.lastAction;if(!action)return;
+ const signature=actionBadgeSignature(hand,action);
+ if(signature!==actionBadgeLastKey){actionBadgeLastKey=signature;showActionBadge(action.playerId,action)}
 }
 function render(state){
  if(typeof state.isHost==="boolean")isHost=state.isHost;
