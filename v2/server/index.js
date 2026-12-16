@@ -38,6 +38,26 @@ function sendState(room) {
   }
 }
 
+function runBotTurn(room) {
+  const hand = room.table.hand;
+  if (!hand || hand.status !== "playing") return;
+  const bot = room.table.players.find((p) => p.id === hand.currentPlayerId && p.isBot);
+  if (!bot) return;
+  if (room.botTimer) clearTimeout(room.botTimer);
+  room.botTimer = setTimeout(() => {
+    const currentHand = room.table.hand;
+    if (!currentHand || currentHand.status !== "playing" || currentHand.currentPlayerId !== bot.id) return;
+    try {
+      const toCall = Math.max(0, currentHand.currentBet - bot.streetContribution);
+      let action = toCall > 0 ? "call" : "check";
+      if (toCall > 0 && toCall > Math.max(40, Math.floor(bot.stack * 0.65)) && Math.random() < 0.18) action = "fold";
+      act(room.table, bot.id, action);
+      sendState(room);
+      runBotTurn(room);
+    } catch (error) { console.error("Bot action failed:", error.message); }
+  }, 650 + Math.floor(Math.random() * 650));
+}
+
 function sendError(socket, message) {
   socket.emit("actionError", { message });
 }
@@ -90,6 +110,25 @@ io.on("connection", (socket) => {
     }
   });
 
+  socket.on("addBot", (payload = {}) => {
+    try {
+      const room = rooms.get(socket.data.roomCode);
+      if (!room) throw new Error("Сначала создай стол");
+      if (room.hostId !== socket.id) throw new Error("Добавлять ботов может только создатель стола");
+      if (room.table.hand && room.table.hand.status === "playing") throw new Error("Добавить ботов можно между раздачами");
+      const count = Math.max(1, Math.min(8, Number.isInteger(payload.count) ? payload.count : 1));
+      const names = ["Алекс", "Макс", "Дэн", "Марк", "Лео", "Ник", "Сэм", "Илья"];
+      for (let i = 0; i < count; i += 1) {
+        if (room.table.players.length >= room.table.maxPlayers) break;
+        const id = "bot-" + room.code + "-" + crypto.randomBytes(4).toString("hex");
+        const name = names.find((n) => !room.table.players.some((p) => p.name === n)) || ("Бот " + room.table.players.length);
+        const player = addPlayer(room.table, { id, name, stack: 1000 });
+        player.isBot = true;
+      }
+      sendState(room);
+    } catch (error) { sendError(socket, error.message); }
+  });
+
   socket.on("startHand", () => {
     try {
       const room = rooms.get(socket.data.roomCode);
@@ -97,6 +136,7 @@ io.on("connection", (socket) => {
       if (room.hostId !== socket.id) throw new Error("Only the table host can start a hand");
       startHand(room.table);
       sendState(room);
+      runBotTurn(room);
     } catch (error) {
       sendError(socket, error.message);
     }
@@ -108,6 +148,7 @@ io.on("connection", (socket) => {
       if (!room) throw new Error("You are not seated at a table");
       act(room.table, socket.id, payload.action, payload.amount);
       sendState(room);
+      runBotTurn(room);
     } catch (error) {
       sendError(socket, error.message);
     }
