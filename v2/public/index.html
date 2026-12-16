@@ -25,6 +25,19 @@ button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;l
 .game-controls{margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.game-controls button{min-width:105px}.hint{color:#91a297;font-size:11px;margin-top:15px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#20352a;border:1px solid #64816b;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0008;z-index:5}
 @media(max-width:700px){main{padding:17px 10px 36px}.top{margin-bottom:28px}.tag{font-size:8px;letter-spacing:.1em}.grid{grid-template-columns:1fr}.panel{padding:16px}.table{height:530px;border-width:8px;border-radius:50% / 38%}.table:before{inset:6px}.seat{width:105px;min-height:76px;padding:7px 4px;border-radius:12px}.seat:nth-child(1){top:9%}.seat:nth-child(2){left:78%;top:20%}.seat:nth-child(3){left:88%;top:49%}.seat:nth-child(4){left:76%;top:78%}.seat:nth-child(5){top:91%}.seat:nth-child(6){left:24%;top:78%}.seat:nth-child(7){left:12%;top:49%}.seat:nth-child(8){left:22%;top:20%}.seat:nth-child(9){top:2%}.avatar{width:21px;height:21px;font-size:10px}.seat-name{font-size:10px;max-width:65px}.stack{font-size:10px}.seat-meta{font-size:8px}.card{width:25px;height:36px;font-size:11px}.board .card{width:32px;height:45px;font-size:14px}.center{width:58%}.pot{font-size:11px;padding:7px 10px}.status{font-size:10px}.game-controls button{flex:1;min-width:0;padding:14px 8px}}
 @media(max-width:380px){.table{height:490px}.seat{width:91px}.seat:nth-child(2),.seat:nth-child(8){top:20%}.center{width:62%}.board{gap:3px}}
+
+.chip-stack{display:flex;align-items:center;justify-content:center;gap:3px;margin:6px auto 0;min-height:17px}
+.chip{width:19px;height:19px;border-radius:50%;display:inline-grid;place-items:center;border:2px dashed #fff9;box-shadow:0 2px 4px #0008;font-size:6px;font-weight:950;color:#fff;text-shadow:0 1px 2px #000}
+.chip.red{background:repeating-linear-gradient(45deg,#a83232 0 4px,#df7770 4px 6px)}
+.chip.blue{background:repeating-linear-gradient(45deg,#244e9b 0 4px,#7fa4ec 4px 6px)}
+.chip.black{background:repeating-linear-gradient(45deg,#252b2b 0 4px,#737c78 4px 6px)}
+.chip.gold{background:repeating-linear-gradient(45deg,#a77920 0 4px,#f1d27b 4px 6px);color:#241b0b}
+.bet-label{font-size:9px;color:#f2d58c;font-weight:900;margin-left:4px}
+.card{transform-origin:bottom center;animation:dealIn .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dealIn{from{opacity:0;transform:translateY(-28px) rotate(-8deg) scale(.8)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.board .card{animation-duration:.42s}
+.chip-fly{animation:chipPop .28s ease-out both}
+@keyframes chipPop{from{opacity:0;transform:translateY(12px) scale(.6)}to{opacity:1;transform:translateY(0) scale(1)}}
 </style>
 </head>
 <body>
@@ -85,7 +98,7 @@ let myId = null, roomCode = null, isHost = false, lastState = null;
 const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
-function cardNode(card,back=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);return el}
+function cardNode(card,back=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);el.style.animationDelay=(document.querySelectorAll(".card").length%12*55)+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
 function render(state){
  lastState=state;
@@ -97,6 +110,7 @@ function render(state){
   if(state.hand&&state.hand.dealerPlayerId===p.id){const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";line.append(dealer)}seat.append(line);
   const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
   const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
+  if(p.streetContribution>0){const bet=document.createElement("div");bet.className="chip-stack";const colors=["red","blue","black","gold"];const count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length]+" chip-fly";chip.textContent="";chip.style.animationDelay=(i*55)+"ms";bet.append(chip)}const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);seat.append(bet)}
   if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach(c=>cards.append(cardNode(c)));seat.append(cards)}
   else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true),cardNode(null,true));seat.append(backs)}
   $("seats").append(seat);
