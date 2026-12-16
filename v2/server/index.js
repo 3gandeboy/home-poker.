@@ -49,8 +49,32 @@ function runBotTurn(room) {
     if (!currentHand || currentHand.status !== "playing" || currentHand.currentPlayerId !== bot.id) return;
     try {
       const toCall = Math.max(0, currentHand.currentBet - bot.streetContribution);
+      const cards = bot.holeCards || [];
+      let strength = 0;
+      if (currentHand.board.length >= 3 && cards.length === 2) {
+        const { evaluateBest } = require("./poker/evaluator");
+        strength = evaluateBest([...cards, ...currentHand.board]).category / 8;
+      } else if (cards.length === 2) {
+        const [a, b] = cards;
+        const high = Math.max(a.rank, b.rank), low = Math.min(a.rank, b.rank);
+        strength = (high - 2) / 12 * 0.48 + (low - 2) / 12 * 0.22;
+        if (a.rank === b.rank) strength += 0.28;
+        if (a.suit === b.suit) strength += 0.08;
+        if (high - low <= 2) strength += 0.05;
+      }
+      const style = bot.botStyle || "balanced";
+      const threshold = style === "tight" ? 0.48 : style === "loose" ? 0.25 : 0.36;
+      const pressure = toCall / Math.max(1, bot.stack + toCall);
       let action = toCall > 0 ? "call" : "check";
-      if (toCall > 0 && toCall > Math.max(40, Math.floor(bot.stack * 0.65)) && Math.random() < 0.18) action = "fold";
+      if (toCall > 0 && ((strength < threshold && pressure > 0.12) || pressure > 0.42)) action = "fold";
+      else if (strength > (style === "aggressive" ? 0.48 : 0.72) && bot.stack > toCall + currentHand.minRaise) {
+        const target = currentHand.currentBet + currentHand.minRaise;
+        if (target > currentHand.currentBet && target - bot.streetContribution <= bot.stack) {
+          action = currentHand.currentBet > 0 ? "raise" : "bet";
+          act(room.table, bot.id, action, target);
+          sendState(room); runBotTurn(room); return;
+        }
+      }
       act(room.table, bot.id, action);
       sendState(room);
       runBotTurn(room);
@@ -124,6 +148,7 @@ io.on("connection", (socket) => {
         const name = names.find((n) => !room.table.players.some((p) => p.name === n)) || ("Бот " + room.table.players.length);
         const player = addPlayer(room.table, { id, name, stack: 1000 });
         player.isBot = true;
+        player.botStyle = ["balanced", "tight", "loose", "aggressive"][room.table.players.length % 4];
       }
       sendState(room);
     } catch (error) { sendError(socket, error.message); }
