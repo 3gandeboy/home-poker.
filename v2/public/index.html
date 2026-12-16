@@ -692,6 +692,38 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
  #game .table-wrap .seat-clock{top:-23px!important;font-size:10px!important}
 }
 
+
+/* High-contrast lobby palette */
+body{background:radial-gradient(ellipse at 12% 0%,#dceaf5 0%,transparent 42%),linear-gradient(145deg,#edf3f8 0%,#dce6ef 52%,#cbd9e5 100%)!important;color:#17283a!important}
+:root{--bg:#e8eff5;--panel:#fff;--line:#c4d2df;--text:#17283a;--muted:#52677b;--green:#176c50;--gold:#a56b18;color-scheme:light}
+.top{border-bottom-color:#9eb2c4!important}.brand{color:#172d43!important}.brand span{color:#167b58!important}
+.tag,.section-title{color:#486176!important}
+#lobby h1{color:#172d43!important;text-shadow:0 1px 0 #fff}#lobby h1 span{color:#167b58!important}
+#lobby .lead{color:#405a70!important}
+#lobby .panel{background:linear-gradient(145deg,#fff,#f2f6fa)!important;border:1px solid #b9cbd9!important;box-shadow:0 18px 44px #29445c20!important;color:#1b3043!important}
+#lobby .section-title{color:#29465e!important}#lobby .field label{color:#38566e!important}
+#lobby .field input{background:#fff!important;color:#142b40!important;border:1px solid #aebfcd!important;box-shadow:inset 0 1px 2px #1c34450c}
+#lobby .field input::placeholder{color:#8193a3!important}
+#lobby .primary{background:linear-gradient(135deg,#21865f,#126345)!important;color:#fff!important;box-shadow:0 3px 0 #0c4c35!important}
+#lobby .secondary{background:linear-gradient(135deg,#edf4fa,#dce8f1)!important;color:#18364e!important;border:1px solid #9db4c6!important}
+#lobby .danger{background:#f8e6e3!important;color:#8b302b!important;border:1px solid #d6aaa4!important}
+#lobby .gold{background:linear-gradient(135deg,#ffe6a5,#e8bd62)!important;color:#50370d!important}
+#game{color:#f3f7fb!important}
+#game .panel,#game .room-head-bottom{background:linear-gradient(145deg,#f7fafc,#e7eef4)!important;border:1px solid #aebfcd!important;color:#1a3043!important;box-shadow:0 12px 30px #071a2a35!important}
+#game .section-title{color:#29465e!important}#game .hint,#game .room-head-bottom .tag{color:#526a7d!important}
+#game .room-code{color:#8b5a12!important;text-shadow:0 1px #fff}
+#game .field label{color:#38566e!important}#game .field input{background:#fff!important;color:#142b40!important;border-color:#aebfcd!important}
+#game .game-controls .danger{background:linear-gradient(135deg,#e58d84,#bd4e49)!important;color:white!important}
+#game .game-controls .secondary{background:linear-gradient(135deg,#69c1e3,#328bbd)!important;color:#fff!important}
+#game .game-controls .gold{background:linear-gradient(135deg,#ffd56e,#e69b2e)!important;color:#51330c!important}
+#game .table-wrap .seat-name{color:#10283b!important;background:#fff!important;border:1px solid #c1d2df!important;border-radius:6px;padding:3px 6px!important;font:900 12px/1.2 Inter,"Segoe UI",Arial,sans-serif!important;text-shadow:none!important;max-width:112px!important;white-space:normal!important;overflow-wrap:anywhere;box-shadow:0 2px 6px #0005!important}
+#game .table-wrap .stack{color:#ffe49a!important;text-shadow:0 1px 3px #001a2a!important}
+#game .table-wrap .seat-clock{display:flex!important;align-items:center;justify-content:center;position:absolute!important;left:50%!important;top:-31px!important;transform:translateX(-50%)!important;z-index:100!important;min-width:56px!important;min-height:27px!important;padding:5px 10px!important;border-radius:18px!important;border:2px solid #ffe18a!important;background:linear-gradient(180deg,#153f60,#09263f)!important;color:#fff!important;font:950 13px/1 Inter,"Segoe UI",Arial,sans-serif!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important;box-shadow:0 3px 10px #00111dcc,0 0 0 2px #fff!important}
+#game .table-wrap .seat-clock[hidden]{display:none!important}
+#game .table-wrap .seat-clock.urgent{background:linear-gradient(180deg,#f06b55,#a92329)!important;border-color:#fff!important;animation:clockPulse .45s infinite alternate}
+#game .table-wrap .seat.clock-active{border-color:#ffe18a!important;box-shadow:0 0 0 2px #ffe18a88,0 7px 20px #00111d99!important}
+@media(max-width:700px){#game .table-wrap .seat-clock{top:-29px!important;min-width:50px!important;min-height:25px!important;font-size:12px!important;padding:4px 8px!important}#game .table-wrap .seat-name{font-size:10px!important;max-width:78px!important}}
+
 </style>
 </head>
 <body>
@@ -764,26 +796,21 @@ let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled
 let fallbackTurnKey="",fallbackTurnDeadline=0;
 function updateTurnClock(){
  const hand=lastState&&lastState.hand;
- document.querySelectorAll(".seat-clock").forEach(el=>{el.hidden=true;el.classList.remove("urgent")});
- if(!hand||hand.status!=="playing"||!hand.currentPlayerId){fallbackTurnKey="";fallbackTurnDeadline=0;return}
- const turnKey=String(hand.currentPlayerId)+":"+String(hand.street||"");
- if(hand.turnDeadlineAt){
-  fallbackTurnKey=turnKey;
-  fallbackTurnDeadline=Number(hand.turnDeadlineAt);
- }else if(turnKey!==fallbackTurnKey){
-  fallbackTurnKey=turnKey;
-  fallbackTurnDeadline=Date.now()+25000;
- }
- const deadline=hand.turnDeadlineAt?Number(hand.turnDeadlineAt):fallbackTurnDeadline;
- const seat=document.querySelector('.seat[data-player-id="'+CSS.escape(hand.currentPlayerId)+'"]');
- const el=seat&&seat.querySelector(".seat-clock");
- if(!el)return;
- const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
- const progress=Math.max(0,Math.min(1,seconds/25));
- el.textContent=String(seconds)+" СЕК";
- el.hidden=false;el.classList.toggle("urgent",seconds<=5);
- const avatar=seat.querySelector(".avatar");
- if(avatar)avatar.style.setProperty("--turn-progress",(progress*100).toFixed(1)+"%");
+ const activeId=hand&&hand.currentPlayerId!=null?String(hand.currentPlayerId):"";
+ document.querySelectorAll("#seats .seat").forEach(seat=>{
+  const el=seat.querySelector(".seat-clock");
+  if(!el)return;
+  const isActive=activeId!==""&&String(seat.dataset.playerId)===activeId;
+  if(!isActive){el.hidden=true;el.textContent="";seat.classList.remove("clock-active");return}
+  seat.classList.add("clock-active");
+  const turnKey=[activeId,hand.number??"",hand.street??""].join(":");
+  if(hand.turnDeadlineAt){fallbackTurnKey=turnKey;fallbackTurnDeadline=Number(hand.turnDeadlineAt)}
+  else if(turnKey!==fallbackTurnKey){fallbackTurnKey=turnKey;fallbackTurnDeadline=Date.now()+25000}
+  const deadline=hand.turnDeadlineAt?Number(hand.turnDeadlineAt):fallbackTurnDeadline;
+  const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  el.textContent=String(seconds)+" СЕК";el.hidden=false;el.classList.toggle("urgent",seconds<=5);
+  el.setAttribute("aria-label","До конца хода "+seconds+" секунд");
+ });
 }
 setInterval(updateTurnClock,200);
 const $ = (id) => document.getElementById(id);
