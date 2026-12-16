@@ -44,7 +44,7 @@ test("pair kickers decide otherwise equal hands", () => {
 });
 
 test("best hand is selected from seven cards", () => {
-  const hand = evaluateBest([c(14), c(13), c(12), c(11), c(10), c(2, "hearts"), c(3, "clubs")]);
+  const hand = evaluateBest([c(14), c(13), c(12), c(11), c(10, "hearts"), c(2, "hearts"), c(3, "clubs")]);
   assert.equal(hand.name, "straight");
   assert.deepEqual(hand.score, [4, 14]);
 });
