@@ -34,7 +34,7 @@ function makeRoomCode() {
 function sendState(room) {
   for (const player of room.table.players) {
     const client = io.sockets.sockets.get(player.id);
-    if (client) client.emit("tableState", publicTableState(room.table, player.id));
+    if (client) client.emit("tableState", { ...publicTableState(room.table, player.id), isHost: player.id === room.hostId });
   }
 }
 
