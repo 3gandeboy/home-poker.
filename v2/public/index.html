@@ -1088,6 +1088,209 @@ main{width:min(100%,520px)!important;padding:0 10px max(10px,env(safe-area-inset
  #playerActions button{height:49px!important}
 }
 
+
+/* ===== FINAL REF-1 CLEANUP / MOBILE FIT ===== */
+/* Remove the diagonal wallpaper hatch which created the stray line across the table. */
+body:before{
+ opacity:.48!important;
+ background:
+  radial-gradient(ellipse at 0 0,#e6f4f2aa 0,transparent 16%),
+  radial-gradient(ellipse at 100% 0,#dcecf0a0 0,transparent 15%),
+  radial-gradient(ellipse at 0 100%,#e5f1eea0 0,transparent 17%),
+  radial-gradient(ellipse at 100% 100%,#e5f1eea0 0,transparent 17%),
+  repeating-linear-gradient(0deg,transparent 0 23px,#ffffff05 24px 25px)!important;
+}
+body:after{opacity:.12!important;pointer-events:none!important}
+#game{background:radial-gradient(ellipse at 50% 40%,#261c14 0,#100b08 60%,#070504 100%)!important}
+#game .winter-room{min-height:0!important;overflow:visible!important}
+.table-wrap>.table:before{
+ border:2px solid #d5b77c88!important;
+ background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px)!important;
+ box-shadow:inset 0 0 38px #002b17aa,0 0 0 2px #160e08!important
+}
+/* Replace the dotted oval with individual jewel-like bulbs around the rail. */
+.table-wrap>.table:after{
+ content:""!important;position:absolute!important;inset:-11px!important;
+ border:0!important;border-radius:inherit!important;pointer-events:none!important;
+ background:
+  radial-gradient(circle,#fff2b0 0 2px,#e6b64e 2.5px,transparent 4px) 0 0/25px 25px,
+  radial-gradient(circle,#ff8d78 0 2px,#b62e2d 2.5px,transparent 4px) 12px 12px/25px 25px,
+  radial-gradient(circle,#a7f3a5 0 2px,#268b4b 2.5px,transparent 4px) 0 12px/25px 25px,
+  radial-gradient(circle,#a7eaff 0 2px,#2677b0 2.5px,transparent 4px) 12px 0/25px 25px!important;
+ padding:7px!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ mask-composite:exclude!important;
+ filter:drop-shadow(0 0 4px #f4d17a88)!important
+}
+/* No foliage pseudo-elements on portraits; holly belongs only to rail corners. */
+.table-wrap .seat:not(.me) .avatar:before,
+.table-wrap .seat:not(.me) .avatar:after{content:none!important;display:none!important}
+.table-decor.holly:before{content:none!important;display:none!important}
+.table-decor.holly{
+ width:44px!important;height:30px!important;display:grid!important;place-items:center!important;
+ color:#c52f32!important;font-size:26px!important;line-height:1!important;
+ text-shadow:0 1px 2px #000,0 0 7px #d13a2e77!important
+}
+.table-decor.holly-left{left:4%!important;top:3%!important}
+.table-decor.holly-right{right:4%!important;top:3%!important}
+/* Dark, compact player presentation; absolutely no pale/white label surfaces. */
+#game .table-wrap .seat{
+ width:clamp(94px,27%,118px)!important;max-width:118px!important;min-height:0!important;
+ padding:5px 3px 7px!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important
+}
+#game .table-wrap .seat-name{
+ display:inline-block!important;width:auto!important;max-width:112px!important;
+ margin:2px auto 0!important;padding:3px 7px!important;
+ color:#ffe7b0!important;background:linear-gradient(180deg,#392819,#100b08)!important;
+ border:1px solid #a77c43!important;border-radius:5px!important;
+ font:900 11px/1.15 Arial,sans-serif!important;text-align:center!important;
+ text-shadow:0 1px 3px #000!important;box-shadow:inset 0 1px 2px #fff3,0 2px 5px #000b!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+}
+#game .table-wrap .stack{
+ display:inline-block!important;margin:2px auto 0!important;padding:2px 7px!important;
+ color:#a9eaff!important;background:#100d09e8!important;border:1px solid #80613b!important;
+ border-radius:4px!important;font:950 11px/1.15 Arial,sans-serif!important
+}
+#game .table-wrap .avatar{
+ width:56px!important;height:56px!important;flex:0 0 56px!important;
+ border:2px solid #d9b66d!important;border-radius:50%!important;overflow:hidden!important;
+ background:#17100b!important;box-shadow:0 0 0 3px #120c08,0 4px 12px #000d!important
+}
+#game .table-wrap .playerline{display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;padding:0!important;overflow:visible!important}
+#game .table-wrap .seat:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:-1!important;
+ left:50%!important;top:-9px!important;transform:translateX(-50%)!important;
+ width:72px!important;height:88px!important;border-radius:35px 35px 16px 16px!important;
+ background:linear-gradient(110deg,#100b08,#563b27 24%,#21160f 52%,#62462c 76%,#100a07)!important;
+ border:2px solid #8e693e!important;box-shadow:inset 0 2px 6px #fff3,inset 0 -9px 14px #000b,0 7px 12px #000c!important
+}
+#game .table-wrap .seat:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:-2!important;
+ left:50%!important;top:60px!important;transform:translateX(-50%)!important;
+ width:100px!important;height:28px!important;border-radius:50%!important;
+ background:radial-gradient(ellipse,#000a,#0000 70%)!important
+}
+/* Cards return to normal flow: no absolute positioning and no clipping behind the dock. */
+#game .table-wrap .seat .cards{
+ display:flex!important;position:relative!important;left:auto!important;bottom:auto!important;
+ transform:none!important;width:auto!important;height:auto!important;min-height:0!important;
+ margin:5px auto 0!important;padding:0!important;gap:4px!important;justify-content:center!important;z-index:5!important
+}
+#game .table-wrap .seat .cards .card{width:26px!important;height:37px!important;font-size:12px!important;border-radius:5px!important}
+#game .table-wrap .seat.me{
+ left:50%!important;top:76%!important;transform:translate(-50%,-50%)!important;
+ z-index:12!important;width:clamp(116px,34%,146px)!important
+}
+#game .table-wrap .seat.me .avatar{width:62px!important;height:62px!important;flex-basis:62px!important}
+#game .table-wrap .seat.me .cards{margin-top:7px!important;gap:6px!important}
+#game .table-wrap .seat.me .cards .card{width:34px!important;height:49px!important;font-size:16px!important;border-radius:6px!important}
+#game .table-wrap .seat.me .avatar:before{
+ content:""!important;display:block!important;position:absolute!important;z-index:4!important;
+ top:2px!important;left:50%!important;transform:translateX(-50%)!important;
+ width:42px!important;height:14px!important;border-radius:22px 22px 5px 5px!important;
+ background:linear-gradient(180deg,#302a24,#080706)!important;border:1px solid #a58a61!important;
+ box-shadow:0 2px 4px #000b!important
+}
+#game .table-wrap .seat.me .avatar:after{
+ content:""!important;display:block!important;position:absolute!important;z-index:3!important;
+ left:50%!important;bottom:-9px!important;transform:translateX(-50%)!important;
+ width:62px!important;height:28px!important;border-radius:50% 50% 0 0!important;
+ background:linear-gradient(90deg,#090909,#35312c 48%,#090909)!important;border-top:2px solid #6f604d!important
+}
+/* One dealer marker is shown only when the server identifies a real dealer id. */
+#game .table-wrap .dealer{position:absolute!important;top:3px!important;right:3px!important;z-index:20!important}
+#game .table-wrap .dealer[hidden]{display:none!important}
+/* Active turn: gold halo integrated into the avatar, compact timer above it. */
+#game .table-wrap .seat.turn .avatar{
+ box-shadow:0 0 0 2px #f4d17e,0 0 0 5px #8b622a,0 0 18px #f4d17e88,0 4px 12px #000d!important
+}
+#game .table-wrap .seat-clock{
+ top:-24px!important;left:50%!important;transform:translateX(-50%)!important;
+ min-width:48px!important;padding:4px 8px!important;border-radius:14px!important;
+ background:linear-gradient(180deg,#49331b,#130c07)!important;border:1px solid #edc76e!important;
+ color:#fff0c8!important;font:950 10px/1 Arial,sans-serif!important;z-index:40!important;
+ box-shadow:0 2px 7px #000b,0 0 8px #d5a94c55!important
+}
+#game .table-wrap .seat-clock.urgent{background:linear-gradient(180deg,#ef694d,#a81f26)!important;border-color:#ffe1b0!important;animation:clockPulse .5s infinite alternate!important}
+#game .table-wrap .seat-clock[hidden]{display:none!important}
+/* Physical chip stacks remain visible beside player bets and under the pot. */
+#game .table-wrap .seat .chip-stack{display:flex!important;min-height:16px!important;margin:3px auto 0!important}
+#game .table-wrap .seat .chip{width:18px!important;height:18px!important;border-width:2px!important}
+#game .table-wrap .pot-chips{display:flex!important;height:25px!important;margin:4px auto 7px!important;gap:5px!important}
+#game .table-wrap .pot-chips .stack-chip{width:22px!important;height:8px!important}
+#game .table-wrap .pot-chips .chip-denom{font-size:7px!important;color:#ffe7b0!important}
+#game .table-wrap .center{width:80%!important;z-index:5!important;padding:8px 3px!important}
+#game .table-wrap .board{gap:5px!important;margin:8px 0!important;min-height:54px!important}
+#game .table-wrap .board .card{width:clamp(31px,8.5vw,43px)!important;height:clamp(45px,12vw,61px)!important;font-size:clamp(14px,4vw,18px)!important}
+#game .table-wrap .status{
+ display:inline-block!important;max-width:100%!important;padding:4px 8px!important;
+ border:1px solid #b8945c88!important;border-radius:999px!important;
+ background:#100d09d9!important;color:#fff0d3!important;font-size:9px!important;
+ text-shadow:0 1px 3px #000!important
+}
+/* Dark leather action dock; all action labels stay white including RAISE. */
+#game .club-bottom{
+ flex:0 0 auto!important;position:relative!important;z-index:30!important;
+ margin:0 -7px!important;padding:7px 10px max(8px,env(safe-area-inset-bottom))!important;
+ background:linear-gradient(180deg,#352316,#160e09 48%,#090604)!important;
+ border-top:2px solid #9a7445!important;border-radius:13px 13px 0 0!important;
+ box-shadow:0 -7px 24px #000d,inset 0 1px 2px #fff3!important
+}
+#game #playerActions.game-controls{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:8px!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
+}
+#game #playerActions button{
+ height:55px!important;min-height:55px!important;min-width:0!important;padding:4px!important;
+ border-radius:11px!important;border:1px solid #ffffff70!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ color:#fff!important;font-weight:950!important;text-shadow:0 2px 3px #000c!important;
+ box-shadow:inset 0 2px 3px #ffffff66,inset 0 -5px 8px #0006,0 4px 8px #000d!important
+}
+#game #playerActions #fold{background:linear-gradient(180deg,#f5a24d,#c45b1d 58%,#7e3215)!important;color:#fff!important}
+#game #playerActions #checkCall{background:linear-gradient(180deg,#67caff,#267dc3 58%,#104477)!important;color:#fff!important}
+#game #playerActions #raiseToggle{background:linear-gradient(180deg,#91e66a,#36a642 58%,#17612c)!important;color:#fff!important}
+#game #playerActions #raiseToggle b{color:#fff!important}
+#game #playerActions .action-symbol{font-size:21px!important;line-height:21px!important;color:#fff!important}
+#game #playerActions b{font-size:12px!important;letter-spacing:.13em!important;color:#fff!important}
+#game .raise-panel{background:linear-gradient(145deg,#302319,#100b08)!important;border-color:#96774b!important;color:#fff0d4!important}
+#game .raise-panel input{background:#0b0806!important;color:#fff!important;border-color:#87683f!important}
+@media(max-width:700px){
+ #game .table-wrap{min-height:0!important}
+ #game .table-wrap>.table{inset:42px 28px 54px!important;border-width:12px!important}
+ #game .table-wrap .seat{width:clamp(94px,28%,112px)!important}
+ #game .table-wrap .seat.me{top:75%!important;width:clamp(118px,37%,142px)!important}
+ #game .table-wrap .seat.me .avatar{width:56px!important;height:56px!important;flex-basis:56px!important}
+ #game .table-wrap .seat.me .cards .card{width:31px!important;height:45px!important;font-size:15px!important}
+ #game .table-wrap .seat:not(.me) .avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+ #game .table-wrap .seat:not(.me):before{width:62px!important;height:74px!important}
+ #game .table-wrap .seat:not(.me):after{top:49px!important}
+ #game .table-wrap .seat-name{font-size:10px!important;max-width:106px!important}
+ #game .table-wrap .stack{font-size:10px!important}
+ #game .table-wrap .seat .cards .card{width:22px!important;height:32px!important;font-size:10px!important}
+ #game .table-wrap .center{width:82%!important}
+ #game .table-wrap .board .card{width:clamp(29px,8.5vw,36px)!important;height:clamp(42px,12vw,52px)!important}
+ #game #playerActions button{height:52px!important;min-height:52px!important}
+}
+@media(max-width:380px){
+ #game .table-wrap .seat{width:90px!important}
+ #game .table-wrap .seat.me{top:73%!important;width:116px!important}
+ #game .table-wrap .seat.me .cards .card{width:29px!important;height:42px!important}
+ #game .table-wrap>.table{inset:40px 24px 52px!important}
+}
+@media(max-height:760px){
+ #game .table-wrap .seat.me{top:72%!important}
+ #game .table-wrap .seat.me .avatar{width:50px!important;height:50px!important;flex-basis:50px!important}
+ #game .table-wrap .seat.me .cards .card{width:28px!important;height:40px!important}
+ #game #playerActions button{height:48px!important;min-height:48px!important}
+}
+
 </style>
 </head>
 <body>
@@ -1123,6 +1326,7 @@ main{width:min(100%,520px)!important;padding:0 10px max(10px,env(safe-area-inset
           <div class="table-decor beer">◉</div><div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
           <div class="center">
             <div class="pot" id="pot">БАНК · 0</div>
+            <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
             <div class="board" id="board"></div>
             <div class="status" id="gameStatus">Ожидание игроков</div>
           </div>
@@ -1347,7 +1551,7 @@ function updateSeat(seat,p,state,isNewHand){
   avatar.setAttribute("aria-label","Портрет игрока "+p.name);
  avatar.setAttribute("aria-label","Игрок "+p.name);
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
- dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
+ dealer.hidden=!(state.hand&&state.hand.dealerPlayerId!=null&&String(state.hand.dealerPlayerId)===String(p.id));
  stack.textContent=p.stack.toLocaleString("ru-RU");
 
  meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
@@ -1386,6 +1590,7 @@ function render(state){
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
 
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
+ const potChips=$("potChips");if(potChips)renderChipStacks(potChips,state.hand?state.hand.pot:0,state.bigBlind||20,true);
 
  const board=$("board");
  if(isNewHand)board.replaceChildren();
