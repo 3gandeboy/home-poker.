@@ -158,9 +158,12 @@ function playChipSound(){
  setTimeout(()=>playTone(1320,.06,"sine",.018),90);
 }
 function syncTableSounds(state){if(!soundEnabled)return;const hand=state.hand,prev=previousSoundState;if(hand&&(!prev||!prev.hand||hand.number!==prev.hand.number)){[0,1,2,3].forEach((_,i)=>setTimeout(playCardSound,260+i*390));}else if(hand&&prev&&prev.hand){if(hand.board.length>prev.hand.board.length){const added=hand.board.length-prev.hand.board.length;for(let i=0;i<added;i++)setTimeout(playCardSound,220+i*380)}else if(hand.lastAction&&(!prev.hand.lastAction||hand.lastAction!==prev.hand.lastAction))playChipSound();}previousSoundState={hand:hand?{number:hand.number,board:[...hand.board],lastAction:hand.lastAction,currentPlayerId:hand.currentPlayerId}:null};}
-function cardNode(card,back=false,delay=0){const el=document.createElement("div");el.className="card deal-slow"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""));el.textContent=back?"":cardLabel(card);el.style.animationDelay=delay+"ms";return el}
+function cardNode(card,back=false,delay=0,animate=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");el.textContent=back?"":cardLabel(card);if(animate)el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
 function render(state){
+ const previousHand=lastState&&lastState.hand;
+ const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
+ const previousBoardCount=previousHand&&state.hand&&previousHand.number===state.hand.number?previousHand.board.length:0;
  syncTableSounds(state);
  lastState=state;
  $("seats").innerHTML="";
@@ -172,12 +175,12 @@ function render(state){
   const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
   const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
   if(p.streetContribution>0){const bet=document.createElement("div");bet.className="chip-stack";const colors=["red","blue","black","gold"];const count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length]+" chip-fly";chip.textContent="";chip.style.animationDelay=(i*55)+"ms";bet.append(chip)}const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);seat.append(bet)}
-  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach((c,i)=>cards.append(cardNode(c,false,450+i*620)));seat.append(cards)}
-  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true,450),cardNode(null,true,1070));seat.append(backs)}
+  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach((c,i)=>cards.append(cardNode(c,false,450+i*620,isNewHand)));seat.append(cards)}
+  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true,450,isNewHand),cardNode(null,true,1070,isNewHand));seat.append(backs)}
   $("seats").append(seat);
  }
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
- $("board").innerHTML="";if(state.hand)state.hand.board.forEach((c,i)=>$("board").append(cardNode(c,false,350+i*390)));
+ $("board").innerHTML="";if(state.hand)state.hand.board.forEach((c,i)=>$("board").append(cardNode(c,false,350+i*390,i>=previousBoardCount)));
  const hand=state.hand;
  if(!hand)$("gameStatus").textContent="Ожидание начала раздачи";
  else if(hand.status==="complete"){
