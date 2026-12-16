@@ -644,6 +644,54 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
 #game #raiseToggle,#game #allin{background:linear-gradient(180deg,#ffd56e,#e69b2e)!important;color:#51330c!important}
 @media(max-width:700px){#game .table-wrap>.table{border-width:8px!important}#game .table-wrap .avatar{width:38px!important;height:38px!important;flex-basis:38px}#game #playerActions{bottom:4px;padding:7px;gap:6px}#game #playerActions button{min-height:44px;font-size:10px;padding:12px 5px}}
 
+
+/* Readable player labels and prominent turn countdown */
+#game .table-wrap .seat-name{
+ display:block!important;position:relative;z-index:18;
+ max-width:108px!important;width:auto!important;
+ padding:3px 7px!important;margin:2px auto 0!important;
+ border-radius:7px!important;
+ background:linear-gradient(180deg,#ffffff,#edf5ed)!important;
+ color:#142d20!important;
+ font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;
+ font-size:clamp(11px,1.35vw,14px)!important;
+ font-weight:900!important;line-height:1.15!important;
+ letter-spacing:.015em!important;text-align:center!important;
+ white-space:normal!important;overflow:visible!important;
+ text-overflow:clip!important;
+ text-shadow:0 1px 0 #fff!important;
+ box-shadow:0 1px 4px #092b1b55!important;
+}
+#game .table-wrap .seat-clock{
+ display:block!important;position:absolute!important;
+ left:50%!important;top:-29px!important;
+ transform:translateX(-50%)!important;z-index:40!important;
+ min-width:48px!important;padding:5px 10px!important;
+ border-radius:16px!important;
+ background:linear-gradient(180deg,#153f2a,#092a1b)!important;
+ border:2px solid #f5d477!important;color:#fff!important;
+ font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;
+ font-size:13px!important;font-weight:950!important;
+ line-height:1!important;letter-spacing:.04em!important;
+ text-align:center!important;white-space:nowrap!important;
+ font-variant-numeric:tabular-nums!important;
+ box-shadow:0 3px 9px #071d12aa,0 0 0 2px #fff8!important;
+}
+#game .table-wrap .seat-clock[hidden]{display:none!important}
+#game .table-wrap .seat-clock.urgent{
+ background:linear-gradient(180deg,#ef6554,#a92329)!important;
+ border-color:#fff0d0!important;color:#fff!important;
+ animation:clockPulse .55s infinite alternate!important;
+}
+@media(max-width:700px){
+ #game .table-wrap .seat-name{font-size:10px!important;max-width:84px!important;padding:2px 5px!important}
+ #game .table-wrap .seat-clock{top:-25px!important;font-size:11px!important;min-width:42px!important;padding:4px 8px!important}
+}
+@media(max-width:390px){
+ #game .table-wrap .seat-name{font-size:9px!important;max-width:76px!important}
+ #game .table-wrap .seat-clock{top:-23px!important;font-size:10px!important}
+}
+
 </style>
 </head>
 <body>
@@ -713,14 +761,24 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
 <script>
 const socket = io();
 let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled = false, audioCtx = null, previousSoundState = null;
+let fallbackTurnKey="",fallbackTurnDeadline=0;
 function updateTurnClock(){
  const hand=lastState&&lastState.hand;
  document.querySelectorAll(".seat-clock").forEach(el=>{el.hidden=true;el.classList.remove("urgent")});
- if(!hand||hand.status!=="playing"||!hand.turnDeadlineAt||!hand.currentPlayerId)return;
+ if(!hand||hand.status!=="playing"||!hand.currentPlayerId){fallbackTurnKey="";fallbackTurnDeadline=0;return}
+ const turnKey=String(hand.currentPlayerId)+":"+String(hand.street||"");
+ if(hand.turnDeadlineAt){
+  fallbackTurnKey=turnKey;
+  fallbackTurnDeadline=Number(hand.turnDeadlineAt);
+ }else if(turnKey!==fallbackTurnKey){
+  fallbackTurnKey=turnKey;
+  fallbackTurnDeadline=Date.now()+25000;
+ }
+ const deadline=hand.turnDeadlineAt?Number(hand.turnDeadlineAt):fallbackTurnDeadline;
  const seat=document.querySelector('.seat[data-player-id="'+CSS.escape(hand.currentPlayerId)+'"]');
  const el=seat&&seat.querySelector(".seat-clock");
  if(!el)return;
- const seconds=Math.max(0,Math.ceil((hand.turnDeadlineAt-Date.now())/1000));
+ const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
  const progress=Math.max(0,Math.min(1,seconds/25));
  el.textContent=String(seconds)+" СЕК";
  el.hidden=false;el.classList.toggle("urgent",seconds<=5);
