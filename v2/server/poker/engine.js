@@ -91,6 +91,7 @@ function startHand(table) {
     currentPlayerId: null,
     acted: [],
     lastAction: null,
+    actionHistory: [],
     winners: []
   };
   table.hand = hand;
@@ -201,6 +202,7 @@ function act(table, playerId, action, amount = 0) {
   hand.pot += paid;
   hand.acted.push(player.id);
   hand.lastAction = { playerId, action, amount: paid };
+  hand.actionHistory.push({ playerId, action, amount: paid, street: hand.street });
   progressHand(table);
   return publicTableState(table);
 }
@@ -277,7 +279,8 @@ function publicTableState(table, viewerId = null) {
       number: hand.number, status: hand.status, street: hand.street,
       board: hand.board, pot: hand.pot, currentBet: hand.currentBet, minRaise: hand.minRaise,
       currentPlayerId: hand.currentPlayerId, dealerPlayerId: hand.dealerPlayerId,
-      winners: hand.winners, lastAction: hand.lastAction
+      winners: hand.winners, lastAction: hand.lastAction,
+      actionHistory: hand.actionHistory || []
     } : null
   };
 }
