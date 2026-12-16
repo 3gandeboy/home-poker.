@@ -37,6 +37,28 @@ function sendState(room) {
     if (client) client.emit("tableState", { ...publicTableState(room.table, player.id), isHost: player.id === room.hostId });
   }
   scheduleNextHand(room);
+  scheduleTurnTimeout(room);
+}
+
+function scheduleTurnTimeout(room) {
+  if (room.turnTimer) { clearTimeout(room.turnTimer); room.turnTimer = null; }
+  const hand = room.table.hand;
+  if (!hand || hand.status !== "playing" || !hand.currentPlayerId || !hand.turnDeadlineAt) return;
+  const expectedPlayerId = hand.currentPlayerId;
+  const expectedDeadline = hand.turnDeadlineAt;
+  room.turnTimer = setTimeout(() => {
+    room.turnTimer = null;
+    const current = room.table.hand;
+    if (!current || current.status !== "playing" || current.currentPlayerId !== expectedPlayerId || current.turnDeadlineAt !== expectedDeadline) return;
+    try {
+      const player = room.table.players.find(p => p.id === expectedPlayerId);
+      if (!player) return;
+      const toCall = Math.max(0, current.currentBet - player.streetContribution);
+      act(room.table, expectedPlayerId, toCall === 0 ? "check" : "fold");
+      sendState(room);
+      runBotTurn(room);
+    } catch (error) { console.error("Turn timeout action failed:", error.message); }
+  }, Math.max(0, expectedDeadline - Date.now()));
 }
 
 function scheduleNextHand(room) {
