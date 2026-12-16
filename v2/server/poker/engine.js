@@ -268,7 +268,7 @@ function publicTableState(table, viewerId = null) {
     blinds: { small: table.smallBlind, big: table.bigBlind },
     maxPlayers: table.maxPlayers,
     players: table.players.map((p) => ({
-      id: p.id, name: p.name, seat: p.seat, stack: p.stack,
+      id: p.id, name: p.name, seat: p.seat, stack: p.stack, isBot: Boolean(p.isBot),
       folded: Boolean(p.folded), allIn: Boolean(p.allIn),
       streetContribution: p.streetContribution || 0,
       holeCards: p.id === viewerId ? p.holeCards : undefined
