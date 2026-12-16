@@ -36,6 +36,26 @@ function sendState(room) {
     const client = io.sockets.sockets.get(player.id);
     if (client) client.emit("tableState", { ...publicTableState(room.table, player.id), isHost: player.id === room.hostId });
   }
+  scheduleNextHand(room);
+}
+
+function scheduleNextHand(room) {
+  const hand = room.table.hand;
+  if (!hand || hand.status !== "complete" || room.nextHandTimer) return;
+  const completedHandNumber = hand.number;
+  room.nextHandTimer = setTimeout(() => {
+    room.nextHandTimer = null;
+    const current = room.table.hand;
+    const funded = room.table.players.filter(p => p.connected && p.stack > 0);
+    if (!current || current.status !== "complete" || current.number !== completedHandNumber || funded.length < 2) return;
+    try {
+      startHand(room.table);
+      sendState(room);
+      runBotTurn(room);
+    } catch (error) {
+      console.error("Automatic next hand failed:", error.message);
+    }
+  }, 5500);
 }
 
 function runBotTurn(room) {
@@ -159,6 +179,7 @@ io.on("connection", (socket) => {
       const room = rooms.get(socket.data.roomCode);
       if (!room) throw new Error("You are not seated at a table");
       if (room.hostId !== socket.id) throw new Error("Only the table host can start a hand");
+      if (room.nextHandTimer) { clearTimeout(room.nextHandTimer); room.nextHandTimer = null; }
       startHand(room.table);
       sendState(room);
       runBotTurn(room);
