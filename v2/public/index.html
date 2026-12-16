@@ -327,6 +327,26 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .table-wrap .center{width:78%}
 }
 
+
+/* Player seats: seated-player illustration, nickname and complete chip stack */
+.table-wrap .seat{width:128px;min-height:0;padding:7px 6px 8px;border-radius:13px;background:linear-gradient(155deg,#10251df5,#08150ff7);border:1px solid #b49a6688;box-shadow:0 7px 20px #020a07a8;display:flex;flex-direction:column;align-items:center;gap:1px}
+.table-wrap .playerline{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%}
+.table-wrap .avatar{display:grid;place-items:center;flex:none;width:62px;height:58px;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+.table-wrap .avatar svg{display:block;width:62px;height:58px;filter:drop-shadow(0 3px 3px #0008)}
+.table-wrap .seat-name{font-size:11px;line-height:1.2;max-width:116px;font-weight:900;color:#f5f0e5}
+.table-wrap .dealer{position:absolute;top:5px;right:5px;width:16px;height:16px}
+.table-wrap .stack{font-size:12px;line-height:1.25;color:#e4c77e;font-weight:950;margin-top:3px;white-space:nowrap}
+.table-wrap .seat-meta{font-size:8px;line-height:1.15;margin-top:2px;color:#b9c9bd}
+.table-wrap .cards{margin-top:5px;gap:3px}
+.table-wrap .cards .card{width:25px;height:35px;font-size:11px}
+@media(max-width:600px){
+ .table-wrap .seat{width:100px;padding:5px 3px 6px;border-radius:10px}
+ .table-wrap .avatar,.table-wrap .avatar svg{width:49px;height:47px}
+ .table-wrap .seat-name{font-size:9px;max-width:92px}
+ .table-wrap .stack{font-size:10px}
+ .table-wrap .seat-meta{font-size:7px}
+ .table-wrap .cards .card{width:21px;height:30px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -496,6 +516,7 @@ function makeSeat(p){
  const avatar=document.createElement("span");avatar.className="avatar";
  const name=document.createElement("div");name.className="seat-name";
  const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";dealer.hidden=true;
+ avatar.innerHTML='<svg viewBox="0 0 72 72" aria-hidden="true"><path d="M17 56V31a4 4 0 0 1 4-4h5v25h-5a4 4 0 0 0-4 4Z" fill="#806b50" stroke="#d7bd88" stroke-width="2"/><path d="M23 51h35v7H23z" fill="#806b50" stroke="#d7bd88" stroke-width="2"/><path d="M27 58v7m27-7v7" stroke="#d7bd88" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="17" r="9" fill="#e2b995" stroke="#f4d8bd" stroke-width="1.5"/><path d="M30 16c1-10 18-13 20 1-4-3-7-5-11-5-3 3-5 4-9 4Z" fill="#342b27"/><path d="M28 48c0-12 5-19 12-19s13 7 13 19v4H28z" fill="#315b82" stroke="#8eb4d4" stroke-width="2"/><path d="M31 34l-8 9m26-9 8 9" stroke="#e2b995" stroke-width="5" stroke-linecap="round"/><path d="M35 51v5m11-5v5" stroke="#d7bd88" stroke-width="2"/></svg>';
  line.append(avatar,name,dealer);seat.append(line);
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
@@ -507,11 +528,11 @@ function updateSeat(seat,p,state,isNewHand){
  seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
  const [line,stack,meta,bet,cards]=seat.children;
  const [avatar,name,dealer]=line.children;
- avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
+
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
  stack.textContent=p.stack.toLocaleString("ru-RU");
- renderChipStacks(stackVisual,p.stack,state.blinds&&state.blinds.big||20);
+
  meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
  const betKey=String(p.streetContribution||0);
  if(bet.dataset.amount!==betKey){
@@ -544,7 +565,7 @@ function render(state){
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
 
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
- renderChipStacks($("potChips"),state.hand?state.hand.pot:0,state.blinds&&state.blinds.big||20,true);
+
  const board=$("board");
  if(isNewHand)board.replaceChildren();
  if(state.hand){
