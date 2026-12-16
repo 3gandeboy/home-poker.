@@ -311,7 +311,9 @@ function makeSeat(p){
  const stack=document.createElement("div");stack.className="stack";seat.append(stack);
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
- const chips=document.createElement("div");chips.className="stack-visual";seat.append(chips);\n const cards=document.createElement("div");cards.className="cards";seat.append(cards);\n const hands=document.createElement("div");hands.innerHTML="<svg class=\"player-hands\" viewBox=\"0 0 100 30\" aria-hidden=\"true\"><path d=\"M4 23 Q10 13 22 13 L34 14 Q39 7 43 9 Q46 10 43 16 L53 8 Q57 5 60 8 Q62 10 58 15 L67 10 Q72 8 74 12 Q75 15 69 19 L80 17 Q86 17 85 22 Q83 27 68 27 L22 28 Q10 29 4 23Z\"/><path class=\"cuff\" d=\"M3 19 Q10 12 18 13 L24 25 Q14 31 5 25Z\"/></svg>";seat.append(hands.firstElementChild);
+ const chips=document.createElement("div");chips.className="stack-visual";seat.append(chips);
+ const cards=document.createElement("div");cards.className="cards";seat.append(cards);
+ const hands=document.createElement("div");hands.innerHTML="<svg class=\"player-hands\" viewBox=\"0 0 100 30\" aria-hidden=\"true\"><path d=\"M4 23 Q10 13 22 13 L34 14 Q39 7 43 9 Q46 10 43 16 L53 8 Q57 5 60 8 Q62 10 58 15 L67 10 Q72 8 74 12 Q75 15 69 19 L80 17 Q86 17 85 22 Q83 27 68 27 L22 28 Q10 29 4 23Z\"/><path class=\"cuff\" d=\"M3 19 Q10 12 18 13 L24 25 Q14 31 5 25Z\"/></svg>";seat.append(hands.firstElementChild);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
@@ -321,7 +323,8 @@ function updateSeat(seat,p,state,isNewHand){
  avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
  dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
- stack.textContent=p.stack.toLocaleString("ru-RU");\n renderChipStacks(stackVisual,p.stack,state.blinds&&state.blinds.big||20);
+ stack.textContent=p.stack.toLocaleString("ru-RU");
+ renderChipStacks(stackVisual,p.stack,state.blinds&&state.blinds.big||20);
  meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
  const betKey=String(p.streetContribution||0);
  if(bet.dataset.amount!==betKey){
@@ -353,7 +356,8 @@ function render(state){
  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
 
- $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");\n renderChipStacks($("potChips"),state.hand?state.hand.pot:0,state.blinds&&state.blinds.big||20,true);
+ $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
+ renderChipStacks($("potChips"),state.hand?state.hand.pot:0,state.blinds&&state.blinds.big||20,true);
  const board=$("board");
  if(isNewHand)board.replaceChildren();
  if(state.hand){
