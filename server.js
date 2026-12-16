@@ -1,31 +1,506 @@
+
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
 const crypto = require('crypto');
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+
 app.use(express.static('public'));
+
 const rooms = new Map();
-const code = () => crypto.randomBytes(3).toString('hex').toUpperCase();
-const clean = s => String(s || '').trim().slice(0, 20);
-function snapshot(r) {
-  return {code:r.code,name:r.name,maxPlayers:r.maxPlayers,players:[...r.players.values()].map(p=>({id:p.id,nick:p.nick,stack:p.stack,connected:p.connected})),hand:r.hand?{phase:r.hand.phase,pot:r.hand.pot,board:r.hand.board,currentBet:r.hand.currentBet,turnId:r.hand.turnId,players:r.hand.players.map(p=>({id:p.id,nick:p.nick,stack:p.stack,bet:p.bet,folded:p.folded,allIn:p.allIn,cards:(p.id===r.hand.turnId||r.hand.phase==='showdown')?p.cards:[]})),winners:r.hand.winners||[]}:null};
+const SUITS = ['♠', '♥', '♦', '♣'];
+const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+
+const clean = value => String(value || '').trim().slice(0, 20);
+const reply = (cb, data) => {
+  if (typeof cb === 'function') cb(data);
+};
+
+function makeCode() {
+  let value;
+  do {
+    value = crypto.randomBytes(3).toString('hex').toUpperCase();
+  } while (rooms.has(value));
+  return value;
 }
-function publish(r){io.to(r.code).emit('room:update',snapshot(r));}
-function deck(){let a=[];for(const s of ['♠','♥','♦','♣'])for(const v of ['2','3','4','5','6','7','8','9','10','J','Q','K','A'])a.push({s,v});for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function val(c){return ['2','3','4','5','6','7','8','9','10','J','Q','K','A'].indexOf(c.v)+2;}
-function score(cards){let vs=cards.map(val).sort((a,b)=>b-a), counts={};vs.forEach(v=>counts[v]=(counts[v]||0)+1);let groups=Object.entries(counts).map(([v,n])=>[n,+v]).sort((a,b)=>b[0]-a[0]||b[1]-a[1]);let flush=['♠','♥','♦','♣'].find(s=>cards.filter(c=>c.s===s).length>=5);let uniq=[...new Set(vs)];if(uniq.includes(14))uniq.push(1);let straight=0;for(let i=0;i<=uniq.length-5;i++)if(uniq[i]-uniq[i+4]===4){straight=uniq[i];break;}if(flush){let u=[...new Set(cards.filter(c=>c.s===flush).map(val))].sort((a,b)=>b-a);if(u.includes(14))u.push(1);for(let i=0;i<=u.length-5;i++)if(u[i]-u[i+4]===4)return [8,u[i]];}if(groups[0][0]===4)return [7,groups[0][1],groups[1][1]];if(groups[0][0]===3&&groups[1]?.[0]>=2)return [6,groups[0][1],groups[1][1]];if(flush)return [5,...cards.filter(c=>c.s===flush).map(val).sort((a,b)=>b-a).slice(0,5)];if(straight)return [4,straight];if(groups[0][0]===3)return [3,groups[0][1],...groups.slice(1).map(g=>g[1])];if(groups[0][0]===2&&groups[1]?.[0]===2)return [2,Math.max(groups[0][1],groups[1][1]),Math.min(groups[0][1],groups[1][1]),groups[2][1]];if(groups[0][0]===2)return [1,groups[0][1],...groups.slice(1).map(g=>g[1])];return [0,...vs.slice(0,5)];}
-function cmp(a,b){for(let i=0;i<Math.max(a.length,b.length);i++)if((a[i]||0)!==(b[i]||0))return (a[i]||0)-(b[i]||0);return 0;}
-function finish(r){let h=r.hand, alive=h.players.filter(p=>!p.folded);if(alive.length===1){alive[0].stack+=h.pot;h.winners=[alive[0].id];}else{let ranked=alive.map(p=>({p,s:score([...p.cards,...h.board])})).sort((a,b)=>cmp(b.s,a.s));let winners=ranked.filter(x=>cmp(x.s,ranked[0].s)===0);let share=Math.floor(h.pot/winners.length);winners.forEach(x=>x.p.stack+=share);h.winners=winners.map(x=>x.p.id);}h.pot=0;h.phase='showdown';h.turnId=null;}
-function nextStreet(r){let h=r.hand;h.players.forEach(p=>p.bet=0);h.currentBet=0;h.acted=new Set();if(h.phase==='preflop'){h.board.push(h.deck.pop(),h.deck.pop(),h.deck.pop());h.phase='flop';}else if(h.phase==='flop'){h.board.push(h.deck.pop());h.phase='turn';}else if(h.phase==='turn'){h.board.push(h.deck.pop());h.phase='river';}else{return finish(r);}let p=h.players.find(x=>!x.folded&&!x.allIn);if(!p)return finish(r);h.turnId=p.id;}
-function advance(r){let h=r.hand,alive=h.players.filter(p=>!p.folded);if(alive.length===1)return finish(r);let can=h.players.filter(p=>!p.folded&&!p.allIn);if(can.length===0)return finish(r);if(can.every(p=>h.acted.has(p.id)&&p.bet===h.currentBet))return nextStreet(r);let idx=h.players.findIndex(p=>p.id===h.turnId);for(let n=1;n<=h.players.length;n++){let p=h.players[(idx+n)%h.players.length];if(!p.folded&&!p.allIn){h.turnId=p.id;return;}}nextStreet(r);}
-function start(r){let ps=[...r.players.values()].filter(p=>p.connected);if(ps.length<2)return 'Для раздачи нужны минимум два игрока.';let d=deck();let players=ps.map(p=>({...p,bet:0,folded:false,allIn:false,cards:[d.pop(),d.pop()]}));let pot=0;for(let [i,n] of [[0,10],[1,20]]){let x=Math.min(n,players[i].stack);players[i].stack-=x;players[i].bet=x;pot+=x;players[i].allIn=players[i].stack===0;}r.hand={deck:d,players,pot,board:[],phase:'preflop',currentBet:20,turnId:players[0].id,acted:new Set(),winners:[]};return null;}
-io.on('connection',s=>{
- s.on('room:create',(data,cb)=>{let nick=clean(data.nick);if(!nick)return cb({error:'Укажи ник.'});let c;do{c=code();}while(rooms.has(c));let r={code:c,name:clean(data.name)||'Домашняя игра',maxPlayers:Math.min(9,Math.max(2,+data.maxPlayers||6)),players:new Map(),hand:null};r.players.set(s.id,{id:s.id,nick,stack:2000,connected:true});rooms.set(c,r);s.join(c);s.data.code=c;publish(r);cb({code:c});});
- s.on('room:join',(data,cb)=>{let r=rooms.get(String(data.code||'').toUpperCase()),nick=clean(data.nick);if(!r)return cb({error:'Стол с таким кодом не найден.'});if(!nick)return cb({error:'Укажи ник.'});if(r.players.size>=r.maxPlayers)return cb({error:'За столом нет свободных мест.'});r.players.set(s.id,{id:s.id,nick,stack:2000,connected:true});s.join(r.code);s.data.code=r.code;publish(r);cb({code:r.code});});
- s.on('hand:start',cb=>{let r=rooms.get(s.data.code);if(!r)return cb({error:'Сначала войди за стол.'});if(r.hand&&r.hand.phase!=='showdown')return cb({error:'Текущая раздача ещё не закончена.'});let e=start(r);if(e)return cb({error:e});publish(r);cb({ok:true});});
- s.on('game:action',(d,cb)=>{let r=rooms.get(s.data.code),h=r?.hand;if(!h||h.phase==='showdown')return cb({error:'Нет активной раздачи.'});if(h.turnId!==s.id)return cb({error:'Сейчас ход другого игрока.'});let p=h.players.find(x=>x.id===s.id);if(!p||p.folded||p.allIn)return cb({error:'Сейчас нельзя сделать ход.'});let need=Math.max(0,h.currentBet-p.bet);if(d.action==='fold')p.folded=true;else if(d.action==='call'||d.action==='check'){let pay=Math.min(need,p.stack);p.stack-=pay;p.bet+=pay;h.pot+=pay;p.allIn=p.stack===0;}else if(d.action==='raise'){let target=Math.max(h.currentBet+20,+d.amount||h.currentBet+20),pay=Math.min(p.stack,target-p.bet);if(pay<=need)return cb({error:'Для рейза недостаточно фишек.'});p.stack-=pay;p.bet+=pay;h.pot+=pay;h.currentBet=p.bet;p.allIn=p.stack===0;h.acted.clear();}else return cb({error:'Неизвестное действие.'});h.acted.add(s.id);advance(r);publish(r);cb({ok:true});});
- s.on('disconnect',()=>{let r=rooms.get(s.data.code);if(!r)return;let p=r.players.get(s.id);if(p)p.connected=false;if(r.hand&&r.hand.phase!=='showdown'){let hp=r.hand.players.find(x=>x.id===s.id);if(hp)hp.folded=true;advance(r);}publish(r);});
+
+function makeDeck() {
+  const cards = SUITS.flatMap(s => VALUES.map(v => ({ s, v })));
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = crypto.randomInt(i + 1);
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  return cards;
+}
+
+function cardValue(card) {
+  return VALUES.indexOf(card.v) + 2;
+}
+
+function evaluate(cards) {
+  const values = cards.map(cardValue).sort((a, b) => b - a);
+  const counts = {};
+
+  values.forEach(v => counts[v] = (counts[v] || 0) + 1);
+
+  const groups = Object.entries(counts)
+    .map(([v, n]) => [n, Number(v)])
+    .sort((a, b) => b[0] - a[0] || b[1] - a[1]);
+
+  const flushSuit = SUITS.find(s => cards.filter(c => c.s === s).length >= 5);
+
+  const straightHigh = list => {
+    const unique = [...new Set(list)].sort((a, b) => b - a);
+    if (unique.includes(14)) unique.push(1);
+    for (let i = 0; i <= unique.length - 5; i++) {
+      if (unique[i] - unique[i + 4] === 4) return unique[i];
+    }
+    return 0;
+  };
+
+  if (flushSuit) {
+    const flushValues = cards
+      .filter(c => c.s === flushSuit)
+      .map(cardValue);
+
+    const straightFlush = straightHigh(flushValues);
+    if (straightFlush) return [8, straightFlush];
+  }
+
+  if (groups[0][0] === 4)
+    return [7, groups[0][1], groups[1][1]];
+
+  if (groups[0][0] === 3 && groups[1]?.[0] >= 2)
+    return [6, groups[0][1], groups[1][1]];
+
+  if (flushSuit) {
+    return [5, ...cards
+      .filter(c => c.s === flushSuit)
+      .map(cardValue)
+      .sort((a, b) => b - a)
+      .slice(0, 5)];
+  }
+
+  const straight = straightHigh(values);
+  if (straight) return [4, straight];
+
+  if (groups[0][0] === 3)
+    return [3, groups[0][1], ...groups.slice(1).map(g => g[1])];
+
+  if (groups[0][0] === 2 && groups[1]?.[0] === 2)
+    return [2, groups[0][1], groups[1][1], groups[2][1]];
+
+  if (groups[0][0] === 2)
+    return [1, groups[0][1], ...groups.slice(1).map(g => g[1])];
+
+  return [0, ...values.slice(0, 5)];
+}
+
+function compare(a, b) {
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const difference = (a[i] || 0) - (b[i] || 0);
+    if (difference) return difference;
+  }
+  return 0;
+}
+
+function snapshot(room, viewerId) {
+  const hand = room.hand;
+
+  return {
+    code: room.code,
+    name: room.name,
+    maxPlayers: room.maxPlayers,
+
+    players: [...room.players.values()].map(p => ({
+      id: p.id,
+      nick: p.nick,
+      stack: p.stack,
+      connected: p.connected
+    })),
+
+    hand: hand ? {
+      phase: hand.phase,
+      pot: hand.pot,
+      board: hand.board,
+      currentBet: hand.currentBet,
+      turnId: hand.turnId,
+      winners: hand.winners,
+
+      players: hand.players.map(p => ({
+        id: p.id,
+        nick: p.nick,
+        stack: p.stack,
+        bet: p.bet,
+        folded: p.folded,
+        allIn: p.allIn,
+        cards: hand.phase === 'showdown' || p.id === viewerId
+          ? p.cards
+          : []
+      }))
+    } : null
+  };
+}
+
+function publish(room) {
+  for (const player of room.players.values()) {
+    if (player.connected) {
+      io.to(player.id).emit('room:update', snapshot(room, player.id));
+    }
+  }
+}
+
+function nextPlayer(hand, fromIndex, condition) {
+  for (let n = 1; n <= hand.players.length; n++) {
+    const index = (fromIndex + n) % hand.players.length;
+    const player = hand.players[index];
+    if (condition(player)) return player;
+  }
+  return null;
+}
+
+function finish(room) {
+  const hand = room.hand;
+  const alive = hand.players.filter(p => !p.folded);
+
+  if (alive.length === 1) {
+    alive[0].stack += hand.pot;
+    hand.winners = [alive[0].id];
+  } else {
+    const ranked = alive.map(p => ({
+      player: p,
+      score: evaluate([...p.cards, ...hand.board])
+    })).sort((a, b) => compare(b.score, a.score));
+
+    const winners = ranked.filter(x =>
+      compare(x.score, ranked[0].score) === 0
+    );
+
+    const share = Math.floor(hand.pot / winners.length);
+    let remainder = hand.pot - share * winners.length;
+
+    winners.forEach(x => {
+      x.player.stack += share;
+      if (remainder > 0) {
+        x.player.stack++;
+        remainder--;
+      }
+    });
+
+    hand.winners = winners.map(x => x.player.id);
+  }
+
+  hand.pot = 0;
+  hand.phase = 'showdown';
+  hand.turnId = null;
+}
+
+function nextStreet(room) {
+  const hand = room.hand;
+
+  hand.players.forEach(p => p.bet = 0);
+  hand.currentBet = 0;
+  hand.acted.clear();
+
+  if (hand.phase === 'preflop') {
+    hand.board.push(hand.deck.pop(), hand.deck.pop(), hand.deck.pop());
+    hand.phase = 'flop';
+  } else if (hand.phase === 'flop') {
+    hand.board.push(hand.deck.pop());
+    hand.phase = 'turn';
+  } else if (hand.phase === 'turn') {
+    hand.board.push(hand.deck.pop());
+    hand.phase = 'river';
+  } else {
+    finish(room);
+    return;
+  }
+
+  const dealerIndex = hand.players.findIndex(p => p.id === hand.dealerId);
+  const next = nextPlayer(hand, dealerIndex, p => !p.folded && !p.allIn);
+
+  if (!next) {
+    while (hand.board.length < 5) hand.board.push(hand.deck.pop());
+    finish(room);
+    return;
+  }
+
+  hand.turnId = next.id;
+}
+
+function advance(room) {
+  const hand = room.hand;
+  if (!hand || hand.phase === 'showdown') return;
+
+  const alive = hand.players.filter(p => !p.folded);
+
+  if (alive.length === 1) {
+    finish(room);
+    return;
+  }
+
+  const canAct = hand.players.filter(p => !p.folded && !p.allIn);
+
+  if (!canAct.length) {
+    while (hand.board.length < 5) hand.board.push(hand.deck.pop());
+    finish(room);
+    return;
+  }
+
+  const roundComplete = canAct.every(p =>
+    hand.acted.has(p.id) && p.bet === hand.currentBet
+  );
+
+  if (roundComplete) {
+    nextStreet(room);
+    return;
+  }
+
+  const index = hand.players.findIndex(p => p.id === hand.turnId);
+  const next = nextPlayer(hand, index, p => !p.folded && !p.allIn);
+
+  if (next) hand.turnId = next.id;
+}
+
+function startHand(room) {
+  const players = [...room.players.values()]
+    .filter(p => p.connected && p.stack > 0);
+
+  if (players.length < 2) {
+    return 'Для раздачи нужны минимум два игрока с фишками.';
+  }
+
+  const previous = room.hand;
+  let dealerIndex = 0;
+
+  if (previous && previous.dealerId) {
+    const oldIndex = players.findIndex(p => p.id === previous.dealerId);
+    if (oldIndex >= 0) dealerIndex = (oldIndex + 1) % players.length;
+  }
+
+  const dealer = players[dealerIndex];
+  const smallBlind = players.length === 2
+    ? dealer
+    : players[(dealerIndex + 1) % players.length];
+
+  const bigBlind = players.length === 2
+    ? players[(dealerIndex + 1) % players.length]
+    : players[(dealerIndex + 2) % players.length];
+
+  const deck = makeDeck();
+
+  const handPlayers = players.map(p => ({
+    ...p,
+    bet: 0,
+    folded: false,
+    allIn: false,
+    cards: [deck.pop(), deck.pop()]
+  }));
+
+  const putBlind = (player, amount) => {
+    const p = handPlayers.find(x => x.id === player.id);
+    const paid = Math.min(amount, p.stack);
+    p.stack -= paid;
+    p.bet += paid;
+    p.allIn = p.stack === 0;
+    return paid;
+  };
+
+  const pot = putBlind(smallBlind, 10) + putBlind(bigBlind, 20);
+
+  const firstToAct = players.length === 2
+    ? handPlayers.find(p => p.id === dealer.id)
+    : nextPlayer(
+        { players: handPlayers },
+        handPlayers.findIndex(p => p.id === bigBlind.id),
+        p => !p.allIn
+      );
+
+  room.hand = {
+    deck,
+    players: handPlayers,
+    pot,
+    board: [],
+    phase: 'preflop',
+    currentBet: 20,
+    dealerId: dealer.id,
+    turnId: firstToAct?.id || null,
+    acted: new Set(),
+    winners: []
+  };
+
+  if (!firstToAct) advance(room);
+
+  return null;
+}
+
+io.on('connection', socket => {
+
+  socket.on('room:create', (data = {}, cb) => {
+    const nick = clean(data.nick);
+
+    if (!nick) return reply(cb, { error: 'Укажи ник.' });
+
+    const room = {
+      code: makeCode(),
+      name: clean(data.name) || 'Домашняя игра',
+      maxPlayers: Math.min(9, Math.max(2, Number(data.maxPlayers) || 6)),
+      players: new Map(),
+      hand: null
+    };
+
+    room.players.set(socket.id, {
+      id: socket.id,
+      nick,
+      stack: 2000,
+      connected: true
+    });
+
+    rooms.set(room.code, room);
+    socket.join(room.code);
+    socket.data.code = room.code;
+
+    publish(room);
+    reply(cb, { code: room.code });
+  });
+
+  socket.on('room:join', (data = {}, cb) => {
+    const code = String(data.code || '').trim().toUpperCase();
+    const nick = clean(data.nick);
+    const room = rooms.get(code);
+
+    if (!room) return reply(cb, { error: 'Стол с таким кодом не найден.' });
+    if (!nick) return reply(cb, { error: 'Укажи ник.' });
+    if (room.players.size >= room.maxPlayers) {
+      return reply(cb, { error: 'За столом нет свободных мест.' });
+    }
+    if (room.hand && room.hand.phase !== 'showdown') {
+      return reply(cb, { error: 'Дождись окончания текущей раздачи.' });
+    }
+
+    room.players.set(socket.id, {
+      id: socket.id,
+      nick,
+      stack: 2000,
+      connected: true
+    });
+
+    socket.join(room.code);
+    socket.data.code = room.code;
+
+    publish(room);
+    reply(cb, { code: room.code });
+  });
+
+  socket.on('hand:start', (cb) => {
+    const room = rooms.get(socket.data.code);
+
+    if (!room) return reply(cb, { error: 'Сначала войди за стол.' });
+
+    if (room.hand && room.hand.phase !== 'showdown') {
+      return reply(cb, { error: 'Текущая раздача ещё не закончена.' });
+    }
+
+    const error = startHand(room);
+
+    if (error) return reply(cb, { error });
+
+    publish(room);
+    reply(cb, { ok: true });
+  });
+
+  socket.on('game:action', (data = {}, cb) => {
+    const room = rooms.get(socket.data.code);
+    const hand = room?.hand;
+
+    if (!hand || hand.phase === 'showdown') {
+      return reply(cb, { error: 'Нет активной раздачи.' });
+    }
+
+    if (hand.turnId !== socket.id) {
+      return reply(cb, { error: 'Сейчас ход другого игрока.' });
+    }
+
+    const player = hand.players.find(p => p.id === socket.id);
+
+    if (!player || player.folded || player.allIn) {
+      return reply(cb, { error: 'Сейчас нельзя сделать ход.' });
+    }
+
+    const need = Math.max(0, hand.currentBet - player.bet);
+    const action = data.action;
+
+    if (action === 'fold') {
+      player.folded = true;
+    } else if (action === 'call' || action === 'check') {
+      const paid = Math.min(need, player.stack);
+      player.stack -= paid;
+      player.bet += paid;
+      hand.pot += paid;
+      player.allIn = player.stack === 0;
+    } else if (action === 'raise') {
+      const target = Math.max(
+        hand.currentBet + 20,
+        Number(data.amount) || hand.currentBet + 20
+      );
+
+      const paid = Math.min(player.stack, target - player.bet);
+
+      if (paid <= need) {
+        return reply(cb, { error: 'Для рейза недостаточно фишек.' });
+      }
+
+      player.stack -= paid;
+      player.bet += paid;
+      hand.pot += paid;
+      hand.currentBet = player.bet;
+      player.allIn = player.stack === 0;
+      hand.acted.clear();
+    } else {
+      return reply(cb, { error: 'Неизвестное действие.' });
+    }
+
+    hand.acted.add(socket.id);
+    advance(room);
+    publish(room);
+    reply(cb, { ok: true });
+  });
+
+  socket.on('disconnect', () => {
+    const room = rooms.get(socket.data.code);
+    if (!room) return;
+
+    const player = room.players.get(socket.id);
+    if (player) player.connected = false;
+
+    if (room.hand && room.hand.phase !== 'showdown') {
+      const handPlayer = room.hand.players.find(p => p.id === socket.id);
+
+      if (handPlayer && !handPlayer.folded) {
+        handPlayer.folded = true;
+        room.hand.acted.add(socket.id);
+        advance(room);
+      }
+    }
+
+    publish(room);
+
+    if ([...room.players.values()].every(p => !p.connected)) {
+      setTimeout(() => {
+        if ([...room.players.values()].every(p => !p.connected)) {
+          rooms.delete(room.code);
+        }
+      }, 60000);
+    }
+  });
 });
-const PORT=process.env.PORT||3000;server.listen(PORT,()=>console.log('HOME POKER listening on '+PORT));
+
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, () => {
+  console.log('HOME POKER listening on ' + PORT);
+});
+
