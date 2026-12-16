@@ -369,7 +369,7 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 /* Circular player portraits, balanced like a polished poker client */
 .table-wrap .seat{position:relative;overflow:visible;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;border-radius:15px}
 .table-wrap .playerline{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
-.table-wrap .avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#f8e6bf,#c49b58 65%,#76532c);border:2px solid #f4dfb2;box-shadow:0 3px 9px #0009,inset 0 1px 3px #fff8;color:#18251d;font-size:17px;font-weight:950}
+.table-wrap .avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:block;overflow:hidden;background:#263a50;border:2px solid #d8c18d;box-shadow:0 3px 10px #000b,0 0 0 2px #ffffff18;line-height:0}.table-wrap .avatar svg{display:block;width:100%;height:100%}
 .table-wrap .seat-name{max-width:100%;font-size:11px;line-height:1.15;text-align:center}
 .table-wrap .stack{font-size:11px;margin-top:1px}
 .table-wrap .seat-meta{font-size:8px;margin-top:1px}
@@ -382,7 +382,7 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 @keyframes bubblePop{from{opacity:0;transform:translate(-50%,7px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(max-width:600px){
  .table-wrap .seat{min-height:96px;padding:5px 3px}
- .table-wrap .avatar{width:34px;height:34px;flex-basis:34px;font-size:14px}
+ .table-wrap .avatar{width:36px;height:36px;flex-basis:36px}
  .table-wrap .seat-name{font-size:9px;max-width:95px}
  .table-wrap .stack{font-size:10px}
  .action-bubble{top:-33px;padding:5px 7px;font-size:9px;max-width:112px}
