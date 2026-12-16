@@ -1593,6 +1593,13 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
 #game .table-wrap>.table .table-decor.holly-right{right:3%!important;left:auto!important;transform:scaleX(-1) rotate(-12deg)!important}
 #game .table-wrap .seat .avatar:before,#game .table-wrap .seat .avatar:after{content:none!important;display:none!important}
 
+/* Keep the established composition; remove only the pale portrait tile behind bot seats. */
+#game .club-logo{letter-spacing:.2em!important}
+#game .table-wrap .seat:not(.me) .avatar{background:#17100b!important;border-color:#d9b66d!important;box-shadow:0 0 0 3px #120c08,0 4px 12px #000d!important;overflow:hidden!important;border-radius:50%!important}
+#game .table-wrap .seat:not(.me) .playerline:before,
+#game .table-wrap .seat:not(.me) .playerline:after,
+#game .table-wrap .seat:not(.me) .avatar:before,
+#game .table-wrap .seat:not(.me) .avatar:after{content:none!important;display:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -1617,14 +1624,14 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
   </section>
 
   <section id="game" class="hidden poker-screen">
-    <div class="club-roomline"><span class="club-logo">WORLD POKER CLUB</span><div class="club-head-right"><span class="room-code" id="codeLabel">------</span><button class="sound-jewel" id="soundToggle" aria-pressed="false" title="Звук включён/выключен">♫</button></div></div>
+    <div class="club-roomline"><span class="club-logo">HOME POKER</span><div class="club-head-right"><span class="room-code" id="codeLabel">------</span><button class="sound-jewel" id="soundToggle" aria-pressed="false" title="Звук включён/выключен">♫</button></div></div>
 
     <!-- Центральная игровая зона: вертикальный стадион, сукно, декор и динамические места -->
     <div class="winter-room">
       <div class="table-wrap">
         <div class="table">
           <div class="rail-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="felt-brand"><span>World Poker Club</span><strong>HOLD 'EM</strong></div>
+          <div class="felt-brand"><span>Home Poker</span><strong>HOLD 'EM</strong></div>
           <div class="table-decor holly holly-left" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div><div class="table-decor holly holly-right" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div>
           <div class="table-decor beer" aria-hidden="true"><svg viewBox="0 0 42 48"><path d="M7 12h25l-3 31H10L7 12Z" fill="#d88a24" stroke="#f5d58b" stroke-width="2"/><path d="M31 19h4c7 0 7 15 0 15h-5" fill="none" stroke="#f5d58b" stroke-width="4"/><path d="M7 13c-3-7 3-10 7-7 3-7 10-6 12 0 6-4 12 2 7 8H8Z" fill="#fff1d2" stroke="#e6d3ad" stroke-width="1.5"/><path d="M12 19h15l-2 19H14Z" fill="#f3b33f" opacity=".8"/></svg></div><div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
           <div class="center">
@@ -1694,103 +1701,60 @@ setInterval(updateTurnClock,200);
 const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
-function noiseBuffer(duration){
- const ctx=audioCtx;if(!ctx)return null;
- const n=Math.max(1,Math.floor(ctx.sampleRate*duration)),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
- for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
- return b;
+// Procedural live-poker audio engine. One-shot nodes disconnect after playback.
+let audioMaster=null;
+function unlockAudio(){
+ try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=soundEnabled?.72:0;audioMaster.connect(audioCtx.destination)}if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){console.warn("Audio unavailable",e)}
 }
-function tone(freq,duration,volume,type="sine",when=0){
- const ctx=audioCtx;if(!ctx)return;
- const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+when;
- o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
- o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+duration+.01);
+function audioReady(){if(!soundEnabled)return false;unlockAudio();return !!audioCtx&&audioCtx.state!=="closed"}
+function envGain(g,t,peak,attack,decay){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+Math.max(.002,attack));g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay)}
+function noiseBuffer(duration){const n=Math.max(1,Math.floor(audioCtx.sampleRate*duration)),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);return b}
+function noise(duration,volume,filterType,frequency,when=0,pan=0){
+ if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),panner=ctx.createStereoPanner();
+ src.buffer=noiseBuffer(duration);filter.type=filterType;filter.frequency.setValueAtTime(frequency,t);filter.Q.value=filterType==="bandpass"?1.1:.65;panner.pan.value=Math.max(-.8,Math.min(.8,pan));envGain(gain,t,volume,.003,Math.max(.01,duration-.003));
+ src.connect(filter);filter.connect(gain);gain.connect(panner);panner.connect(audioMaster);src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();panner.disconnect()};src.start(t);src.stop(t+duration+.012)
 }
-function noise(duration,volume,filterType,frequency,when=0){
- const ctx=audioCtx;if(!ctx)return;
- const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),g=ctx.createGain(),t=ctx.currentTime+when,b=noiseBuffer(duration);
- if(!b)return;src.buffer=b;filter.type=filterType;filter.frequency.value=frequency;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
- src.connect(filter);filter.connect(g);g.connect(ctx.destination);src.start(t);src.stop(t+duration+.01);
+function tone(freq,duration,volume,type="sine",when=0,pan=0){
+ if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();o.type=type;o.frequency.setValueAtTime(freq,t);p.pan.value=pan;envGain(g,t,volume,.003,duration-.003);o.connect(g);g.connect(p);p.connect(audioMaster);o.onended=()=>{o.disconnect();g.disconnect();p.disconnect()};o.start(t);o.stop(t+duration+.015)
 }
-function playSample(name,volume=.82,rate=1){
- if(!soundEnabled||!audioCtx)return;
- const v=Math.max(.1,Math.min(1,volume));
- if(name==="deal"||name==="slide"){
-  noise(.19,.17*v,"bandpass",1450,0);
-  noise(.13,.12*v,"bandpass",2600,.035);
-  noise(.075,.075*v,"highpass",5200,.085);
-  if(name==="deal"){
-   noise(.12,.13*v,"lowpass",720,.14);
-   noise(.095,.10*v,"bandpass",1900,.24);
-   noise(.065,.065*v,"highpass",4300,.29);
-  }
- }else if(name==="chips"){
-  noise(.12,.10*v,"lowpass",560,0);
-  [0,.026,.057,.091,.128].forEach((t,i)=>{
-   noise(.043,(.105-i*.012)*v,"bandpass",2100+i*420,t);
-   noise(.026,.045*v,"highpass",5100+i*180,t+.009);
-  });
-  noise(.075,.055*v,"bandpass",950,.045);
- }
+function softThud(when=0,weight=1){noise(.055,.055*weight,"lowpass",360,when);tone(158,.075,.035*weight,"sine",when+.002)}
+function chipClacks(count,when=0,weight=1,spread=.55){
+ for(let i=0;i<Math.max(1,Math.min(10,count));i++){const dt=when+i*(.019+Math.random()*.016),pan=(Math.random()-.5)*spread,scale=weight*(1-i/count*.28);noise(.032,.095*scale,"bandpass",1550+Math.random()*1750,dt,pan);noise(.018,.035*scale,"highpass",3900+Math.random()*700,dt+.003,pan);tone(135+Math.random()*65,.042,.026*scale,"triangle",dt+.001,pan)}
 }
-function playCardSound(){playSample("slide",.92,.98)}
-function playCheckSound(){
- if(!soundEnabled||!audioCtx)return;
- [0,.16].forEach((dt,i)=>{noise(.035,.22,"bandpass",780+i*110,dt);tone(145-i*12,.055,.10,"triangle",dt+.005)});
-}
-function playFoldSound(){
- if(!soundEnabled||!audioCtx)return;
- noise(.13,.12,"lowpass",650,0);noise(.075,.08,"bandpass",1700,.035);
-}
-function playChipSound(action,amount=0){
- if(!soundEnabled||!audioCtx)return;
- // Stake size controls loudness and weight; capped to keep effects comfortable.
- const stake=Math.max(0,Number(amount)||0),weight=Math.max(.65,Math.min(1.45,.65+Math.log10(stake+1)*.22));
- if(action==="all_in"){
-  noise(.22,.18*weight,"lowpass",430,0);
-  [0,.035,.075,.12,.17,.22,.28,.34].forEach((dt,i)=>{noise(.075,.12*weight-i*.008,"bandpass",1350+i*230,dt);tone(390+i*62,.085,.045*weight,"triangle",dt+.012)});
-  tone(820,.16,.055*weight,"sine",.25);
- }else if(action==="bet"||action==="raise"){
-  noise(.11,.10*weight,"lowpass",570,0);
-  [0,.04,.085,.13].forEach((dt,i)=>{noise(.055,.11*weight-i*.012,"bandpass",1650+i*320,dt);tone(480+i*95,.06,.035*weight,"triangle",dt+.008)});
- }else if(action==="call"){
-  [0,.045].forEach((dt,i)=>{noise(.045,.075*weight,"bandpass",1650+i*320,dt);tone(450+i*90,.05,.028*weight,"triangle",dt)});
- }
-}
-function playWinPotSound(){
- // WIN POT: warm, short coin/chip cascade; restrained ascending notes, no harsh high-pitched bell.
- if(!soundEnabled||!audioCtx)return;
- noise(.16,.11,"lowpass",900,0);
- [0,.055,.11,.17].forEach((dt,i)=>{noise(.055,.10-i*.012,"bandpass",1800+i*420,dt);tone(520+i*105,.12,.045,"sine",dt+.018)});
- tone(1040,.20,.035,"sine",.22);
-}
+// Trigger: new hole cards or community cards are dealt.
+function dealCard(){if(!audioReady())return;noise(.052,.085,"bandpass",2850,0);noise(.045,.045,"highpass",4700,.014);noise(.018,.028,"lowpass",950,.035)}
+// Trigger: a bet is committed; stake controls the clack count and level.
+function chipBet(amount=0){if(!audioReady())return;const stake=Math.max(0,Number(amount)||0),weight=Math.max(.55,Math.min(1.12,.62+Math.log10(stake+1)*.14)),count=stake>0?Math.max(1,Math.min(6,1+Math.floor(Math.log10(stake+1)*2))):2;softThud(0,.62*weight);chipClacks(count,.008,weight,.28)}
+// Trigger: player checks; two soft knuckle taps on felt/wood.
+function checkSound(){if(!audioReady())return;[0,.112].forEach((dt,i)=>{tone(151-i*8,.048,.045,"triangle",dt);noise(.034,.052,"lowpass",920,dt);noise(.022,.025,"bandpass",1250,dt+.002)})}
+// Trigger: player calls; short felt slide plus one or two chips.
+function callSound(){if(!audioReady())return;noise(.078,.055,"lowpass",760,0);noise(.045,.026,"bandpass",1550,.018);chipClacks(2,.035,.78,.22)}
+// Trigger: player raises; confident cluster and stack impact.
+function raiseSound(amount=0){if(!audioReady())return;noise(.09,.07,"lowpass",560,0);softThud(.025,1.05);chipClacks(4,.018,1.02,.42)}
+// Trigger: player moves all chips in; heavier stereo cascade.
+function allInSound(){if(!audioReady())return;noise(.19,.095,"lowpass",440,0);softThud(.045,1.35);chipClacks(8,.018,1.12,.78)}
+// Trigger: player folds; quiet card sweep, no hard click.
+function foldSound(){if(!audioReady())return;noise(.145,.052,"bandpass",1850,0);noise(.105,.035,"lowpass",820,.025);noise(.07,.018,"highpass",3300,.055)}
+// Trigger: hand completes and the pot is collected.
+function winPotSound(){if(!audioReady())return;noise(.105,.045,"lowpass",690,0);chipClacks(5,.018,.72,.48)}
+// Trigger: active turn enters one of its last five seconds.
+function timerTick(){if(!audioReady())return;noise(.026,.018,"lowpass",1150,0);tone(178,.028,.012,"triangle",.001)}
+function uiClickSound(){if(audioReady()){noise(.018,.018,"bandpass",1750,0);tone(205,.025,.012,"triangle",0)}}
 function syncTableSounds(state){
  const hand=state.hand,prev=previousSoundState;
- if(soundEnabled&&hand){
-  if(!prev||!prev.hand||hand.number!==prev.hand.number){
-   // DEAL: soft card-slide followed by a light flip.
-   setTimeout(()=>playSample("deal",.9,.96),180);
-  }else if(prev.hand){
+ if(hand){
+  if(!prev||!prev.hand||hand.number!==prev.hand.number){setTimeout(dealCard,180)}
+  else if(prev.hand){
    const oldBoard=prev.hand.board||[],newBoard=hand.board||[];
-   if(newBoard.length>oldBoard.length){
-    // FLOP: a three-card slide; turn/river: one distinct card flick.
-    if(newBoard.length-oldBoard.length===3)setTimeout(()=>playSample("deal",.88,1.02),140);
-    else setTimeout(()=>playCardSound(),120);
-   }
+   if(newBoard.length>oldBoard.length){if(newBoard.length-oldBoard.length===3){setTimeout(dealCard,120);setTimeout(dealCard,165);setTimeout(dealCard,210)}else setTimeout(dealCard,120)}
    const a=hand.lastAction,b=prev.hand.lastAction;
    if(a&&(!b||a.playerId!==b.playerId||a.action!==b.action||a.amount!==b.amount)){
-    // BET/RAISE/CALL/ALL-IN: chip sounds with increasing weight for larger commitments.
-    if(["bet","raise","all_in","call"].includes(a.action))playChipSound(a.action,a.amount);
-    // CHECK: two soft felt-table knocks. FOLD: quiet card swish.
-    else if(a.action==="check")playCheckSound();
-    else if(a.action==="fold")playFoldSound();
+    if(a.action==="bet")chipBet(a.amount);else if(a.action==="call")callSound();else if(a.action==="raise")raiseSound(a.amount);else if(a.action==="all_in")allInSound();else if(a.action==="check")checkSound();else if(a.action==="fold")foldSound()
    }
-   // WIN POT: trigger once when a hand transitions into completed state.
-   if(hand.status==="complete"&&prev.hand.status!=="complete")playWinPotSound();
+   if(hand.status==="complete"&&prev.hand.status!=="complete")winPotSound()
   }
  }
- previousSoundState={hand:hand?{number:hand.number,status:hand.status,board:[...(hand.board||[])],lastAction:hand.lastAction?{...hand.lastAction}:null,currentPlayerId:hand.currentPlayerId}:null};
+ previousSoundState={hand:hand?{number:hand.number,status:hand.status,board:[...(hand.board||[])],lastAction:hand.lastAction?{...hand.lastAction}:null,currentPlayerId:hand.currentPlayerId}:null}
 }
 function cardNode(card,back=false,delay=0,animate=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");el.textContent=back?"":cardLabel(card);if(animate)el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;try{localStorage.setItem("hp_room_session",JSON.stringify({code,playerName:$("nickname").value.trim()||localStorage.getItem("hp_player_name")||"",host:!!host}))}catch{} $("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
@@ -1962,7 +1926,12 @@ $("raiseToggle").onclick=()=>{$("raiseField").dataset.open=$("raiseField").datas
 $("raiseAmount").oninput=()=>setRaiseValue($("raiseAmount").value);
 $("raiseSlider").oninput=()=>setRaiseValue($("raiseSlider").value);
 $("raise").onclick=()=>{const amount=Number($("raiseAmount").value),min=Number($("raiseAmount").min),max=Number($("raiseAmount").max);if(!Number.isSafeInteger(amount)||amount<min||amount>max)return toast("Выбери сумму в допустимом диапазоне");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount});$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""};
-$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();toast("Звуки включены")}else toast("Звуки выключены")};
+// The first real user gesture unlocks/resumes AudioContext; audio stays muted until enabled.
+document.addEventListener("pointerdown",unlockAudio,{once:true,capture:true});
+document.addEventListener("keydown",unlockAudio,{once:true,capture:true});
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;unlockAudio();if(audioMaster)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
+// Tactile click for interface controls; poker action sounds are driven by server state.
+document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle")uiClickSound()},true);
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
 $("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
 </script>
