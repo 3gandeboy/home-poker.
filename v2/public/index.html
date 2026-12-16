@@ -291,12 +291,21 @@ function playSample(name,volume=.82,rate=1){
  if(!soundEnabled||!audioCtx)return;
  const v=Math.max(.1,Math.min(1,volume));
  if(name==="deal"||name==="slide"){
-  noise(.13,.16*v,"bandpass",1800,0);noise(.075,.10*v,"highpass",4300,.045);
-  tone(720,.045,.025*v,"triangle",.012);
-  if(name==="deal"){noise(.10,.12*v,"bandpass",1050,.105);tone(410,.055,.022*v,"triangle",.11)}
+  noise(.19,.17*v,"bandpass",1450,0);
+  noise(.13,.12*v,"bandpass",2600,.035);
+  noise(.075,.075*v,"highpass",5200,.085);
+  if(name==="deal"){
+   noise(.12,.13*v,"lowpass",720,.14);
+   noise(.095,.10*v,"bandpass",1900,.24);
+   noise(.065,.065*v,"highpass",4300,.29);
+  }
  }else if(name==="chips"){
-  [0,.035,.071,.11].forEach((t,i)=>{tone(1250-i*145,.045,(.07-i*.012)*v,"triangle",t);noise(.035,.045*v,"highpass",3200,t)});
-  tone(190,.11,.055*v,"sine",.025);
+  noise(.12,.10*v,"lowpass",560,0);
+  [0,.026,.057,.091,.128].forEach((t,i)=>{
+   noise(.043,(.105-i*.012)*v,"bandpass",2100+i*420,t);
+   noise(.026,.045*v,"highpass",5100+i*180,t+.009);
+  });
+  noise(.075,.055*v,"bandpass",950,.045);
  }
 }
 function playCardSound(){playSample("slide",.9,.98)}
