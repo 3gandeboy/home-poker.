@@ -375,18 +375,13 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 .table-wrap .seat-meta{font-size:8px;margin-top:1px}
 .table-wrap .dealer{position:absolute;right:4px;top:3px}
 
-.action-bubble{position:absolute;z-index:20;left:50%;top:-39px;transform:translateX(-50%);white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:9px;background:linear-gradient(145deg,#f3d48b,#d9ad54);border:1px solid #fff0c4;color:#17202a;font-size:10px;font-weight:1000;letter-spacing:.04em;box-shadow:0 4px 14px #0009;pointer-events:none}
-.action-bubble[hidden]{display:none}
-.action-bubble:after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#d9ad54;transform:translateX(-50%) rotate(45deg);border-right:1px solid #fff0c4;border-bottom:1px solid #fff0c4}
-.bubble-pop{animation:bubblePop .22s ease-out}
-@keyframes bubblePop{from{opacity:0;transform:translate(-50%,7px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(max-width:600px){
  .table-wrap .seat{min-height:96px;padding:5px 3px}
  .table-wrap .avatar{width:36px;height:36px;flex-basis:36px}
  .table-wrap .seat-name{font-size:9px;max-width:95px}
  .table-wrap .stack{font-size:10px}
- .action-bubble{top:-33px;padding:5px 7px;font-size:9px;max-width:112px}
-}
+ }
 /* Winner celebration: highlight only the actual hand winner(s) */
 .table-wrap .seat.winner-seat .avatar{border:3px solid #f5d36f;box-shadow:0 0 0 3px #f5d36f35,0 0 22px #ffd65d99,0 4px 12px #000b}
 .table-wrap .seat.winner-seat .seat-name{color:#ffe29a;text-shadow:0 0 10px #f4c85a77}
@@ -583,7 +578,6 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
 .table-wrap .chip.black{background:repeating-conic-gradient(#252c30 0 12deg,#fff 12deg 20deg)}
 .table-wrap .chip.gold{background:repeating-conic-gradient(#d6a52e 0 12deg,#fff 12deg 20deg)}
 .table-wrap .bet-label{color:#fff7d9;text-shadow:0 1px 3px #173a25;font-size:10px}
-.table-wrap .action-bubble{background:linear-gradient(135deg,#fff,#e8f2e9);color:#23452d;border:1px solid #c8d8c8;box-shadow:0 4px 12px #102d1e55}
 .table-wrap .winner-badge{background:linear-gradient(135deg,#fff1ad,#e6b83d);color:#553a0b;border:1px solid #fff0b0;box-shadow:0 0 16px #ffdf79}
 #game .panel{background:linear-gradient(180deg,#fbfdfb,#e8f0e9);border:1px solid #b9cbbd;color:#203a29;box-shadow:0 8px 24px #1a3b2822}
 #game .panel .section-title,#game .hint{color:#6b8270}
@@ -635,8 +629,7 @@ body{background:radial-gradient(ellipse at 50% 0%,#dce9df 0,#a8bcae 42%,#718778 
 #game .table-wrap .stack-chip.black{background:repeating-conic-gradient(#252c30 0 12deg,#fff 12deg 20deg)!important}
 #game .table-wrap .stack-chip.gold{background:repeating-conic-gradient(#d6a52e 0 12deg,#fff 12deg 20deg)!important}
 #game .table-wrap .chip-denom{color:#fff8e6!important;text-shadow:0 1px 3px #173a25}
-#game .table-wrap .action-bubble{background:linear-gradient(135deg,#fff,#e8f2e9)!important;color:#23452d!important;border:1px solid #c8d8c8!important;box-shadow:0 4px 12px #102d1e55!important}
-#game .table-wrap .winner-badge{background:linear-gradient(135deg,#fff1ad,#e6b83d)!important;color:#553a0b!important;border:1px solid #fff0b0!important}
+#game #game .table-wrap .winner-badge{background:linear-gradient(135deg,#fff1ad,#e6b83d)!important;color:#553a0b!important;border:1px solid #fff0b0!important}
 #game #playerActions{position:sticky;bottom:8px;z-index:10;padding:10px;background:#f8fbf4ed;border:1px solid #c7d7c8;border-radius:18px;box-shadow:0 8px 24px #183a2540;backdrop-filter:blur(12px)}
 #game #playerActions button{min-height:48px;border-radius:13px;font-weight:900;box-shadow:0 3px 0 #0002,0 5px 12px #142b1b20}
 #game #fold{background:linear-gradient(180deg,#e58c80,#bd4e49)!important;color:#fff!important}
@@ -792,17 +785,7 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
 .table-wrap .seat:nth-child(7){left:92%;top:76%;transform:translate(-50%,-50%)}
 .table-wrap .seat:nth-child(8){left:27%;top:94%;transform:translate(-50%,-50%)}
 .table-wrap .seat:nth-child(9){left:73%;top:94%;transform:translate(-50%,-50%)}
-.empty-seat{position:absolute;z-index:4;width:30px;height:30px;display:grid;place-items:center;border-radius:7px;border:1px solid #d4c19b88;background:linear-gradient(145deg,#2c2119,#100c09);color:white;font-size:24px;line-height:1;box-shadow:0 3px 8px #0009;top:51%}
-.empty-left{left:3%}.empty-right{right:3%}
-.chair{position:absolute;z-index:-1;border:8px solid #21150f;border-radius:25px;background:linear-gradient(135deg,#49362a,#1a100c 55%,#332219);box-shadow:inset 0 2px 8px #ffffff22,0 7px 15px #000b}
-.chair:after{content:"";position:absolute;inset:5px;border:1px dashed #9b7955aa;border-radius:15px}
-.chair-top{width:42%;height:65px;top:0;left:29%}.chair-bottom{width:48%;height:75px;bottom:0;left:26%}.chair-left{width:64px;height:37%;left:0;top:32%}.chair-right{width:64px;height:37%;right:0;top:32%}
-.club-bottom{position:sticky;bottom:0;z-index:20;margin:0 -12px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#100d0be8,#080706 35%);border-top:1px solid #8a6c45aa;box-shadow:0 -8px 22px #0009}
-.club-statusbar{display:flex;align-items:center;gap:8px;height:32px;margin-bottom:8px}
-.round-tool{width:28px;height:28px;flex:0 0 28px;display:grid;place-items:center;border-radius:50%;border:1px solid #b8a47f;background:linear-gradient(145deg,#433326,#15100c);font-size:19px;color:#fff}
-.shield-stat{color:#5fc3ff;font-size:12px;font-weight:950;white-space:nowrap}.progress-track{height:12px;flex:1;display:flex;gap:3px;padding:2px;background:#171513;border:1px solid #786449;border-radius:8px}.progress-track i{flex:1;border-radius:2px;background:linear-gradient(#574c3d,#28221b)}
-.flame-stat{color:#55baff;font-size:20px;text-shadow:0 0 9px #258aff}
-.chat-tool{font-size:16px}
+.club-bottom{position:sticky;bottom:0;z-index:20;margin:0 -12px;padding:2px 12px max(8px,env(safe-area-inset-bottom));background:transparent;border:0;box-shadow:none}
 #playerActions.game-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
 #playerActions button{height:58px;min-width:0;padding:6px 3px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:#fff;border:1px solid #ffffff55;box-shadow:inset 0 2px 3px #ffffff55,inset 0 -4px 7px #0004,0 4px 9px #000b;text-shadow:0 2px 3px #0008}
 #playerActions #fold{background:linear-gradient(180deg,#f0a04b,#a64c1d 90%)}
@@ -872,17 +855,11 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
   </section>
 
   <section id="game" class="hidden poker-screen">
-    <!-- Верхняя панель: быстрые системные иконки стола -->
-    <div class="club-topbar">
-      <div class="club-tools"><span class="tool-tile"><i class="hamburger"></i></span><span class="tool-tile deck-icon">▤</span><span class="tool-tile mode-2d">2D</span></div>
-      <div class="club-tools"><span class="tool-tile pig-icon">♧</span><span class="tool-tile scroll-icon">▤</span><span class="tool-tile dice-icon">⚄<b>7</b></span></div>
-    </div>
     <div class="club-roomline"><span>WORLD POKER CLUB</span><span class="room-code" id="codeLabel">------</span></div>
 
     <!-- Центральная игровая зона: вертикальный стадион, сукно, декор и динамические места -->
     <div class="winter-room">
       <div class="table-wrap">
-        <div class="chair chair-top"></div><div class="chair chair-left"></div><div class="chair chair-right"></div><div class="chair chair-bottom"></div>
         <div class="table">
           <div class="felt-brand"><span>World Poker Club</span><strong>HOLD 'EM</strong></div>
           <div class="table-decor holly holly-left">✦</div><div class="table-decor holly holly-right">✦</div>
@@ -894,13 +871,11 @@ main{position:relative;z-index:1;width:min(100%,560px);margin:0 auto;padding:0 1
           </div>
         </div>
         <div class="seats" id="seats"></div>
-        <div class="empty-seat empty-left">+</div><div class="empty-seat empty-right">+</div>
       </div>
     </div>
 
     <!-- Нижняя панель статуса и действий закреплена у нижнего края -->
     <div class="club-bottom">
-      <div class="club-statusbar"><span class="round-tool">◷</span><span class="shield-stat">♢ <b>0%</b></span><div class="progress-track"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="flame-stat">♨</span><span class="round-tool chat-tool">▢</span></div>
       <div class="game-controls hidden" id="playerActions">
         <button class="danger" id="fold"><span class="action-symbol">×</span><b>FOLD</b></button>
         <button class="secondary" id="checkCall"><span class="action-symbol">✓</span><b>CHECK</b></button>
@@ -1090,7 +1065,6 @@ function makeSeat(p){
  const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
  const cards=document.createElement("div");cards.className="cards";seat.append(cards);
- const bubble=document.createElement("div");bubble.className="action-bubble";bubble.hidden=true;seat.append(bubble);
  const winner=document.createElement("div");winner.className="winner-badge";winner.textContent="★ WINNER";winner.hidden=true;seat.append(winner);
  return seat;
 }
@@ -1130,19 +1104,7 @@ function updateSeat(seat,p,state,isNewHand){
  if(p.holeCards)syncCardRow(cards,p.holeCards,false,isNewHand);
  else if(state.hand&&state.hand.status==="playing"&&!p.folded)syncCardRow(cards,[null,null],true,isNewHand);
  else if(cards.childElementCount)cards.replaceChildren();
- const bubble=seat.querySelector(".action-bubble");
- const history=state.hand&&Array.isArray(state.hand.actionHistory)?state.hand.actionHistory:[];
- const latest=[...history].reverse().find(item=>item.playerId===p.id);
- const labels={fold:"ПАС",check:"ЧЕК",call:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",all_in:"ALL-IN"};
- const signature=latest?latest.playerId+":"+latest.action+":"+latest.amount+":"+history.indexOf(latest):"";
- if(bubble.dataset.signature!==signature){
-  bubble.dataset.signature=signature;
-  if(latest){
-   bubble.textContent=(labels[latest.action]||String(latest.action).toUpperCase())+(Number(latest.amount)>0?" · "+Number(latest.amount).toLocaleString("ru-RU"):"");
-   bubble.hidden=false;
-   bubble.classList.remove("bubble-pop");void bubble.offsetWidth;bubble.classList.add("bubble-pop");
-  }else{bubble.hidden=true;bubble.textContent=""}
- }
+
 }
 function render(state){
  if(typeof state.isHost==="boolean")isHost=state.isHost;
