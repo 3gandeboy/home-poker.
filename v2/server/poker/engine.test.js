@@ -34,3 +34,16 @@ test("fold awards the pot to the last remaining player", () => {
   assert.equal(table.hand.status, "complete");
   assert.equal(other.stack, before + 15);
 });
+
+test("allows a short all-in call that does not cover the big blind", () => {
+  const table = createTable({ id: "room4", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "Short stack", stack: 10 });
+  addPlayer(table, { id: "b", name: "Big blind", stack: 100 });
+  startHand(table);
+  assert.equal(table.hand.currentPlayerId, "a");
+  act(table, "a", "all_in");
+  const short = table.players.find((p) => p.id === "a");
+  assert.equal(short.stack, 0);
+  assert.equal(short.allIn, true);
+  assert.equal(short.streetContribution, 10);
+});
