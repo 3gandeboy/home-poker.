@@ -76,7 +76,7 @@ button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;l
     </div>
     <div class="panel" style="margin-top:16px">
       <div class="section-title">УПРАВЛЕНИЕ ИГРОЙ</div>
-      <div class="actions" id="hostActions"><button class="primary" id="start">НАЧАТЬ РАЗДАЧУ</button></div>
+      <div class="actions" id="hostActions"><button class="secondary" id="addBot">＋ ДОБАВИТЬ БОТА</button><button class="primary" id="start">НАЧАТЬ РАЗДАЧУ</button></div>
       <div class="game-controls hidden" id="playerActions">
         <button class="danger" id="fold">ФОЛД</button>
         <button class="secondary" id="checkCall">ЧЕК</button>
@@ -106,10 +106,10 @@ function render(state){
  for(const [seatIndex,p] of state.players.entries()){
   const seat=document.createElement("div");seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
   const line=document.createElement("div");line.className="playerline";const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();line.append(avatar);
-  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":"");line.append(name);
+  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");line.append(name);
   if(state.hand&&state.hand.dealerPlayerId===p.id){const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";line.append(dealer)}seat.append(line);
   const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
-  const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
+  const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
   if(p.streetContribution>0){const bet=document.createElement("div");bet.className="chip-stack";const colors=["red","blue","black","gold"];const count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length]+" chip-fly";chip.textContent="";chip.style.animationDelay=(i*55)+"ms";bet.append(chip)}const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);seat.append(bet)}
   if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach(c=>cards.append(cardNode(c)));seat.append(cards)}
   else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true),cardNode(null,true));seat.append(backs)}
@@ -152,6 +152,7 @@ $("create").onclick=()=>{
 };
 $("join").onclick=()=>{const playerName=$("nickname").value.trim(),code=$("roomcode").value.trim();if(!playerName)return toast("Введи свой ник");if(!code)return toast("Введи код стола");socket.emit("joinRoom",{playerName,code})};
 $("start").onclick=()=>socket.emit("startHand");
+$("addBot").onclick=()=>socket.emit("addBot",{count:1});
 $("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
 $("allin").onclick=()=>socket.emit("playerAction",{action:"all_in"});
 $("raise").onclick=()=>{const amount=Number($("raiseAmount").value);if(!Number.isSafeInteger(amount)||amount<1)return toast("Проверь размер ставки");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount})};
