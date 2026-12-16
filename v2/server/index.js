@@ -134,6 +134,32 @@ io.on("connection", (socket) => {
     }
   });
 
+  socket.on("resumeRoom", (payload = {}) => {
+    try {
+      const code = typeof payload.code === "string" ? payload.code.trim().toUpperCase() : "";
+      const room = rooms.get(code);
+      if (!room) throw new Error("Стол больше не существует. Создай новый стол или войди по коду.");
+      const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
+      const player = room.table.players.find(p => !p.connected && p.name === name);
+      if (!player) throw new Error("Не удалось восстановить место. Возможно, игрок уже подключён.");
+      const oldId = player.id;
+      player.id = socket.id;
+      player.connected = true;
+      if (room.hostId === oldId || !room.hostId) room.hostId = socket.id;
+      if (room.table.hand) {
+        const hand = room.table.hand;
+        if (hand.currentPlayerId === oldId) hand.currentPlayerId = socket.id;
+        for (const key of ["smallBlindPlayerId","bigBlindPlayerId","dealerPlayerId"]) if (hand[key] === oldId) hand[key] = socket.id;
+        if (Array.isArray(hand.acted)) hand.acted = hand.acted.map(id => id === oldId ? socket.id : id);
+        if (Array.isArray(hand.actionHistory)) hand.actionHistory.forEach(a => { if (a.playerId === oldId) a.playerId = socket.id; });
+      }
+      socket.data.roomCode = code;
+      socket.join(code);
+      socket.emit("roomResumed", { code, isHost: room.hostId === socket.id });
+      sendState(room);
+    } catch (error) { sendError(socket, error.message); }
+  });
+
   socket.on("joinRoom", (payload = {}) => {
     try {
       if (socket.data.roomCode) throw new Error("You are already seated at a table");
