@@ -145,42 +145,93 @@ function noiseBurst(duration,filterType,frequency,volume){
   source.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);source.start();
  }catch{}
 }
+
+const cardDealSample=new Audio("https://sfxmint.com/dl/card-deal-slide-04.mp3");
+cardDealSample.preload="auto";cardDealSample.volume=.72;
 function playCardSound(){
- // Короткий шелест бумаги и мягкий щелчок при касании сукна.
- noiseBurst(.095,"highpass",2600,.11);
- setTimeout(()=>{noiseBurst(.045,"lowpass",850,.055)},65);
+ if(!soundEnabled)return;
+ try{const a=cardDealSample.cloneNode();a.volume=.72;a.play().catch(()=>{});}catch{}
 }
 function playChipSound(){
- // Несколько разновысотных металлических щелчков фишек.
- noiseBurst(.075,"highpass",5200,.12);
- setTimeout(()=>playTone(1850,.045,"triangle",.025),25);
- setTimeout(()=>noiseBurst(.055,"bandpass",3300,.075),65);
- setTimeout(()=>playTone(1320,.06,"sine",.018),90);
+ // Do not play the old artificial beeps/noise: they sounded unlike poker chips.
 }
 function syncTableSounds(state){if(!soundEnabled)return;const hand=state.hand,prev=previousSoundState;if(hand&&(!prev||!prev.hand||hand.number!==prev.hand.number)){[0,1,2,3].forEach((_,i)=>setTimeout(playCardSound,260+i*390));}else if(hand&&prev&&prev.hand){if(hand.board.length>prev.hand.board.length){const added=hand.board.length-prev.hand.board.length;for(let i=0;i<added;i++)setTimeout(playCardSound,220+i*380)}else if(hand.lastAction&&(!prev.hand.lastAction||hand.lastAction!==prev.hand.lastAction))playChipSound();}previousSoundState={hand:hand?{number:hand.number,board:[...hand.board],lastAction:hand.lastAction,currentPlayerId:hand.currentPlayerId}:null};}
 function cardNode(card,back=false,delay=0,animate=false){const el=document.createElement("div");el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");el.textContent=back?"":cardLabel(card);if(animate)el.style.animationDelay=delay+"ms";return el}
 function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
+
+function cardKey(c){return c?"face:"+cardLabel(c):"back"}
+function syncCardRow(container,cards,back=false,animate=false){
+ const wanted=(cards||[]).map(c=>back?"back":cardKey(c));
+ const current=[...container.children].map(n=>n.dataset.cardKey);
+ if(current.length===wanted.length&&current.every((v,i)=>v===wanted[i]))return;
+ // Replace only when the actual cards change (normally once, at a new hand).
+ container.replaceChildren(...(cards||[]).map((c,i)=>{const n=cardNode(c,back,0,animate);n.dataset.cardKey=wanted[i];return n}));
+}
+function makeSeat(p){
+ const seat=document.createElement("div");seat.className="seat";seat.dataset.playerId=p.id;
+ const line=document.createElement("div");line.className="playerline";
+ const avatar=document.createElement("span");avatar.className="avatar";
+ const name=document.createElement("div");name.className="seat-name";
+ const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";dealer.hidden=true;
+ line.append(avatar,name,dealer);seat.append(line);
+ const stack=document.createElement("div");stack.className="stack";seat.append(stack);
+ const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
+ const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
+ const cards=document.createElement("div");cards.className="cards";seat.append(cards);
+ return seat;
+}
+function updateSeat(seat,p,state,isNewHand){
+ seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
+ const [line,stack,meta,bet,cards]=seat.children;
+ const [avatar,name,dealer]=line.children;
+ avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();
+ name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
+ dealer.hidden=!(state.hand&&state.hand.dealerPlayerId===p.id);
+ stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";
+ meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
+ const betKey=String(p.streetContribution||0);
+ if(bet.dataset.amount!==betKey){
+  bet.dataset.amount=betKey;bet.replaceChildren();
+  if(p.streetContribution>0){
+   const colors=["red","blue","black","gold"],count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));
+   for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length];bet.append(chip)}
+   const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);
+  }
+ }
+ if(p.holeCards)syncCardRow(cards,p.holeCards,false,isNewHand);
+ else if(state.hand&&state.hand.status==="playing"&&!p.folded)syncCardRow(cards,[null,null],true,isNewHand);
+ else if(cards.childElementCount)cards.replaceChildren();
+}
 function render(state){
  const previousHand=lastState&&lastState.hand;
  const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
- const previousBoardCount=previousHand&&state.hand&&previousHand.number===state.hand.number?previousHand.board.length:0;
  syncTableSounds(state);
  lastState=state;
- $("seats").innerHTML="";
- for(const [seatIndex,p] of state.players.entries()){
-  const seat=document.createElement("div");seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
-  const line=document.createElement("div");line.className="playerline";const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();line.append(avatar);
-  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");line.append(name);
-  if(state.hand&&state.hand.dealerPlayerId===p.id){const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";line.append(dealer)}seat.append(line);
-  const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
-  const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
-  if(p.streetContribution>0){const bet=document.createElement("div");bet.className="chip-stack";const colors=["red","blue","black","gold"];const count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length]+" chip-fly";chip.textContent="";chip.style.animationDelay=(i*55)+"ms";bet.append(chip)}const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);seat.append(bet)}
-  if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach((c,i)=>cards.append(cardNode(c,false,450+i*620,isNewHand)));seat.append(cards)}
-  else if(state.hand&&state.hand.status==="playing"&&!p.folded){const backs=document.createElement("div");backs.className="cards";backs.append(cardNode(null,true,450,isNewHand),cardNode(null,true,1070,isNewHand));seat.append(backs)}
-  $("seats").append(seat);
+ const seats=$("seats"), existing=new Map([...seats.children].map(n=>[n.dataset.playerId,n]));
+ const ordered=[];
+ for(const p of state.players){
+  let seat=existing.get(p.id);
+  if(!seat)seat=makeSeat(p);
+  updateSeat(seat,p,state,isNewHand);
+  ordered.push(seat);
  }
+ // Reorder existing seat nodes without destroying them; player cards stay mounted.
+ ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
+ while(seats.children.length>ordered.length)seats.lastElementChild.remove();
+
  $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
- $("board").innerHTML="";if(state.hand)state.hand.board.forEach((c,i)=>$("board").append(cardNode(c,false,350+i*390,i>=previousBoardCount)));
+ const board=$("board");
+ if(isNewHand)board.replaceChildren();
+ if(state.hand){
+  const wanted=state.hand.board;
+  while(board.children.length>wanted.length)board.lastElementChild.remove();
+  wanted.forEach((c,i)=>{
+   const key=cardKey(c),old=board.children[i];
+   if(old&&old.dataset.cardKey===key)return;
+   const node=cardNode(c,false,0,true);node.dataset.cardKey=key;
+   if(old)board.replaceChild(node,old);else board.append(node);
+  });
+ }else if(board.childElementCount)board.replaceChildren();
  const hand=state.hand;
  if(!hand)$("gameStatus").textContent="Ожидание начала раздачи";
  else if(hand.status==="complete"){
