@@ -63,3 +63,51 @@ test("disconnected players are excluded from the next hand", () => {
   assert.equal(table.players.find((p) => p.id === "c").folded, true);
   assert.equal(table.hand.currentPlayerId === "c", false);
 });
+
+test("dealer button rotates to the next funded connected seat", () => {
+  const table = createTable({ id: "room6", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 200 });
+  addPlayer(table, { id: "b", name: "B", stack: 200 });
+  addPlayer(table, { id: "c", name: "C", stack: 200 });
+  const first = startHand(table);
+  const firstDealer = first.hand.dealerPlayerId;
+  const actor = table.hand.currentPlayerId;
+  act(table, actor, "fold");
+  const second = startHand(table);
+  assert.notEqual(second.hand.dealerPlayerId, firstDealer);
+  assert.equal(second.hand.dealerPlayerId, "b");
+});
+
+test("preflop betting advances to the flop after all live players act and match", () => {
+  const table = createTable({ id: "room7", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 200 });
+  addPlayer(table, { id: "b", name: "B", stack: 200 });
+  addPlayer(table, { id: "c", name: "C", stack: 200 });
+  startHand(table);
+  for (let i = 0; i < 3 && table.hand.street === "preflop"; i += 1) {
+    const actor = table.hand.currentPlayerId;
+    const player = table.players.find((p) => p.id === actor);
+    const action = player.streetContribution < table.hand.currentBet ? "call" : "check";
+    act(table, actor, action);
+  }
+  assert.equal(table.hand.street, "flop");
+  assert.equal(table.hand.board.length, 3);
+  assert.ok(table.hand.currentPlayerId);
+});
+
+test("a disconnected player is not dealt into a new hand", () => {
+  const table = createTable({ id: "room8", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 200 });
+  addPlayer(table, { id: "b", name: "B", stack: 200 });
+  addPlayer(table, { id: "c", name: "C", stack: 200 });
+  startHand(table);
+  disconnectPlayer(table, "c");
+  const cPlayer = table.players.find((p) => p.id === "c");
+  assert.equal(cPlayer.connected, false);
+  assert.deepEqual(cPlayer.holeCards, []);
+  // End the hand and start another one: the disconnected seat stays out.
+  table.hand.status = "complete";
+  startHand(table);
+  assert.deepEqual(cPlayer.holeCards, []);
+  assert.equal(table.hand.currentPlayerId === "c", false);
+});
