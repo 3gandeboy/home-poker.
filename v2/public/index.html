@@ -387,6 +387,14 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
  .table-wrap .stack{font-size:10px}
  .action-bubble{top:-33px;padding:5px 7px;font-size:9px;max-width:112px}
 }
+/* Winner celebration: highlight only the actual hand winner(s) */
+.table-wrap .seat.winner-seat .avatar{border:3px solid #f5d36f;box-shadow:0 0 0 3px #f5d36f35,0 0 22px #ffd65d99,0 4px 12px #000b}
+.table-wrap .seat.winner-seat .seat-name{color:#ffe29a;text-shadow:0 0 10px #f4c85a77}
+.winner-badge{position:absolute;z-index:24;left:50%;top:-19px;transform:translateX(-50%);padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,#fff0a8,#d9a83d 60%,#9e6d1d);border:1px solid #fff3bd;color:#35230b;font-size:9px;font-weight:1000;letter-spacing:.08em;white-space:nowrap;box-shadow:0 3px 12px #0009,0 0 16px #f8d36b88;pointer-events:none}
+.winner-badge[hidden]{display:none}
+.winner-seat .winner-badge{animation:winnerReveal .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes winnerReveal{from{opacity:0;transform:translate(-50%,7px) scale(.8)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:600px){.winner-badge{top:-17px;font-size:8px;padding:3px 7px}}
 </style>
 </head>
 <body>
@@ -562,10 +570,15 @@ function makeSeat(p){
  const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
  const cards=document.createElement("div");cards.className="cards";seat.append(cards);
  const bubble=document.createElement("div");bubble.className="action-bubble";bubble.hidden=true;seat.append(bubble);
+ const winner=document.createElement("div");winner.className="winner-badge";winner.textContent="★ WINNER";winner.hidden=true;seat.append(winner);
  return seat;
 }
 function updateSeat(seat,p,state,isNewHand){
- seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
+ const winners=state.hand&&state.hand.status==="complete"&&Array.isArray(state.hand.winners)?state.hand.winners:[];
+ const won=winners.some(w=>w.playerId===p.id);
+ seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"")+(won?" winner-seat":"");
+ const winnerBadge=seat.querySelector(".winner-badge");
+ if(winnerBadge)winnerBadge.hidden=!won;
  const [line,stack,meta,bet,cards]=seat.children;
  const [avatar,name,dealer]=line.children;
  const portraitKey=String(p.id||p.name||"player");
