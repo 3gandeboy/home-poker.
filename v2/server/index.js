@@ -1,16 +1,119 @@
 const http = require("node:http");
+const crypto = require("node:crypto");
+const { Server } = require("socket.io");
+const { createTable, addPlayer, startHand, act, publicTableState } = require("./poker/engine");
 
 const PORT = Number(process.env.PORT) || 3000;
-
 const server = http.createServer((req, res) => {
   if (req.url === "/health") {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
-    res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
-    return;
+    return res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
   }
-
   res.writeHead(200, { "content-type": "text/plain; charset=utf-8" });
-  res.end("HOME POKER v2 — server foundation is running.");
+  res.end("HOME POKER v2 multiplayer server is running.");
+});
+
+const io = new Server(server, { cors: { origin: true } });
+const rooms = new Map();
+
+function makeRoomCode() {
+  let code;
+  do {
+    code = crypto.randomBytes(3).toString("hex").toUpperCase();
+  } while (rooms.has(code));
+  return code;
+}
+
+function sendState(room) {
+  for (const player of room.table.players) {
+    const client = io.sockets.sockets.get(player.id);
+    if (client) client.emit("tableState", publicTableState(room.table, player.id));
+  }
+}
+
+function sendError(socket, message) {
+  socket.emit("actionError", { message });
+}
+
+io.on("connection", (socket) => {
+  socket.emit("connected", { ok: true, message: "Connected to HOME POKER" });
+
+  socket.on("createRoom", (payload = {}) => {
+    try {
+      if (socket.data.roomCode) throw new Error("You are already seated at a table");
+      const code = makeRoomCode();
+      const table = createTable({
+        id: code,
+        name: typeof payload.tableName === "string" ? payload.tableName.slice(0, 40) : "Private table",
+        smallBlind: Number.isSafeInteger(payload.smallBlind) ? payload.smallBlind : 10,
+        bigBlind: Number.isSafeInteger(payload.bigBlind) ? payload.bigBlind : 20,
+        maxPlayers: Number.isInteger(payload.maxPlayers) ? payload.maxPlayers : 9
+      });
+      const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
+      if (!name) throw new Error("Enter your nickname");
+      addPlayer(table, { id: socket.id, name, stack: 1000 });
+      const room = { code, hostId: socket.id, table };
+      rooms.set(code, room);
+      socket.data.roomCode = code;
+      socket.join(code);
+      socket.emit("roomCreated", { code });
+      sendState(room);
+    } catch (error) {
+      sendError(socket, error.message);
+    }
+  });
+
+  socket.on("joinRoom", (payload = {}) => {
+    try {
+      if (socket.data.roomCode) throw new Error("You are already seated at a table");
+      const code = typeof payload.code === "string" ? payload.code.trim().toUpperCase() : "";
+      const room = rooms.get(code);
+      if (!room) throw new Error("Table not found. Check the code.");
+      if (room.table.hand && room.table.hand.status === "playing") throw new Error("A game is already in progress");
+      const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
+      if (!name) throw new Error("Enter your nickname");
+      addPlayer(room.table, { id: socket.id, name, stack: 1000 });
+      socket.data.roomCode = code;
+      socket.join(code);
+      socket.emit("roomJoined", { code });
+      sendState(room);
+    } catch (error) {
+      sendError(socket, error.message);
+    }
+  });
+
+  socket.on("startHand", () => {
+    try {
+      const room = rooms.get(socket.data.roomCode);
+      if (!room) throw new Error("You are not seated at a table");
+      if (room.hostId !== socket.id) throw new Error("Only the table host can start a hand");
+      startHand(room.table);
+      sendState(room);
+    } catch (error) {
+      sendError(socket, error.message);
+    }
+  });
+
+  socket.on("playerAction", (payload = {}) => {
+    try {
+      const room = rooms.get(socket.data.roomCode);
+      if (!room) throw new Error("You are not seated at a table");
+      act(room.table, socket.id, payload.action, payload.amount);
+      sendState(room);
+    } catch (error) {
+      sendError(socket, error.message);
+    }
+  });
+
+  socket.on("disconnect", () => {
+    const code = socket.data.roomCode;
+    const room = rooms.get(code);
+    if (!room) return;
+    const player = room.table.players.find((p) => p.id === socket.id);
+    if (player) player.connected = false;
+    sendState(room);
+    if (room.table.players.every((p) => !p.connected)) rooms.delete(code);
+  });
 });
 
 server.listen(PORT, "0.0.0.0", () => {
