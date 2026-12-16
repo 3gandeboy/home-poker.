@@ -1,0 +1,26 @@
+name: HOME POKER v2 tests
+
+on:
+  push:
+    branches: [home-poker-v2]
+    paths:
+      - "v2/**"
+      - ".github/workflows/home-poker-v2.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "v2/**"
+      - ".github/workflows/home-poker-v2.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run poker engine tests
+        run: npm --prefix v2 test
