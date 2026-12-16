@@ -248,6 +248,18 @@ function showdown(table) {
   hand.currentPlayerId = null;
 }
 
+
+function disconnectPlayer(table, playerId) {
+  const player = getPlayer(table, playerId);
+  player.connected = false;
+  if (table.hand && table.hand.status === "playing" && !player.folded) {
+    player.folded = true;
+    if (activePlayers(table).length === 1) finishByFold(table);
+    else if (table.hand.currentPlayerId === playerId) progressHand(table);
+  }
+  return publicTableState(table);
+}
+
 function publicTableState(table, viewerId = null) {
   const hand = table.hand;
   return {
@@ -270,4 +282,4 @@ function publicTableState(table, viewerId = null) {
   };
 }
 
-module.exports = { createTable, addPlayer, startHand, act, publicTableState };
+module.exports = { createTable, addPlayer, startHand, act, disconnectPlayer, publicTableState };
