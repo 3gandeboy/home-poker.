@@ -88,6 +88,8 @@ box-shadow:inset 0 0 0 2px #e4c78c,inset 0 0 0 6px #302318,inset 0 0 0 9px #8e6a
 @media(max-width:700px){
  .table{margin:44px 55px 48px;height:530px}
  .seat{width:90px;max-width:90px;min-height:76px;padding:5px 3px}
+ .seat:nth-child(2),.seat:nth-child(3),.seat:nth-child(4){transform:translate(-28%,-50%)}
+ .seat:nth-child(6),.seat:nth-child(7),.seat:nth-child(8){transform:translate(-72%,-50%)}
  .avatar{width:24px;height:24px;flex-basis:24px;font-size:11px}
  .seat-name{font-size:9px;max-width:calc(100% - 34px)}
  .stack{font-size:9px}.seat-meta{font-size:7px}
@@ -170,7 +172,6 @@ function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={
 const soundSamples={
  deal:new Audio("https://sfxmint.com/dl/card-deal-slide-02.mp3"),
  slide:new Audio("https://sfxmint.com/dl/card-deal-slide-01.mp3"),
- snap:new Audio("https://sfxmint.com/dl/card-deal-slide-04.mp3"),
  chips:new Audio("https://bigsoundbank.com/UPLOAD/mp3/0942.mp3")
 };
 Object.values(soundSamples).forEach(a=>{a.preload="auto";a.volume=.82});
