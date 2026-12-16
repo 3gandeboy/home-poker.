@@ -6,60 +6,25 @@
 <meta name="theme-color" content="#101815">
 <title>HOME POKER — Private Club</title>
 <style>
-:root{color-scheme:dark;--bg:#090e0c;--panel:#131d18;--panel2:#1b2921;--line:#2c4034;--text:#f4f4ed;--muted:#9eafa3;--green:#a8e0b0;--gold:#e4c27a;--red:#ed8178;--felt1:#286344;--felt2:#123b29}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -18%,#263d30 0,transparent 52%),linear-gradient(180deg,#0b120e,#080c0a 70%);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-main{width:min(1060px,100%);margin:auto;padding:28px 20px 56px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:52px;padding-bottom:16px;border-bottom:1px solid #ffffff12}
-.brand{font-weight:900;letter-spacing:.16em;font-size:18px}.brand span{color:var(--green)}
-.tag{color:#8e9f93;font-size:10px;letter-spacing:.2em;font-weight:750}
-h1{font-size:clamp(34px,7vw,62px);line-height:.99;letter-spacing:-.055em;margin:0 0 18px;font-weight:850}
-.lead{color:#aab8ad;max-width:520px;margin:0 0 30px;font-size:15px;line-height:1.65}
-.panel{background:linear-gradient(145deg,#17231c,#101813);border:1px solid #304237;border-radius:22px;padding:24px;box-shadow:0 24px 70px #0006,inset 0 1px #ffffff08}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.field{display:flex;flex-direction:column;gap:8px}.field label{color:#9eafa3;font-size:10px;letter-spacing:.14em;font-weight:800}
-.field input{width:100%;border:1px solid #35483c;border-radius:12px;background:#0b130e;color:var(--text);padding:14px 15px;font:inherit;outline:none;transition:border .15s,box-shadow .15s}
-.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #a8e0b01c}
-button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;letter-spacing:.08em;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s}
-button:active{transform:translateY(1px) scale(.985)}button:disabled{opacity:.45;cursor:not-allowed}
-.primary{background:linear-gradient(135deg,#b6e8bd,#88c998);color:#0d1b12;box-shadow:0 5px 18px #83c99525}
-.secondary{background:#1b2a21;border:1px solid #3b5143;color:#e8eee8}
-.danger{background:#402523;color:#ffd9d4;border:1px solid #70403b}
-.gold{background:linear-gradient(135deg,#f0d99e,#d7b76c);color:#241b0b}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.section-title{font-size:10px;color:#a6b5aa;letter-spacing:.18em;text-transform:uppercase;font-weight:850;margin:0 0 16px}
-.hidden{display:none!important}
-.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.room-code{font-size:23px;font-weight:900;letter-spacing:.2em;color:var(--gold);text-shadow:0 0 24px #e4c27a25}
-.table{position:relative;overflow:hidden;border:8px solid #392e20;border-radius:46px;padding:25px 20px;background:radial-gradient(ellipse at 50% 42%,#32734e 0,#20583b 48%,#123b29 100%);min-height:330px;box-shadow:inset 0 0 0 2px #a17d45,inset 0 0 60px #06190e,0 16px 35px #0008}
-.table:before{content:"";position:absolute;inset:10px;border:1px solid #d5c18b55;border-radius:38px;pointer-events:none}
-.seats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.seat{position:relative;background:linear-gradient(145deg,#101b15ed,#0b140fee);border:1px solid #78917a66;border-radius:15px;padding:13px 10px;min-height:86px;text-align:center;box-shadow:0 5px 14px #06130c66;backdrop-filter:blur(8px)}
-.seat.me{border:1px solid var(--gold);box-shadow:0 0 0 1px #e4c27a55,0 0 22px #e4c27a18}
-.seat.turn{border-color:#b9edbd;background:linear-gradient(145deg,#294b35f5,#152b1df5);box-shadow:0 0 0 2px #a8e0b055,0 0 24px #a8e0b033;animation:turnGlow 1.8s ease-in-out infinite}
-@keyframes turnGlow{50%{box-shadow:0 0 0 2px #a8e0b077,0 0 30px #a8e0b044}}
-.seat-name{font-weight:850;overflow-wrap:anywhere;font-size:13px}.stack{color:#b4e6b9;font-size:13px;font-weight:750;margin-top:3px}.seat-meta{color:#a7b6aa;font-size:10px;margin-top:3px;letter-spacing:.04em}
-.cards{display:flex;justify-content:center;gap:5px;margin-top:8px}
-.card{width:36px;height:49px;background:linear-gradient(145deg,#fffefa,#e9e7df);color:#17221a;border-radius:6px;display:grid;place-items:center;font-size:14px;font-weight:900;box-shadow:0 3px 8px #0007;border:1px solid #d7d4ca;animation:dealIn .22s ease-out}
-@keyframes dealIn{from{opacity:0;transform:translateY(-8px) scale(.92)}to{opacity:1;transform:none}}
-.card.red{color:#c53e3c}.card.back{background:repeating-linear-gradient(45deg,#244b36,#244b36 4px,#d8e6d9 4px,#d8e6d9 6px);color:transparent;border:2px solid #f5f3ed}
-.center{position:relative;z-index:1;padding:20px 8px 10px;text-align:center}
-.pot{display:inline-block;font-size:13px;font-weight:900;letter-spacing:.12em;color:#f4d995;background:#091b12a8;border:1px solid #d8bd7a66;padding:8px 17px;border-radius:30px;box-shadow:0 4px 15px #0003}
-.board{display:flex;justify-content:center;gap:7px;min-height:55px;margin:12px}
-.board .card{width:42px;height:58px;font-size:17px}
-.status{color:#e1eee2;font-size:12px;font-weight:750;text-shadow:0 1px 5px #0008}
-.game-controls{margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-.game-controls button{min-width:105px}
-.hint{color:#91a297;font-size:11px;margin-top:15px}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#20352a;border:1px solid #64816b;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0008;z-index:5}
-@media(max-width:620px){
- main{padding:18px 12px 36px}.top{margin-bottom:38px}.tag{font-size:8px;letter-spacing:.12em}
- .grid{grid-template-columns:1fr}.panel{padding:17px}.table{padding:15px 9px;border-width:5px;border-radius:30px;min-height:290px}
- .table:before{inset:7px;border-radius:24px}.seats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .seat{padding:10px 6px;min-height:74px;border-radius:12px}.seat-name{font-size:12px}
- .card{width:29px;height:41px;font-size:12px}.board .card{width:35px;height:49px;font-size:14px}
- .room-code{font-size:20px}.game-controls button{flex:1;min-width:0;padding:14px 10px}
-}
+:root{color-scheme:dark;--bg:#080d0a;--panel:#111a15;--line:#34483a;--text:#f4f3e9;--muted:#a2b1a5;--green:#a8e0b0;--gold:#e5c27b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#263d30,transparent 58%),#080d0a;color:var(--text);font:15px/1.45 Inter,system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:26px 20px 56px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;padding-bottom:16px;border-bottom:1px solid #ffffff14}.brand{font-weight:950;letter-spacing:.17em;font-size:19px}.brand span{color:var(--green)}.tag,.section-title{font-size:10px;letter-spacing:.19em;font-weight:850;color:#9eafa3}.hidden{display:none!important}
+h1{font-size:clamp(34px,7vw,62px);line-height:1;letter-spacing:-.05em;margin:0 0 18px}.lead{color:#aab8ad;max-width:540px;line-height:1.7;margin:0 0 28px}
+.panel{background:linear-gradient(145deg,#17231c,#101713);border:1px solid #304237;border-radius:22px;padding:24px;box-shadow:0 22px 65px #0007}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:8px}.field label{color:#9eafa3;font-size:10px;letter-spacing:.14em;font-weight:850}.field input{width:100%;background:#0b130e;color:white;border:1px solid #35483c;border-radius:12px;padding:14px;font:inherit;outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #a8e0b01c}
+button{border:0;border-radius:12px;padding:14px 19px;font:800 12px/1.2 inherit;letter-spacing:.08em;cursor:pointer;transition:transform .15s,filter .15s}button:active{transform:scale(.98)}button:disabled{opacity:.45}.primary{background:linear-gradient(135deg,#b8e9bf,#87c895);color:#102015}.secondary{background:#1b2a21;border:1px solid #405747;color:#eff4ed}.danger{background:#482624;color:#ffd9d4;border:1px solid #70403b}.gold{background:linear-gradient(135deg,#f0d99e,#d7b76c);color:#241b0b}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.room-code{font-size:23px;font-weight:950;letter-spacing:.2em;color:var(--gold)}
+.table{height:620px;position:relative;overflow:hidden;border:13px solid #463625;border-radius:50% / 43%;background:radial-gradient(ellipse at 50% 42%,#31714c 0,#20583b 48%,#103522 100%);box-shadow:inset 0 0 0 3px #c5a36a,inset 0 0 0 7px #34291e,inset 0 0 75px #06190e,0 22px 45px #0009}
+.table:before{content:"";position:absolute;inset:10px;border:1px solid #d5c18b66;border-radius:50% / 43%;pointer-events:none}
+.table:after{content:"HOME POKER  ·  PRIVATE CLUB";position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#d4e5d366;font-size:9px;font-weight:900;letter-spacing:.32em;pointer-events:none}
+.seats{position:absolute;inset:0;z-index:2;pointer-events:none}.seat{position:absolute;width:146px;min-height:92px;transform:translate(-50%,-50%);text-align:center;padding:9px 8px 8px;border:1px solid #83978388;border-radius:16px;background:linear-gradient(145deg,#101b15f2,#0a130ef5);box-shadow:0 7px 18px #06130c88;backdrop-filter:blur(8px);pointer-events:auto}
+.seat.me{border:1px solid var(--gold);box-shadow:0 0 0 2px #e4c27a44,0 0 24px #e4c27a22}.seat.turn{border:1px solid #c2efc5;background:linear-gradient(145deg,#294b35f7,#14291cf7);box-shadow:0 0 0 2px #a8e0b066,0 0 30px #a8e0b044;animation:glow 1.7s infinite}@keyframes glow{50%{box-shadow:0 0 0 3px #a8e0b088,0 0 36px #a8e0b055}}
+.seat:nth-child(1){left:50%;top:9%}.seat:nth-child(2){left:76%;top:17%}.seat:nth-child(3){left:88%;top:43%}.seat:nth-child(4){left:76%;top:75%}.seat:nth-child(5){left:50%;top:88%}.seat:nth-child(6){left:24%;top:75%}.seat:nth-child(7){left:12%;top:43%}.seat:nth-child(8){left:24%;top:17%}.seat:nth-child(9){left:50%;top:2%}
+.playerline{display:flex;justify-content:center;align-items:center;gap:6px}.avatar{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d9c18b,#8e7041);color:#1b211a;font-size:11px;font-weight:950;box-shadow:0 2px 6px #0007}.seat-name{font-weight:850;font-size:12px;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dealer{font-size:9px;background:#f0d99e;color:#292012;border-radius:50%;width:17px;height:17px;display:inline-grid;place-items:center;font-weight:950}.stack{font-size:12px;color:#b8e6bd;font-weight:850;margin-top:3px}.seat-meta{font-size:9px;color:#afbeb1;margin-top:2px;letter-spacing:.04em}
+.cards{display:flex;justify-content:center;gap:4px;margin-top:6px}.card{width:31px;height:43px;background:linear-gradient(145deg,#fffefa,#e9e7df);color:#17221a;border-radius:5px;display:grid;place-items:center;font-size:13px;font-weight:950;box-shadow:0 3px 8px #0008;border:1px solid #d7d4ca;animation:deal .22s ease-out}@keyframes deal{from{opacity:0;transform:translateY(-9px) scale(.9)}to{opacity:1;transform:none}}.card.red{color:#c53e3c}.card.back{background:repeating-linear-gradient(45deg,#244b36,#244b36 4px,#d8e6d9 4px,#d8e6d9 6px);color:transparent;border:2px solid #f5f3ed}
+.center{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,55%);text-align:center;padding:12px}.pot{display:inline-block;color:#f4d995;background:#091b12bd;border:1px solid #d8bd7a88;padding:8px 17px;border-radius:30px;font-size:13px;font-weight:950;letter-spacing:.1em;box-shadow:0 4px 15px #0004}.board{display:flex;justify-content:center;gap:6px;min-height:62px;margin:12px 0}.board .card{width:43px;height:60px;font-size:17px;border-radius:7px}.status{color:#f0f4e9;font-size:12px;font-weight:800;text-shadow:0 1px 5px #000b}
+.game-controls{margin-top:16px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.game-controls button{min-width:105px}.hint{color:#91a297;font-size:11px;margin-top:15px}.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#20352a;border:1px solid #64816b;padding:12px 18px;border-radius:12px;max-width:calc(100% - 32px);box-shadow:0 8px 30px #0008;z-index:5}
+@media(max-width:700px){main{padding:17px 10px 36px}.top{margin-bottom:28px}.tag{font-size:8px;letter-spacing:.1em}.grid{grid-template-columns:1fr}.panel{padding:16px}.table{height:530px;border-width:8px;border-radius:50% / 38%}.table:before{inset:6px}.seat{width:105px;min-height:76px;padding:7px 4px;border-radius:12px}.seat:nth-child(1){top:9%}.seat:nth-child(2){left:78%;top:20%}.seat:nth-child(3){left:88%;top:49%}.seat:nth-child(4){left:76%;top:78%}.seat:nth-child(5){top:91%}.seat:nth-child(6){left:24%;top:78%}.seat:nth-child(7){left:12%;top:49%}.seat:nth-child(8){left:22%;top:20%}.seat:nth-child(9){top:2%}.avatar{width:21px;height:21px;font-size:10px}.seat-name{font-size:10px;max-width:65px}.stack{font-size:10px}.seat-meta{font-size:8px}.card{width:25px;height:36px;font-size:11px}.board .card{width:32px;height:45px;font-size:14px}.center{width:58%}.pot{font-size:11px;padding:7px 10px}.status{font-size:10px}.game-controls button{flex:1;min-width:0;padding:14px 8px}}
+@media(max-width:380px){.table{height:490px}.seat{width:91px}.seat:nth-child(2),.seat:nth-child(8){top:20%}.center{width:62%}.board{gap:3px}}
 </style>
 </head>
 <body>
@@ -125,9 +90,11 @@ function enterRoom(code,host){roomCode=code;isHost=host;$("lobby").classList.add
 function render(state){
  lastState=state;
  $("seats").innerHTML="";
- for(const p of state.players){
+ for(const [seatIndex,p] of state.players.entries()){
   const seat=document.createElement("div");seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"");
-  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":"");seat.append(name);
+  const line=document.createElement("div");line.className="playerline";const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent=(p.name||"?").trim().slice(0,1).toUpperCase();line.append(avatar);
+  const name=document.createElement("div");name.className="seat-name";name.textContent=p.name+(p.id===myId?" · ВЫ":"");line.append(name);
+  if(state.hand&&state.hand.dealerPlayerId===p.id){const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";line.append(dealer)}seat.append(line);
   const stack=document.createElement("div");stack.className="stack";stack.textContent=p.stack.toLocaleString("ru-RU")+" фишек";seat.append(stack);
   const meta=document.createElement("div");meta.className="seat-meta";meta.textContent=p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";seat.append(meta);
   if(p.holeCards){const cards=document.createElement("div");cards.className="cards";p.holeCards.forEach(c=>cards.append(cardNode(c)));seat.append(cards)}
