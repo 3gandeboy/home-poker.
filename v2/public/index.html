@@ -984,8 +984,25 @@ main{width:min(100%,520px)!important;padding:0 10px max(10px,env(safe-area-inset
 .table-wrap .seat.me{background:transparent!important;border:0!important;box-shadow:none!important}
 .table-wrap .seat:nth-child(1){left:27%!important;top:16%!important;transform:translate(-50%,-50%)!important}
 .table-wrap .seat:nth-child(2){left:73%!important;top:16%!important;transform:translate(-50%,-50%)!important}
-.table-wrap .seat:nth-child(3){left:50%!important;top:87%!important;transform:translate(-50%,-50%)!important}
-.table-wrap .seat:nth-child(n+4){display:none!important}
+.table-wrap .seat:nth-child(3){left:12%!important;top:39%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat:nth-child(4){left:88%!important;top:39%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat:nth-child(5){left:12%!important;top:63%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat:nth-child(6){left:88%!important;top:63%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat:nth-child(7){left:27%!important;top:82%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat:nth-child(8){left:73%!important;top:82%!important;transform:translate(-50%,-50%)!important}
+.table-wrap .seat.me{left:50%!important;top:88%!important;transform:translate(-50%,-50%)!important;z-index:12!important}
+.table-wrap .seat.me .avatar{position:relative!important;background:linear-gradient(180deg,#14100d,#2b2017)!important}
+.table-wrap .seat.me .avatar:before{
+ content:""!important;position:absolute!important;z-index:4!important;top:3px!important;left:50%!important;transform:translateX(-50%)!important;
+ width:37px!important;height:13px!important;border-radius:18px 18px 5px 5px!important;
+ background:linear-gradient(180deg,#25201c,#080706)!important;border:1px solid #8e7658!important;
+ box-shadow:0 2px 3px #000b!important
+}
+.table-wrap .seat.me .avatar:after{
+ content:""!important;position:absolute!important;z-index:3!important;bottom:-8px!important;left:50%!important;transform:translateX(-50%)!important;
+ width:56px!important;height:27px!important;border-radius:50% 50% 0 0!important;
+ background:linear-gradient(90deg,#090909,#35312c 48%,#090909)!important;border-top:2px solid #6f604d!important
+}
 #game .club-bottom{
  flex:0 0 auto!important;position:relative!important;bottom:auto!important;z-index:20!important;
  margin:0 -10px!important;padding:7px 12px max(8px,env(safe-area-inset-bottom))!important;
@@ -1402,7 +1419,7 @@ $("raiseToggle").onclick=()=>{$("raiseField").dataset.open=$("raiseField").datas
 $("raiseAmount").oninput=()=>setRaiseValue($("raiseAmount").value);
 $("raiseSlider").oninput=()=>setRaiseValue($("raiseSlider").value);
 $("raise").onclick=()=>{const amount=Number($("raiseAmount").value),min=Number($("raiseAmount").min),max=Number($("raiseAmount").max);if(!Number.isSafeInteger(amount)||amount<min||amount>max)return toast("Выбери сумму в допустимом диапазоне");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount});$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""};
-$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫ ЗВУК ВКЛ":"♫ ЗВУК ВЫКЛ";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();toast("Звуки включены")}else toast("Звуки выключены")};
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();toast("Звуки включены")}else toast("Звуки выключены")};
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
 $("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
 </script>
