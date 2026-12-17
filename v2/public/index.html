@@ -2622,6 +2622,7 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  }
  #game #seats#seats>.seat[data-seat-side="top"] .cards{top:calc(100% + 5px)!important}
  #game #seats#seats>.seat[data-seat-side="bottom"] .cards{bottom:calc(100% + 5px)!important}
+ #game #seats#seats>.seat[data-seat-side="bottom"] .cards{left:auto!important;right:calc(100% + 6px)!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important}
  #game #seats#seats>.seat[data-seat-side="left"][data-slot-y="22"],
  #game #seats#seats>.seat[data-seat-side="right"][data-slot-y="22"]{top:12%!important}
  #game #seats#seats>.seat[data-seat-side="left"][data-slot-y="76"],
@@ -2950,8 +2951,8 @@ function calculateSeatSlots(totalPlayers){
   2:[{side:"top",x:50,y:10}],
   3:[{side:"left",x:2.5,y:22},{side:"right",x:97.5,y:22}],
   4:[{side:"left",x:2.5,y:22},{side:"top",x:50,y:10},{side:"right",x:97.5,y:22}],
-  5:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:5},{side:"right",x:97.5,y:22}],
-  6:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:5},{side:"right",x:97.5,y:22},{side:"right",x:97.5,y:76}]
+  5:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:10},{side:"right",x:97.5,y:22}],
+  6:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:10},{side:"right",x:97.5,y:22},{side:"right",x:97.5,y:76}]
  };
  if(layouts[totalPlayers])return layouts[totalPlayers];
  const bots=Math.max(0,totalPlayers-1);
