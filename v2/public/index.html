@@ -1030,6 +1030,198 @@ body{background-color:#0c0c0d!important}
 .table-wrap .seat:nth-child(3) .seat-clock{left:2px!important;right:auto!important}
 .table-wrap .seat .action-badge{bottom:-40px!important}
 
+
+/* PLAYER LAYER ONLY — reference-aligned bars, avatars, pocket cards and badges. */
+/* Do not style .table, .table:before/:after, .center, .pot, .board or .status here. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+ position:absolute!important;
+ width:112px!important;height:42px!important;min-height:42px!important;
+ padding:0!important;display:block!important;overflow:visible!important;
+ box-sizing:border-box!important;
+ border:1px solid #3d3d42!important;border-radius:8px!important;
+ background:linear-gradient(180deg,#252527,#202022)!important;
+ color:#e5e5e5!important;
+ box-shadow:0 3px 8px #0009,inset 0 1px #ffffff0b!important;
+ text-shadow:none!important;animation:none!important;
+ transform:translate(-50%,-50%)!important;
+}
+/* Seat order is own player first, then the two opponents. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1){
+ left:50%!important;top:84%!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){
+ left:18%!important;top:50%!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){
+ left:82%!important;top:50%!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat.me,
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat.turn,
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat.winner-seat{
+ border:1px solid #555!important;background:linear-gradient(180deg,#252527,#202022)!important;
+ box-shadow:0 3px 8px #0009,inset 0 1px #ffffff0b!important;
+}
+/* Keep the existing playerline and its children; only reposition them visually. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .playerline{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;overflow:visible!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .avatar{
+ position:absolute!important;top:50%!important;left:-20px!important;right:auto!important;
+ transform:translateY(-50%)!important;width:40px!important;height:40px!important;
+ min-width:40px!important;flex:0 0 40px!important;box-sizing:border-box!important;
+ border:2px solid #bfc0c2!important;border-radius:50%!important;
+ background:#292a2c!important;box-shadow:0 0 0 1px #111,0 2px 6px #000c!important;
+ z-index:3!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .avatar{
+ left:auto!important;right:-20px!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .avatar{
+ left:-20px!important;right:auto!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-name{
+ position:absolute!important;left:27px!important;right:7px!important;top:6px!important;
+ display:block!important;max-width:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#e5e5e5!important;text-align:left!important;
+ font-size:10px!important;font-weight:750!important;line-height:1.15!important;
+ white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ text-shadow:none!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .seat-name{
+ left:7px!important;right:27px!important;text-align:right!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .seat-name{
+ left:27px!important;right:7px!important;text-align:left!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .stack{
+ position:absolute!important;left:27px!important;right:7px!important;top:auto!important;bottom:6px!important;
+ display:block!important;margin:0!important;padding:0!important;
+ color:#fff!important;font-size:13px!important;font-weight:850!important;
+ line-height:1!important;text-align:left!important;white-space:nowrap!important;
+ text-shadow:none!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .stack{
+ left:7px!important;right:27px!important;text-align:right!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .stack{
+ left:27px!important;right:7px!important;text-align:left!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-meta{display:none!important}
+/* D is a small neutral dealer marker, clear of the name and avatar. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .dealer{
+ position:absolute!important;top:-8px!important;right:-7px!important;left:auto!important;
+ width:18px!important;height:18px!important;display:grid!important;place-items:center!important;
+ border:1px solid #eee!important;border-radius:50%!important;
+ background:#e2e2e2!important;color:#202020!important;
+ font-size:9px!important;font-weight:900!important;line-height:1!important;
+ box-shadow:0 1px 4px #000b!important;z-index:8!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .dealer{
+ left:-7px!important;right:auto!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .dealer{
+ right:-7px!important;left:auto!important;
+}
+/* Pocket cards: identical face/back dimensions and dedicated inward-facing lanes. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards{
+ position:absolute!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;gap:4px!important;
+ width:max-content!important;min-height:0!important;margin:0!important;padding:0!important;
+ z-index:6!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .cards{
+ left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(100% + 9px)!important;transform:translateX(-50%)!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .cards{
+ left:calc(100% + 28px)!important;right:auto!important;top:50%!important;bottom:auto!important;
+ transform:translateY(-50%)!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards{
+ right:calc(100% + 28px)!important;left:auto!important;top:50%!important;bottom:auto!important;
+ transform:translateY(-50%)!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card{
+ width:28px!important;height:40px!important;min-width:28px!important;flex:0 0 28px!important;
+ box-sizing:border-box!important;border-radius:4px!important;
+ box-shadow:0 2px 6px #000b,inset 0 1px #fff!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card.back{
+ width:28px!important;height:40px!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card-corner b{font-size:9px!important}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card-corner i{font-size:8px!important}
+/* Bet amount sits below the seat; chip artwork is already hidden by the existing visual layer. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .chip-stack{
+ position:absolute!important;top:calc(100% + 3px)!important;bottom:auto!important;
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;min-height:0!important;padding:2px 6px!important;
+ border:1px solid #444!important;border-radius:10px!important;background:#202022!important;
+ color:#ddd!important;z-index:7!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .bet-label{
+ color:#ddd!important;font-size:8px!important;font-weight:750!important;
+}
+/* Timer and action notifications occupy different outside corners/lanes. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-clock{
+ position:absolute!important;top:-17px!important;left:auto!important;right:0!important;
+ transform:none!important;min-width:max-content!important;padding:3px 6px!important;
+ border:1px solid #777!important;border-radius:8px!important;
+ background:#303234!important;color:#f2f2f2!important;
+ font-size:8px!important;font-weight:800!important;line-height:1!important;
+ box-shadow:0 2px 5px #0009!important;z-index:20!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .seat-clock{
+ left:0!important;right:auto!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .seat-clock{
+ left:auto!important;right:0!important;top:-17px!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-clock.urgent{
+ background:#56302e!important;border-color:#965e5a!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .action-badge,
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .winner-badge{
+ position:absolute!important;top:auto!important;bottom:-19px!important;
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ width:max-content!important;max-width:120px!important;min-height:0!important;
+ padding:3px 7px!important;border:1px solid #555!important;border-radius:9px!important;
+ background:#292a2c!important;color:#eee!important;
+ font-size:8px!important;font-weight:750!important;line-height:1.1!important;
+ white-space:nowrap!important;text-shadow:none!important;box-shadow:0 2px 5px #0009!important;
+ z-index:25!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .action-badge[hidden],
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .winner-badge[hidden]{display:none!important}
+@media(max-width:700px){
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+  width:104px!important;height:40px!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1){left:50%!important;top:84%!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){left:18%!important;top:50%!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){left:82%!important;top:50%!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .avatar{
+  width:38px!important;height:38px!important;min-width:38px!important;flex-basis:38px!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card{
+  width:26px!important;height:38px!important;min-width:26px!important;flex-basis:26px!important;
+ }
+}
+@media(max-width:390px){
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{width:96px!important;height:38px!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){left:19%!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){left:81%!important}
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .avatar{
+  width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card{
+  width:24px!important;height:35px!important;min-width:24px!important;flex-basis:24px!important;
+ }
+}
+
 </style>
 </head>
 <body>
