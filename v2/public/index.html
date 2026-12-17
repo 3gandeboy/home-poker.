@@ -3251,6 +3251,105 @@ body:before{
  #game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{top:50%!important;right:calc(100% + 6px)!important;transform:translateY(-50%)!important}
 }
 
+
+/* TARGETED FIX — full emerald room background + larger hero pocket cards only. */
+/* Keep the backdrop on a dedicated full-viewport layer so no game wrapper can paint it black. */
+html, body {
+  min-height: 100%;
+  background-color: #16352e !important;
+  background-image: radial-gradient(ellipse 75% 60% at 50% 45%, #2a6354 0%, #1a443a 45%, #0f2620 100%) !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+body {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 45%, rgba(42,99,84,.96) 0%, rgba(26,68,58,.96) 45%, rgba(15,38,32,.98) 100%),
+    radial-gradient(ellipse 48% 28% at 50% 12%, rgba(170,205,177,.12), transparent 76%),
+    radial-gradient(ellipse at center, transparent 48%, rgba(0,0,0,.22) 100%);
+}
+main, #game, #game.poker-screen, .winter-room, .table-wrap {
+  background: transparent !important;
+}
+
+/* Only the bottom hero's face cards grow. Board cards and bot backs are untouched. */
+@media (min-width: 601px) {
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards {
+    gap: 10px !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(92px, 7.6vw, 118px) !important;
+    width: clamp(92px, 7.6vw, 118px) !important;
+    min-width: clamp(92px, 7.6vw, 118px) !important;
+    max-width: clamp(92px, 7.6vw, 118px) !important;
+    height: auto !important;
+    aspect-ratio: 5 / 7 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top {
+    top: 7px !important;
+    left: 8px !important;
+    gap: 2px !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top b {
+    font-size: clamp(20px, 1.8vw, 28px) !important;
+    line-height: 1 !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top i {
+    font-size: clamp(18px, 1.55vw, 24px) !important;
+    line-height: 1 !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-center {
+    font-size: clamp(42px, 3.8vw, 58px) !important;
+    line-height: 1 !important;
+  }
+}
+@media (max-width: 600px) {
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards {
+    gap: 6px !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) {
+    box-sizing: border-box !important;
+    flex: 0 0 clamp(42px, 11vw, 54px) !important;
+    width: clamp(42px, 11vw, 54px) !important;
+    min-width: clamp(42px, 11vw, 54px) !important;
+    max-width: clamp(42px, 11vw, 54px) !important;
+    height: auto !important;
+    aspect-ratio: 5 / 7 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top {
+    top: 3px !important;
+    left: 4px !important;
+    gap: 1px !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top b {
+    font-size: clamp(11px, 3vw, 14px) !important;
+    line-height: 1 !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top i {
+    font-size: clamp(10px, 2.7vw, 13px) !important;
+    line-height: 1 !important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-center {
+    font-size: clamp(22px, 5.8vw, 28px) !important;
+    line-height: 1 !important;
+  }
+}
+
 </style>
 </head>
 <body>
