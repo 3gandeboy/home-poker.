@@ -48,6 +48,9 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 
 /* HOME POKER — premium emerald table skin */
+/* Hide any legacy chip artwork; textual stack/bet labels remain visible. */
+.chip,.chips,.chip-stack,.bet-stack,.bet-chips,[class*="chip"],[class*="bet-stack"],[class*="stack-visual"]{display:none!important;visibility:hidden!important}
+
 :root{color-scheme:dark;--gold:#d8bd7a;--gold-soft:#f1dda8;--glass:rgba(7,13,11,.82)}
 body{background:radial-gradient(ellipse at 50% -12%,#25382d 0,#111812 43%,#060907 100%);color:#f5f0e5}
 .wrap{width:min(100% - 24px,820px);padding:16px 0 42px}
