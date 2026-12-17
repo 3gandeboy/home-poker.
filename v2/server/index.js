@@ -198,6 +198,7 @@ io.on("connection", (socket) => {
 
   socket.on("resumeRoom", (payload = {}) => {
     try {
+      if (socket.data.roomCode) throw new Error("You are already seated at a table");
       const code = typeof payload.code === "string" ? payload.code.trim().toUpperCase() : "";
       const room = rooms.get(code);
       if (!room) throw new Error("Стол больше не существует. Создай новый стол или войди по коду.");
