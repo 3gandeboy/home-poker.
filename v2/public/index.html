@@ -294,6 +294,61 @@ body{background:#071526!important;background-image:radial-gradient(ellipse at 50
  .table-wrap .seat .cards .card .card-corner i,.table-wrap .board .card .card-corner i{font-size:11px!important}
 }
 
+
+/* Fix: separate compact card rank and suit indices to prevent collisions. */
+.table-wrap .seat .cards .card:not(.back){
+  display:block!important;
+  overflow:hidden!important;
+  position:relative!important;
+  isolation:isolate;
+}
+.table-wrap .seat .cards .card .card-corner{
+  position:absolute!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:1px!important;
+  width:auto!important;
+  height:10px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  font-size:8px!important;
+  letter-spacing:0!important;
+  z-index:2!important;
+}
+.table-wrap .seat .cards .card .card-corner-top{left:2px!important;top:2px!important}
+.table-wrap .seat .cards .card .card-corner-bottom{right:2px!important;bottom:2px!important;left:auto!important;top:auto!important;transform:rotate(180deg)!important}
+.table-wrap .seat .cards .card .card-corner b{
+  display:block!important;font-size:9px!important;line-height:1!important;
+  font-weight:900!important;margin:0!important;padding:0!important;
+}
+.table-wrap .seat .cards .card .card-corner i{
+  display:block!important;font-size:8px!important;line-height:1!important;
+  font-style:normal!important;margin:0!important;padding:0!important;
+}
+.table-wrap .seat .cards .card .simple-card-face{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;
+  font-size:15px!important;line-height:1!important;
+  z-index:1!important;pointer-events:none!important;
+}
+@media(max-width:700px){
+ .table-wrap .seat .cards .card .card-corner{height:8px!important;gap:1px!important}
+ .table-wrap .seat .cards .card .card-corner-top{left:2px!important;top:2px!important}
+ .table-wrap .seat .cards .card .card-corner-bottom{right:2px!important;bottom:2px!important}
+ .table-wrap .seat .cards .card .card-corner b{font-size:8px!important}
+ .table-wrap .seat .cards .card .card-corner i{font-size:7px!important}
+ .table-wrap .seat .cards .card .simple-card-face{font-size:13px!important}
+}
+@media(max-width:390px){
+ .table-wrap .seat .cards .card .card-corner b{font-size:7px!important}
+ .table-wrap .seat .cards .card .card-corner i{font-size:6px!important}
+ .table-wrap .seat .cards .card .simple-card-face{font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
