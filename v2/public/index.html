@@ -842,6 +842,179 @@ body{background-color:#0c0c0d!important}
  .table-wrap>.table{left:3%!important;width:94%!important;border-width:9px!important}
 }
 
+
+/* STEP 2 — three-seat rail layout, separate pocket-card lanes, timer and pot. */
+/* Keep three seats inside the mobile viewport, attached to the racetrack rail. */
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat{
+ width:104px!important;height:46px!important;min-height:46px!important;
+ padding:0!important;overflow:visible!important;
+ border:1px solid #383a3c!important;border-radius:5px!important;
+ background:linear-gradient(180deg,#252628,#1d1e20)!important;
+ color:#ededed!important;box-shadow:0 3px 8px #000b,inset 0 1px #ffffff0c!important;
+ display:block!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(1){
+ left:18%!important;top:50%!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(2){
+ left:82%!important;top:50%!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(3){
+ left:50%!important;top:84%!important;
+}
+.table-wrap .seat:before{content:none!important}
+.table-wrap .seat .playerline{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
+.table-wrap .seat .avatar{
+ position:absolute!important;top:50%!important;left:5px!important;right:auto!important;
+ transform:translateY(-50%)!important;width:29px!important;height:29px!important;
+ flex:0 0 29px!important;border:1px solid #777!important;
+ background:#292a2c!important;box-shadow:0 0 0 1px #111,0 2px 5px #000b!important;
+}
+.table-wrap .seat:nth-child(2) .avatar{left:auto!important;right:5px!important}
+.table-wrap .seat:nth-child(3) .avatar{
+ left:50%!important;right:auto!important;top:-12px!important;
+ transform:translate(-50%,-50%)!important;
+}
+.table-wrap .seat .seat-name{
+ position:absolute!important;left:40px!important;right:5px!important;top:7px!important;
+ max-width:none!important;margin:0!important;padding:0!important;
+ color:#e7e7e7!important;text-align:left!important;font-size:9px!important;
+ font-weight:750!important;line-height:1.1!important;white-space:nowrap!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;text-shadow:none!important;
+ background:none!important;border:0!important;border-radius:0!important;
+}
+.table-wrap .seat:nth-child(2) .seat-name{left:5px!important;right:40px!important}
+.table-wrap .seat:nth-child(3) .seat-name{left:7px!important;right:7px!important;top:6px!important}
+.table-wrap .seat .stack{
+ position:absolute!important;left:40px!important;right:5px!important;bottom:6px!important;
+ color:#d5d5d5!important;text-align:left!important;font-size:10px!important;
+ font-weight:850!important;line-height:1!important;text-shadow:none!important;
+}
+.table-wrap .seat:nth-child(2) .stack{left:5px!important;right:40px!important}
+.table-wrap .seat:nth-child(3) .stack{left:7px!important;right:7px!important;bottom:5px!important;text-align:center!important}
+.table-wrap .seat .seat-meta{display:none!important}
+.table-wrap .seat .chip-stack{
+ position:absolute!important;top:calc(100% + 3px)!important;left:50%!important;
+ transform:translateX(-50%)!important;min-height:12px!important;
+ padding:1px 5px!important;border:1px solid #383a3c!important;border-radius:9px!important;
+ background:#202123!important;gap:2px!important;z-index:7!important;
+}
+.table-wrap .seat .chip{width:9px!important;height:9px!important;border-width:1px!important}
+.table-wrap .seat .bet-label{color:#ddd!important;font-size:8px!important}
+.table-wrap .seat .dealer{
+ position:absolute!important;top:-8px!important;right:-7px!important;
+ width:14px!important;height:14px!important;font-size:8px!important;
+ background:#d0d0d0!important;border:1px solid #fff!important;color:#171717!important;
+ box-shadow:0 1px 3px #000b!important;z-index:12!important;
+}
+.table-wrap .seat:nth-child(3) .dealer{top:-8px!important;right:5px!important}
+.table-wrap .seat .cards{
+ position:absolute!important;display:flex!important;gap:3px!important;
+ width:max-content!important;margin:0!important;min-height:0!important;
+ z-index:8!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(1) .cards{
+ left:calc(100% + 5px)!important;right:auto!important;top:50%!important;
+ bottom:auto!important;transform:translateY(-50%)!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(2) .cards{
+ right:calc(100% + 5px)!important;left:auto!important;top:50%!important;
+ bottom:auto!important;transform:translateY(-50%)!important;
+}
+.table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(3) .cards{
+ left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(100% + 4px)!important;transform:translateX(-50%)!important;
+}
+.table-wrap .seat .cards .card,
+.table-wrap .seat .cards .card.back{
+ width:20px!important;height:28px!important;border-radius:2px!important;
+ box-shadow:0 1px 4px #000b!important;
+}
+.table-wrap .seat .card-corner b{font-size:8px!important}
+.table-wrap .seat .card-corner i{font-size:7px!important}
+.table-wrap .seat .simple-card-face{font-size:10px!important}
+/* Timer stays on the badge's outer upper corner; action text gets its own lower lane. */
+.table-wrap .seat .seat-clock{
+ top:-15px!important;left:auto!important;right:2px!important;
+ transform:none!important;min-width:max-content!important;
+ padding:3px 6px!important;border-radius:8px!important;
+ background:#303234!important;border:1px solid #65686a!important;
+ color:#eee!important;font-size:8px!important;line-height:1!important;
+ box-shadow:0 2px 5px #0009!important;z-index:30!important;
+}
+.table-wrap .seat .seat-clock.urgent{background:#562c2c!important;border-color:#945!important}
+.table-wrap .seat .action-badge{
+ top:auto!important;bottom:-19px!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;padding:3px 6px!important;
+ border-radius:9px!important;background:#292b2d!important;
+ border:1px solid #55595b!important;color:#eee!important;
+ font-size:8px!important;line-height:1!important;white-space:nowrap!important;
+ box-shadow:0 2px 5px #0009!important;z-index:35!important;
+}
+.table-wrap .seat.turn{
+ border-color:#777!important;box-shadow:0 0 0 2px #ffffff12,0 3px 8px #000b!important;
+ animation:none!important;
+}
+.table-wrap .seat.turn .avatar{border-color:#bbb!important;box-shadow:0 0 0 1px #555,0 2px 5px #000b!important}
+.table-wrap .seat.me{border-color:#666!important}
+.table-wrap .seat.winner-seat{border-color:#aaa!important;box-shadow:0 0 0 2px #ffffff14,0 3px 8px #000b!important}
+.table-wrap .seat .winner-badge{
+ top:-17px!important;left:50%!important;transform:translateX(-50%)!important;
+ background:#303234!important;color:#eee!important;border:1px solid #666!important;
+ box-shadow:none!important;font-size:8px!important;
+}
+/* Compact pot tag above the board; the board and status remain in their own center lane. */
+.table-wrap .center{
+ width:84%!important;padding:0!important;border-radius:0!important;
+ background:none!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:0!important;
+}
+.table-wrap .center .pot{
+ position:absolute!important;left:50%!important;top:-34px!important;
+ transform:translateX(-50%)!important;min-height:21px!important;
+ padding:3px 8px!important;border-radius:4px!important;
+ background:#202224!important;border:1px solid #424547!important;
+ color:#e4e4e4!important;font-size:9px!important;letter-spacing:.03em!important;
+ box-shadow:0 2px 5px #0009!important;white-space:nowrap!important;
+}
+.table-wrap .center .pot-chips{display:none!important}
+.table-wrap .center .board{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ gap:5px!important;min-height:48px!important;margin:0!important;
+}
+.table-wrap .center .board .card{
+ width:31px!important;height:44px!important;border-radius:3px!important;
+ font-size:14px!important;box-shadow:0 2px 5px #000b!important;
+}
+.table-wrap .center .status{
+ margin-top:7px!important;color:#aeb0b1!important;
+ font-size:8px!important;font-weight:650!important;line-height:1.2!important;
+ text-align:center!important;text-shadow:none!important;
+}
+@media(max-width:700px){
+ .table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat{width:96px!important;height:43px!important}
+ .table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(1){left:18%!important;top:50%!important}
+ .table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(2){left:82%!important;top:50%!important}
+ .table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat:nth-child(3){left:50%!important;top:84%!important}
+ .table-wrap .seat .avatar{width:27px!important;height:27px!important;flex-basis:27px!important}
+ .table-wrap .seat .seat-name{left:36px!important;font-size:8px!important;top:6px!important}
+ .table-wrap .seat:nth-child(2) .seat-name{left:5px!important;right:36px!important}
+ .table-wrap .seat .stack{left:36px!important;font-size:9px!important;bottom:5px!important}
+ .table-wrap .seat:nth-child(2) .stack{left:5px!important;right:36px!important}
+ .table-wrap .seat .cards .card{width:18px!important;height:25px!important}
+ .table-wrap .center .board .card{width:29px!important;height:41px!important}
+ .table-wrap .center .status{font-size:8px!important}
+}
+@media(max-width:390px){
+ .table-wrap .seats:has(> .seat:nth-child(3):last-child)>.seat{width:88px!important;height:41px!important}
+ .table-wrap .seat .avatar{width:25px!important;height:25px!important;flex-basis:25px!important}
+ .table-wrap .seat .seat-name{left:33px!important;font-size:7px!important}
+ .table-wrap .seat:nth-child(2) .seat-name{left:4px!important;right:33px!important}
+ .table-wrap .seat .stack{left:33px!important;font-size:8px!important}
+ .table-wrap .seat:nth-child(2) .stack{left:4px!important;right:33px!important}
+ .table-wrap .seat .cards .card{width:17px!important;height:24px!important}
+}
+
 </style>
 </head>
 <body>
