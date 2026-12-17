@@ -3111,6 +3111,146 @@ main,#game,#game .winter-room{background:transparent!important}
  #game .table-wrap .card.back:after{font-size:12px!important}
 }
 
+
+/* FINAL VISUAL POLISH — no poker rules, state, event handlers, seat coordinates, or table geometry changed. */
+#game .table-wrap .board{gap:12px!important}
+#game .table-wrap .board .card{
+ flex:0 0 clamp(82px,6.6vw,106px)!important;width:clamp(82px,6.6vw,106px)!important;
+ min-width:clamp(82px,6.6vw,106px)!important;max-width:clamp(82px,6.6vw,106px)!important;
+ aspect-ratio:5/7!important;height:auto!important;border-radius:8px!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards{gap:8px!important}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back){
+ flex:0 0 clamp(64px,5.4vw,86px)!important;width:clamp(64px,5.4vw,86px)!important;
+ min-width:clamp(64px,5.4vw,86px)!important;max-width:clamp(64px,5.4vw,86px)!important;
+ aspect-ratio:5/7!important;height:auto!important;border-radius:8px!important;
+}
+/* Exclude backs from face-card painting and give bot backs their own opaque skin. */
+#game .table-wrap #seats .seat[data-seat-side]:not([data-seat-side="bottom"]) .cards .card.back{
+ box-sizing:border-box!important;position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;overflow:hidden!important;
+ flex:0 0 clamp(48px,4vw,64px)!important;width:clamp(48px,4vw,64px)!important;
+ min-width:clamp(48px,4vw,64px)!important;max-width:clamp(48px,4vw,64px)!important;
+ height:auto!important;aspect-ratio:5/7!important;border:2px solid #b89b5e!important;
+ border-radius:7px!important;color:transparent!important;
+ background:linear-gradient(145deg,#1c2a44 0%,#101827 100%)!important;
+ box-shadow:inset 0 0 0 3px #101827,inset 0 0 0 4px rgba(184,155,94,.55),0 4px 12px rgba(0,0,0,.65)!important;
+}
+#game .table-wrap #seats .seat[data-seat-side]:not([data-seat-side="bottom"]) .cards .card.back:before{
+ content:""!important;position:absolute!important;inset:4px!important;display:block!important;
+ border:1px solid rgba(231,201,132,.42)!important;border-radius:2px!important;
+ background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(226,196,125,.12) 7px 8px,transparent 8px 15px)!important;
+ pointer-events:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side]:not([data-seat-side="bottom"]) .cards .card.back:after{
+ content:"♠"!important;position:absolute!important;left:50%!important;top:50%!important;display:block!important;
+ transform:translate(-50%,-50%)!important;color:rgba(226,196,125,.62)!important;
+ font:22px/1 Georgia,serif!important;pointer-events:none!important;
+}
+/* Deeper emerald room ambience outside the unchanged graphite table. */
+html,body{
+ background-color:#081210!important;
+ background-image:
+  radial-gradient(ellipse 75% 60% at 50% 45%,#184237 0%,#0f2923 42%,#081210 100%),
+  radial-gradient(ellipse 48% 28% at 50% 12%,rgba(128,164,137,.17),transparent 75%),
+  linear-gradient(180deg,#0e1715 0%,#081210 100%)!important;
+ background-attachment:fixed!important;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:radial-gradient(ellipse 52% 38% at 50% 34%,rgba(170,205,177,.09),transparent 76%),
+ radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.42) 100%);
+}
+#game,main,.winter-room,.table-wrap{background-color:transparent!important}
+#game{position:relative;isolation:isolate}
+#game>.club-roomline,#game>.winter-room,#game>.club-bottom{position:relative;z-index:1}
+#game .club-roomline,#game .game-controls,#game .raise-panel{
+ background:linear-gradient(180deg,rgba(34,43,40,.94),rgba(17,25,23,.96))!important;
+ border-color:rgba(181,207,190,.34)!important;
+}
+/* Keep player seats floating with no enclosing rectangle. */
+#game .table-wrap #seats .seat{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+#game .table-wrap #seats .seat.me,#game .table-wrap #seats .seat.turn,#game .table-wrap #seats .seat.winner-seat{
+ border:0!important;background:transparent!important;
+}
+/* Dealer marker is visible only for the dealer resolved in updateSeat. */
+#game .table-wrap #seats .seat .dealer{
+ width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;
+ display:grid!important;place-items:center!important;position:absolute!important;top:-9px!important;right:-9px!important;
+ border:2px solid #fff!important;border-radius:50%!important;background:#f5d76e!important;color:#111!important;
+ font-size:11px!important;font-weight:900!important;line-height:1!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.6)!important;z-index:40!important;
+}
+#game .table-wrap #seats .seat .dealer[hidden]{display:none!important;visibility:hidden!important}
+@keyframes winnerPulse{
+ from{box-shadow:0 0 12px rgba(255,215,0,.7)}
+ to{box-shadow:0 0 26px rgba(255,215,0,1),0 0 44px rgba(245,166,35,.8)}
+}
+#game .table-wrap #seats .seat.winner-seat .avatar{
+ border-color:#fff0a6!important;box-shadow:0 0 0 3px #f5d76e,0 0 22px rgba(255,215,0,.9),0 4px 12px #000b!important;
+}
+#game .table-wrap #seats .seat.winner-seat .seat-name,#game .table-wrap #seats .seat.winner-seat .stack{
+ color:#ffe28a!important;text-shadow:0 0 10px rgba(255,205,70,.85),0 1px 4px #000!important;
+}
+#game .table-wrap #seats .seat .winner-badge{
+ padding:5px 12px!important;border:2px solid #fff6c2!important;border-radius:999px!important;
+ background:linear-gradient(135deg,#ffe066,#f5a623)!important;color:#1a1200!important;
+ font-size:14px!important;font-weight:900!important;line-height:1.1!important;
+ box-shadow:0 0 18px rgba(255,215,0,.95),0 0 36px rgba(245,166,35,.65)!important;
+ animation:winnerPulse 1.2s ease-in-out infinite alternate!important;z-index:50!important;
+}
+#game .table-wrap #seats .seat .action-badge{
+ min-height:26px!important;padding:4px 10px!important;border:1px solid rgba(255,255,255,.35)!important;
+ border-radius:999px!important;font-size:13px!important;font-weight:800!important;line-height:1.1!important;
+ text-transform:uppercase!important;white-space:nowrap!important;box-shadow:0 2px 8px rgba(0,0,0,.55)!important;
+ z-index:45!important;display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#game .table-wrap #seats .seat .action-badge.action-check{background:#1f7a5c!important;color:#eafff5!important;border-color:#48c997!important}
+#game .table-wrap #seats .seat .action-badge.action-call{background:#1d5fbf!important;color:#eef6ff!important;border-color:#6aa8ff!important}
+#game .table-wrap #seats .seat .action-badge.action-bet,
+#game .table-wrap #seats .seat .action-badge.action-raise,
+#game .table-wrap #seats .seat .action-badge.action-all-in{background:#c96a12!important;color:#fff7e8!important;border-color:#ffb45e!important}
+#game .table-wrap #seats .seat .action-badge.action-fold{background:#9b2226!important;color:#fff0f0!important;border-color:#ff6b6b!important}
+#game .table-wrap #seats .seat .seat-clock{
+ min-height:26px!important;height:auto!important;padding:4px 10px!important;border-radius:999px!important;
+ background:#141a1c!important;color:#fff!important;border:1.5px solid #f59e0b!important;
+ font-size:13px!important;font-weight:800!important;line-height:1!important;
+ box-shadow:0 0 10px rgba(245,158,11,.55)!important;z-index:46!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{
+ top:50%!important;left:auto!important;right:calc(100% + 8px)!important;bottom:auto!important;transform:translateY(-50%)!important;
+}
+#game .table-wrap #seats .seat .winner-badge{top:-25px!important;left:calc(100% + 7px)!important;right:auto!important;bottom:auto!important;transform:none!important}
+#game .table-wrap #seats .seat .action-badge{top:8px!important;left:calc(100% + 7px)!important;right:auto!important;bottom:auto!important;transform:none!important}
+#game .table-wrap #seats .seat[data-seat-side="left"] .winner-badge,
+#game .table-wrap #seats .seat[data-seat-side="left"] .action-badge{left:auto!important;right:calc(100% + 7px)!important}
+#game .table-wrap #seats .seat[data-seat-side="top"] .winner-badge{top:-27px!important;left:calc(100% + 7px)!important}
+#game .table-wrap #seats .seat[data-seat-side="top"] .action-badge{top:5px!important;left:calc(100% + 7px)!important}
+@media(max-width:600px){
+ #game .table-wrap .board{gap:4px!important}
+ #game .table-wrap .board .card{
+  flex:0 0 clamp(34px,8.4vw,44px)!important;width:clamp(34px,8.4vw,44px)!important;
+  min-width:clamp(34px,8.4vw,44px)!important;max-width:clamp(34px,8.4vw,44px)!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards{gap:3px!important}
+ #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back){
+  flex:0 0 clamp(28px,7.2vw,36px)!important;width:clamp(28px,7.2vw,36px)!important;
+  min-width:clamp(28px,7.2vw,36px)!important;max-width:clamp(28px,7.2vw,36px)!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side]:not([data-seat-side="bottom"]) .cards .card.back{
+  flex:0 0 clamp(24px,6vw,32px)!important;width:clamp(24px,6vw,32px)!important;
+  min-width:clamp(24px,6vw,32px)!important;max-width:clamp(24px,6vw,32px)!important;
+ }
+ #game .table-wrap #seats .seat .dealer{
+  width:19px!important;height:19px!important;min-width:19px!important;min-height:19px!important;
+  top:-7px!important;right:-7px!important;font-size:9px!important;
+ }
+ #game .table-wrap #seats .seat .winner-badge{font-size:11px!important;padding:4px 9px!important;top:-22px!important}
+ #game .table-wrap #seats .seat .action-badge{font-size:10.5px!important;padding:3px 7px!important;min-height:22px!important}
+ #game .table-wrap #seats .seat .seat-clock{font-size:10.5px!important;padding:3px 7px!important;min-height:22px!important}
+ #game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{top:50%!important;right:calc(100% + 6px)!important;transform:translateY(-50%)!important}
+}
+
 </style>
 </head>
 <body>
@@ -3351,7 +3491,7 @@ function updateSeat(seat,p,state,isNewHand){
   avatar.setAttribute("aria-label","Портрет игрока "+p.name);
  avatar.setAttribute("aria-label","Игрок "+p.name);
  name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
- dealer.hidden=!(state.hand&&state.hand.dealerPlayerId!=null&&String(state.hand.dealerPlayerId)===String(p.id));
+ const dealerId=state.hand?(state.hand.dealerPlayerId??state.hand.dealerId??(Number.isInteger(state.hand.dealerIndex)?state.players[state.hand.dealerIndex]?.id:null)):null;dealer.hidden=!(dealerId!=null&&String(dealerId)===String(p.id));if(dealer.hidden)dealer.setAttribute("hidden","");else dealer.removeAttribute("hidden");
  stack.textContent=p.stack.toLocaleString("ru-RU");
 
  meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
