@@ -472,6 +472,154 @@ body{background:#071526!important;background-image:radial-gradient(ellipse at 50
  .table-wrap .seat .action-badge{top:-43px!important;min-height:18px!important;padding:4px 7px!important;font-size:8px!important}
 }
 
+
+/* Reference redesign: graphite oval table and compact horizontal player seats. CSS-only; all game hooks and DOM IDs stay intact. */
+/* 1. Matte graphite room and understated controls */
+html,body{background:#151515!important;color:#e8e8e8!important}
+body{background-image:radial-gradient(ellipse at 50% 28%,#252525 0%,#181818 58%,#101010 100%)!important}
+.top{border-color:#3a3a3a!important}
+.brand,.tag{color:#e5e5e5!important;text-shadow:none!important}
+.brand span{color:#aaa!important}
+.club-roomline,.game-controls,.raise-panel{
+ background:linear-gradient(180deg,#242424,#191919)!important;
+ border:1px solid #444!important;box-shadow:0 6px 20px #0008,inset 0 1px #ffffff0a!important
+}
+.club-logo{color:#e7e7e7!important;text-shadow:none!important}
+.room-code{background:#202020!important;border:1px solid #555!important;color:#eee!important}
+.sound-jewel{background:#292929!important;border:1px solid #666!important;color:#ddd!important}
+
+/* 2. Dark felt oval with a quiet charcoal rail */
+.table-wrap{height:650px!important;--seat-w:132px!important;--seat-h:56px!important}
+.table-wrap>.table{
+ inset:105px 5% 105px!important;border:13px solid #353535!important;
+ border-radius:50%/45%!important;
+ background:radial-gradient(ellipse at 50% 44%,#242424 0%,#1b1b1b 62%,#151515 100%)!important;
+ box-shadow:inset 0 0 0 1px #555,inset 0 0 0 4px #242424,inset 0 0 28px 8px #0009,0 5px 0 #090909,0 13px 28px #000c!important;
+}
+.table-wrap>.table:before{
+ inset:10px!important;border:1px solid #4a4a4a!important;border-radius:50%/45%!important;
+ box-shadow:inset 0 0 25px #0009!important;background:repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 7px)!important;
+}
+.table-wrap>.table:after{
+ content:"♠　♦　♣　♥"!important;display:grid!important;place-items:center!important;
+ color:#ffffff08!important;font-family:Georgia,serif!important;font-size:clamp(28px,5vw,58px)!important;
+ letter-spacing:.12em!important;text-shadow:none!important;border-radius:inherit!important;
+ background:radial-gradient(ellipse,transparent 40%,#0005 100%)!important;
+}
+.table-wrap .center{z-index:3!important;width:86%!important;padding:4px!important;background:transparent!important}
+.table-wrap .pot{
+ min-height:25px!important;padding:4px 11px!important;border-radius:5px!important;
+ background:linear-gradient(#3b3b3b,#252525)!important;border:1px solid #686868!important;
+ color:#f0f0f0!important;font-size:11px!important;letter-spacing:.04em!important;
+ box-shadow:0 2px 5px #0009!important
+}
+.table-wrap .pot-chips{display:none!important}
+.table-wrap .board{gap:7px!important;min-height:60px!important;margin:8px 0!important}
+.table-wrap .board .card{width:42px!important;height:58px!important;border-radius:3px!important;box-shadow:0 2px 6px #0009!important}
+.table-wrap .status{color:#bdbdbd!important;font-size:10px!important;font-weight:650!important;text-shadow:none!important}
+
+/* 3. Compact horizontal player badges; avatar sits over the outside edge */
+.table-wrap .seats{z-index:6!important}
+.table-wrap .seat,
+.table-wrap .seat.me,
+.table-wrap .seat.turn,
+.table-wrap .seat.winner-seat{
+ position:absolute!important;width:var(--seat-w)!important;min-height:var(--seat-h)!important;
+ height:56px!important;padding:0!important;display:block!important;overflow:visible!important;
+ border:1px solid #555!important;border-radius:7px!important;
+ background:linear-gradient(180deg,#303030,#202020)!important;color:#eee!important;
+ box-shadow:0 4px 10px #000a,inset 0 1px #ffffff12!important;
+ text-shadow:none!important;animation:none!important;
+}
+.table-wrap .seat:before{content:none!important}
+.table-wrap .playerline{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
+.table-wrap .avatar{
+ position:absolute!important;left:-17px!important;top:50%!important;transform:translateY(-50%)!important;
+ width:38px!important;height:38px!important;flex:0 0 38px!important;
+ border:2px solid #aaa!important;background:#333!important;
+ box-shadow:0 0 0 2px #202020,0 3px 8px #000b!important;
+}
+.table-wrap .seat-name{
+ position:absolute!important;left:25px!important;right:5px!important;top:8px!important;
+ max-width:none!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#eee!important;font-size:10px!important;font-weight:750!important;
+ text-align:left!important;text-shadow:none!important;
+}
+.table-wrap .stack{
+ position:absolute!important;left:25px!important;right:5px!important;bottom:7px!important;
+ color:#d5d5d5!important;font-size:11px!important;font-weight:850!important;
+ text-align:left!important;text-shadow:none!important;
+}
+.table-wrap .seat-meta,.table-wrap .chip-stack,.table-wrap .bet-label{display:none!important}
+.table-wrap .dealer{
+ right:-7px!important;top:-7px!important;width:17px!important;height:17px!important;
+ background:#d8d8d8!important;border:1px solid #fff!important;color:#171717!important;
+ box-shadow:0 2px 4px #0009!important
+}
+.table-wrap .seat .cards{
+ position:absolute!important;left:50%!important;top:calc(100% + 5px)!important;
+ transform:translateX(-50%)!important;display:flex!important;gap:4px!important;
+ width:max-content!important;margin:0!important;min-height:0!important;
+}
+.table-wrap .seat .cards .card,
+.table-wrap .seat.me .cards .card,
+.table-wrap .seat:not(.me) .cards .card.back{
+ width:23px!important;height:32px!important;border-radius:3px!important;
+}
+.table-wrap .seat .card-corner b{font-size:9px!important}
+.table-wrap .seat .card-corner i{font-size:8px!important}
+.table-wrap .seat .simple-card-face{font-size:13px!important}
+.table-wrap .seat:last-child .cards{top:auto!important;bottom:calc(100% + 5px)!important}
+.table-wrap .seat.turn{border-color:#a6a6a6!important;box-shadow:0 0 0 2px #ffffff18,0 4px 12px #000c!important}
+.table-wrap .seat.turn .avatar{border-color:#dedede!important;box-shadow:0 0 0 2px #777,0 0 12px #fff3,0 3px 8px #000b!important}
+.table-wrap .seat.me .avatar{border-color:#d0d0d0!important}
+.table-wrap .seat.winner-seat{border-color:#c8c8c8!important}
+.table-wrap .winner-badge{top:-17px!important;background:#3d3d3d!important;color:#fff!important;border:1px solid #777!important;box-shadow:none!important}
+.table-wrap .seat-clock{top:-22px!important;background:#343434!important;border:1px solid #777!important;color:#eee!important;box-shadow:none!important}
+.table-wrap .seat-clock.urgent{background:#5b2929!important;border-color:#a55!important}
+.table-wrap .action-badge{top:-45px!important;background:#303030!important;border:1px solid #777!important;color:#eee!important;box-shadow:0 2px 6px #0009!important}
+.table-wrap .seat .action-badge{top:-45px!important}
+.table-wrap .seat .seat-clock{top:-22px!important}
+
+/* 4. Restrained controls and gentle transitions */
+.game-controls button,.raise-panel button{
+ border:1px solid #666!important;border-radius:6px!important;
+ box-shadow:0 2px 4px #0008!important;transition:background .16s ease,transform .16s ease,filter .16s ease!important
+}
+.game-controls button:active,.raise-panel button:active{transform:translateY(1px)!important;filter:brightness(1.15)!important}
+.game-controls .danger{background:linear-gradient(#555,#353535)!important}
+.game-controls .secondary{background:linear-gradient(#454545,#292929)!important}
+.game-controls .gold,.game-controls .primary,.raise-panel .primary{background:linear-gradient(#666,#3a3a3a)!important;color:#fff!important}
+.card{animation:deal .24s ease-out both}
+@keyframes referenceSeatPulse{50%{box-shadow:0 0 0 3px #ffffff12,0 4px 12px #000c}}
+.table-wrap .seat.turn{animation:referenceSeatPulse 1.8s ease-in-out infinite!important}
+
+@media(max-width:700px){
+ .table-wrap{height:510px!important;--seat-w:116px!important;--seat-h:52px!important}
+ .table-wrap>.table{inset:112px 3% 112px!important;border-width:9px!important}
+ .table-wrap>.table:before{inset:6px!important}
+ .table-wrap .seat,.table-wrap .seat.me,.table-wrap .seat.turn,.table-wrap .seat.winner-seat{height:52px!important}
+ .table-wrap .avatar{width:35px!important;height:35px!important;flex-basis:35px!important;left:-14px!important}
+ .table-wrap .seat-name{left:23px!important;top:7px!important;font-size:9px!important}
+ .table-wrap .stack{left:23px!important;bottom:6px!important;font-size:10px!important}
+ .table-wrap .board{gap:5px!important;min-height:52px!important;margin:6px 0!important}
+ .table-wrap .board .card{width:34px!important;height:47px!important}
+ .table-wrap .status{font-size:9px!important}
+ .table-wrap .pot{font-size:10px!important;min-height:23px!important}
+ .table-wrap .seat .cards .card{width:20px!important;height:28px!important}
+ .table-wrap .seat .simple-card-face{font-size:11px!important}
+}
+@media(max-width:390px){
+ .table-wrap{height:490px!important;--seat-w:108px!important}
+ .table-wrap>.table{inset:108px 2% 108px!important}
+ .table-wrap .avatar{width:32px!important;height:32px!important;flex-basis:32px!important;left:-13px!important}
+ .table-wrap .seat-name{left:21px!important;font-size:8px!important}
+ .table-wrap .stack{left:21px!important;font-size:9px!important}
+ .table-wrap .board .card{width:31px!important;height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){.table-wrap .seat.turn,.card{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
