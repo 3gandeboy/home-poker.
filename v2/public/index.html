@@ -2996,6 +2996,121 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  #game .table-wrap .card.back:after{font-size:12px!important}
 }
 
+
+/* FINAL CARD + ROOM CORRECTION — presentation only; preserve table geometry and game behavior. */
+html,body{
+ background-color:#0a0f0e!important;
+ background-image:
+  radial-gradient(ellipse 70% 55% at 50% 46%,rgba(38,82,68,.38) 0%,rgba(18,30,27,.75) 48%,#0b0f10 100%),
+  radial-gradient(ellipse 42% 26% at 50% 12%,rgba(76,105,84,.16),transparent 72%),
+  linear-gradient(180deg,#0e1314 0%,#0a0d0e 100%)!important;
+ color:#e8e8e8!important;
+}
+body{background-attachment:fixed!important}
+main,#game,#game .winter-room{background:transparent!important}
+#game .club-roomline,#game .game-controls,#game .raise-panel{
+ background:linear-gradient(180deg,rgba(37,43,42,.94),rgba(20,25,24,.96))!important;
+ border-color:rgba(156,177,165,.34)!important;
+ box-shadow:0 5px 18px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06)!important;
+}
+/* Face cards: restore both visible layers and prevent inherited rules from hiding the centre. */
+#game .table-wrap .board .card,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card{
+ box-sizing:border-box!important;position:relative!important;display:block!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ aspect-ratio:5/7!important;flex-shrink:0!important;overflow:hidden!important;
+ background:linear-gradient(180deg,#f7f7f9 0%,#fff 100%)!important;
+ border:1px solid rgba(0,0,0,.18)!important;border-radius:7px!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.55)!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-weight:800!important;
+}
+#game .table-wrap .board .card{flex-basis:clamp(76px,6vw,96px)!important;width:clamp(76px,6vw,96px)!important;min-width:clamp(76px,6vw,96px)!important;max-width:clamp(76px,6vw,96px)!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card{flex-basis:clamp(54px,4.2vw,70px)!important;width:clamp(54px,4.2vw,70px)!important;min-width:clamp(54px,4.2vw,70px)!important;max-width:clamp(54px,4.2vw,70px)!important}
+#game .table-wrap .board .card.red,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card.red{color:#c62828!important}
+#game .table-wrap .board .card:not(.red),
+#game .table-wrap #seats .seat[data-seat-side] .cards .card:not(.red){color:#18181b!important}
+#game .table-wrap .board .card .card-corner-top,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{
+ position:absolute!important;top:5px!important;left:6px!important;right:auto!important;bottom:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ gap:1px!important;padding:0!important;margin:0!important;line-height:1!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-weight:800!important;z-index:2!important;
+}
+#game .table-wrap .board .card .card-corner-top b{font-size:clamp(14px,1.3vw,19px)!important;font-weight:800!important;line-height:1!important}
+#game .table-wrap .board .card .card-corner-top i{font-size:clamp(13px,1.15vw,17px)!important;font-style:normal!important;line-height:1!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{top:4px!important;left:5px!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top b{font-size:clamp(13px,1.2vw,17px)!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top i{font-size:clamp(12px,1.05vw,15px)!important;font-style:normal!important}
+#game .table-wrap .board .card .card-corner-bottom,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-bottom{display:none!important}
+#game .table-wrap .board .card .card-center,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-center{
+ position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+ font-family:Arial,Roboto,system-ui,sans-serif!important;font-size:clamp(30px,2.7vw,44px)!important;
+ font-weight:500!important;line-height:1!important;color:inherit!important;opacity:.92!important;z-index:1!important;
+ visibility:visible!important;overflow:visible!important;pointer-events:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-center{font-size:clamp(22px,2vw,34px)!important}
+/* Matte blue graphite backs; cardNode keeps the existing .card.back class. */
+#game .table-wrap .card.back{
+ position:relative!important;color:transparent!important;
+ background:linear-gradient(145deg,#1b2638 0%,#121a28 100%)!important;
+ border:2px solid #8f98a8!important;border-radius:7px!important;
+ box-shadow:inset 0 0 0 3px #121a28,inset 0 0 0 4px rgba(143,152,168,.55),0 4px 12px rgba(0,0,0,.6)!important;
+}
+#game .table-wrap .card.back:before{
+ content:""!important;position:absolute!important;inset:4px!important;display:block!important;
+ border:1px solid rgba(255,255,255,.2)!important;border-radius:2px!important;
+ background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,255,255,.07) 7px 8px,transparent 8px 15px)!important;
+ pointer-events:none!important;
+}
+#game .table-wrap .card.back:after{
+ content:"♠"!important;position:absolute!important;left:50%!important;top:50%!important;
+ display:block!important;transform:translate(-50%,-50%)!important;color:rgba(255,255,255,.38)!important;
+ font-family:Georgia,serif!important;font-size:clamp(15px,1.6vw,22px)!important;line-height:1!important;
+ pointer-events:none!important;
+}
+/* Hidden dealer markers must remain hidden despite legacy display:grid rules. */
+#game .table-wrap #seats .seat .dealer[hidden]{display:none!important}
+/* Keep player timer/action/bet pills in the outer lane, away from pocket cards and the rail. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{
+ top:-19px!important;left:auto!important;right:0!important;bottom:auto!important;transform:none!important;z-index:30!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .chip-stack{
+ top:50%!important;bottom:auto!important;left:calc(100% + 5px)!important;right:auto!important;
+ transform:translateY(-50%)!important;z-index:25!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .winner-badge{
+ top:auto!important;bottom:0!important;left:calc(100% + 5px)!important;right:auto!important;
+ transform:none!important;z-index:31!important;
+}
+@media(max-width:600px){
+ #game .table-wrap .board{gap:4px!important}
+ #game .table-wrap .board .card{
+  flex:0 0 clamp(32px,8.2vw,42px)!important;width:clamp(32px,8.2vw,42px)!important;
+  min-width:clamp(32px,8.2vw,42px)!important;max-width:clamp(32px,8.2vw,42px)!important;
+  border-radius:5px!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side] .cards{gap:3px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card{
+  flex:0 0 clamp(24px,6vw,32px)!important;width:clamp(24px,6vw,32px)!important;
+  min-width:clamp(24px,6vw,32px)!important;max-width:clamp(24px,6vw,32px)!important;
+  border-radius:4px!important;
+ }
+ #game .table-wrap .board .card .card-corner-top{top:3px!important;left:4px!important;gap:1px!important}
+ #game .table-wrap .board .card .card-corner-top b{font-size:clamp(10px,2.8vw,12px)!important}
+ #game .table-wrap .board .card .card-corner-top i{font-size:clamp(9px,2.5vw,11px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{top:2px!important;left:3px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top b{font-size:clamp(9px,2.7vw,11px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top i{font-size:clamp(8px,2.3vw,10px)!important}
+ #game .table-wrap .board .card .card-center{font-size:clamp(16px,4.6vw,20px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-center{font-size:clamp(13px,3.8vw,17px)!important}
+ #game .table-wrap .card.back:after{font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -3168,7 +3283,7 @@ function cardNode(card,back=false,delay=0,animate=false){
   const suit=suits[card.suit]||"♠";
   el.setAttribute("aria-label",rank+suit);
   // One clean corner index plus one centered suit. No rotated lower duplicate.
-  el.innerHTML='<span class="card-corner card-corner-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="simple-card-face" aria-hidden="true">'+suit+'</span>';
+  el.innerHTML='<span class="card-corner card-corner-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="card-center" aria-hidden="true">'+suit+'</span>';
  }
  if(animate)el.style.animationDelay=delay+"ms";
  return el
