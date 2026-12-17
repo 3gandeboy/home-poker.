@@ -46,307 +46,103 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .status{text-align:center;color:#aaa;font-size:12px;margin-top:15px}
 @media(max-width:420px){.panel{padding:16px}.wrap{width:calc(100% - 20px)}}
 
-/* PREMIUM PRIVATE CLUB SKIN */
-:root{color-scheme:dark;--gold:#d8b875;--gold2:#f2dda0;--felt:#124b35;--ink:#080b09}
-body{background:radial-gradient(ellipse at 50% -10%,#26372b 0,#101611 42%,#070908 100%);color:#f5efdf}
-.wrap{width:min(100% - 24px,760px);padding:18px 0 42px}
-.logo{font-size:29px;letter-spacing:5px;text-shadow:0 2px 18px #d8b87544}
+
+/* HOME POKER — premium emerald table skin */
+:root{color-scheme:dark;--gold:#d8bd7a;--gold-soft:#f1dda8;--glass:rgba(7,13,11,.82)}
+body{background:radial-gradient(ellipse at 50% -12%,#25382d 0,#111812 43%,#060907 100%);color:#f5f0e5}
+.wrap{width:min(100% - 24px,820px);padding:16px 0 42px}
+.logo{font-size:29px;letter-spacing:5px;color:var(--gold);text-shadow:0 2px 18px #d8b87544}
 .sub{letter-spacing:3px;color:#a69b7d}
-.panel{background:linear-gradient(145deg,#191d18,#101410);border:1px solid #55472d;border-radius:17px;box-shadow:0 12px 32px #0008,inset 0 1px #ffffff0a}
+.panel{background:linear-gradient(145deg,#191e19,#0e130f);border:1px solid #55472d;border-radius:17px;box-shadow:0 12px 32px #0008,inset 0 1px #ffffff0a}
 h2{color:#ead9ad;letter-spacing:.3px}
 input,select{background:#090e0b;border:1px solid #655638;box-shadow:inset 0 2px 8px #0008}
 input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #d8b87522}
-button{background:linear-gradient(180deg,#f0d99c,#b9914d);box-shadow:0 4px 0 #71552e,0 8px 18px #0007,inset 0 1px #fff8;transition:transform .12s,filter .12s}
-button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
-.secondary{background:linear-gradient(180deg,#42473d,#242a23);color:#f5edda;box-shadow:0 4px 0 #141812,0 8px 16px #0007,inset 0 1px #ffffff22}
-.danger{background:linear-gradient(180deg,#9a5147,#572a27);box-shadow:0 4px 0 #351916,0 8px 16px #0007}
-.players{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 18px;padding:8px 2px 12px}
-.player{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 1 112px;min-width:88px;padding:3px 2px;background:transparent;border:0;border-radius:0;text-align:center;overflow:visible}
-.player.active{border:0;box-shadow:none}
-.player .avatar{position:relative;width:66px;height:76px;border-radius:34px 34px 22px 22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#e8c39b 0 19%,transparent 20%),linear-gradient(135deg,var(--coat1),var(--coat2));box-shadow:0 7px 14px #0009,inset 0 0 0 2px #d8bd7a55}
-.player .avatar:before{content:"";position:absolute;z-index:2;width:31px;height:36px;border-radius:48% 48% 42% 42%;left:17px;top:8px;background:radial-gradient(ellipse at 35% 48%,#38251f 0 2px,transparent 3px),radial-gradient(ellipse at 68% 48%,#38251f 0 2px,transparent 3px),radial-gradient(ellipse at 50% 72%,#9b5141 0 2px,transparent 3px),linear-gradient(90deg,#bd8d69,#f0c49b 48%,#b9815f);box-shadow:inset 0 -5px 0 #815b49}
-.player .avatar:after{content:"";position:absolute;left:8px;right:8px;bottom:-13px;height:43px;border-radius:50% 50% 0 0;background:linear-gradient(110deg,var(--coat2),var(--coat1));box-shadow:inset 0 3px 0 #ffffff22}
-.player .avatar .hair{position:absolute;z-index:3;left:16px;top:5px;width:34px;height:17px;border-radius:50% 50% 25% 25%;background:var(--hair);box-shadow:0 3px 0 #0003}
-.player .name{position:relative;z-index:4;font-size:12px;max-width:110px;padding:5px 9px;border-radius:8px;background:linear-gradient(180deg,#25251f,#10120f);border:1px solid #76613a;color:#f1dfb1;box-shadow:0 3px 8px #0008;overflow-wrap:anywhere}
-.player .info{position:relative;z-index:4;margin:0;padding:3px 7px;border-radius:6px;background:#090d0be8;color:#d5c9a8;font-size:10px;line-height:1.35}
-.player.active .avatar{box-shadow:0 0 0 2px #f4d88b,0 0 17px 5px #e6bd5d77,0 8px 14px #0009}
-.player.active .name{border-color:#76613a;box-shadow:0 3px 8px #0008}
-.player .bet-stack{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:27px;margin-top:1px}
-.chip{width:24px;height:8px;border-radius:50%;border:2px dashed #f8f0dc;background:linear-gradient(90deg,#b92d2d,#7b1717);box-shadow:0 2px 0 #4b1111,0 4px 0 #d9d0b6,0 6px 0 #7e1717,0 8px 5px #0009}
-.chip:nth-child(2){background:linear-gradient(90deg,#e5e0d1,#9b978d);box-shadow:0 2px 0 #68645b,0 4px 0 #eee9dc,0 6px 0 #77736a,0 8px 5px #0009}
-.chip:nth-child(3){background:linear-gradient(90deg,#287b58,#155239);box-shadow:0 2px 0 #0b3525,0 4px 0 #5da17c,0 6px 0 #12452e,0 8px 5px #0009}
-.bet-label{font-size:10px;color:#f2d58d;background:linear-gradient(180deg,#3b3020,#17130d);border:1px solid #8b6b37;padding:3px 7px;border-radius:5px;box-shadow:0 3px 6px #0009}
-.table{position:relative;isolation:isolate;overflow:visible;background:radial-gradient(ellipse at 50% 42%,#26724d 0,#145238 46%,#0b3424 76%,#09271c 100%);border:10px solid #392a1b;border-radius:48% / 43%;min-height:440px;margin:25px 0 18px;padding:20px 14px;box-shadow:0 0 0 3px #8c6b3d,0 0 0 6px #20180f,0 18px 35px #000b,inset 0 0 30px #020d08,inset 0 2px 0 #ffffff20}
-.table:before{content:"";position:absolute;inset:-9px;border-radius:inherit;border:2px solid #c5a366;pointer-events:none;z-index:5;box-shadow:inset 0 0 5px #e8ca85}
-.table:after{content:"";position:absolute;inset:5px;border-radius:inherit;border:1px solid #bca16a55;pointer-events:none;z-index:0}
+button{background:linear-gradient(180deg,#f0d99c,#b9914d);box-shadow:0 3px 0 #71552e,0 8px 18px #0007,inset 0 1px #fff8;transition:transform .12s,filter .12s,box-shadow .12s}
+button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+button:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #71552e}
+.secondary{background:linear-gradient(180deg,#41483e,#202820);color:#f5edda;box-shadow:0 3px 0 #141812,0 8px 16px #0007,inset 0 1px #ffffff22}
+.danger{background:linear-gradient(180deg,#a44d48,#632521);color:#fff;box-shadow:0 3px 0 #351916,0 8px 16px #0007}
+.table{position:relative;isolation:isolate;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:440px;margin:25px 0 18px;padding:26px 18px 24px;border:3px solid #bca16b;border-radius:46% / 42%;background:radial-gradient(ellipse at 50% 40%,#0e4a37 0%,#0a3528 52%,#041711 100%);box-shadow:0 0 0 2px #1a211a,0 18px 38px #0008,inset 0 0 44px #020d08,inset 0 1px 0 #ffffff20}
+.table:before{content:"";position:absolute;inset:5px;border:1px solid #c9ad7655;border-radius:inherit;pointer-events:none;z-index:0}
+.table:after{content:none}
 .table>*{position:relative;z-index:1}
-#players{min-height:140px}
-#phase{color:#e9d8a8;letter-spacing:2px;font-weight:800;text-shadow:0 2px 8px #000}
-.board{gap:7px;min-height:72px;align-items:center}
-.mycards{gap:0;margin:0;justify-content:center;min-height:100px;align-items:center}
-.mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px;transform:rotate(-7deg);box-shadow:0 9px 18px #0009}
-.pot{padding:7px 15px;border-radius:18px;border:1px solid #a48a56;background:linear-gradient(180deg,#27251a,#11130e);box-shadow:0 4px 12px #0008;color:#f2d895;font-weight:800}
-.notice{color:#f3dda2;text-shadow:0 2px 8px #000}
-.actions{gap:11px}
-.actions button{border-radius:11px;min-height:48px;letter-spacing:.6px}
-.status{color:#aaa18a}
-@media(max-width:480px){.wrap{width:calc(100% - 16px)}.table{min-height:420px;padding:14px 8px;border-width:8px}.players{gap:10px 8px}.player{flex-basis:92px;min-width:80px}.player .avatar{width:58px;height:68px}.player .avatar:before{left:14px}.player .avatar .hair{left:13px}.mycards .card{width:62px;height:87px}}
-
-
-.turn-timer{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:9px auto 4px;padding:8px 15px;border:1px solid #b99a5c;border-radius:999px;background:linear-gradient(180deg,#30291c,#11150f);color:#f4d995;font-size:12px;font-weight:900;letter-spacing:1.5px;box-shadow:0 4px 12px #0008,inset 0 1px #ffffff20;text-shadow:0 1px 5px #000}
-.turn-timer:before{content:"";width:7px;height:7px;border-radius:50%;background:#79d99c;box-shadow:0 0 8px #79d99c}
-.turn-timer.urgent{border-color:#b94d42;color:#ffb1a6}
-.turn-timer.urgent:before{background:#ff6557;box-shadow:0 0 9px #ff6557}
-
-
-/* PLAYER CONTAINER RESET — no rectangular seat plates */
-.seat,.player,.player-seat,.player-slot,.player-box,.player-area,.player-wrap,
-.players > .seat,.players > .player,.players > .player-seat,.players > .player-slot,
-.players > .player-box,.players > .player-area,.players > .player-wrap{
-  background:transparent!important;
-  background-color:transparent!important;
-  border:none!important;
-  outline:none!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-  width:auto!important;
-  height:auto!important;
-  padding:0!important;
-}
-.seat::before,.seat::after,.player::before,.player::after,
-.player-seat::before,.player-seat::after,.player-slot::before,.player-slot::after,
-.player-box::before,.player-box::after,.player-area::before,.player-area::after,
-.player-wrap::before,.player-wrap::after{
-  content:none!important;
-  display:none!important;
-}
-.player.active,.player.current-turn,.player.is-active,
-.seat.active,.seat.current-turn,.seat.is-active,
-.player-seat.active,.player-slot.active,.player-box.active,.player-area.active,.player-wrap.active{
-  background:transparent!important;
-  border:none!important;
-  outline:none!important;
-  box-shadow:none!important;
-}
-/* Turn highlight belongs to the avatar only; name plaque stays neutral */
-.player.active .name,.player.current-turn .name,.player.is-active .name{
-  border-color:#76613a!important;
-  box-shadow:0 3px 8px #0008!important;
-}
-/* Bets stay on the felt, below the compact player label */
-.player .bet-stack,.player .bet-label{position:relative;z-index:6}
-.player .bet-stack{display:flex;visibility:visible;opacity:1}
-.player .chip{flex:0 0 24px}
-
-
-/* HARD OVERRIDE: player seat is layout only, never a card/box */
-#players .player,
-#players .player.active,
-#players .player.current-turn,
-#players .player.is-active,
-#players .seat,#players .player-seat,#players .player-slot,
-#players .player-box,#players .player-area,#players .player-wrap{
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-  padding:0!important;
-  width:auto!important;
-  height:auto!important;
-  min-height:0!important;
-  border-radius:0!important;
-}
-#players .player::before,#players .player::after,
-#players .player.active::before,#players .player.active::after,
-#players .seat::before,#players .seat::after,
-#players .player-seat::before,#players .player-seat::after,
-#players .player-slot::before,#players .player-slot::after,
-#players .player-box::before,#players .player-box::after,
-#players .player-area::before,#players .player-area::after,
-#players .player-wrap::before,#players .player-wrap::after{
-  content:none!important;display:none!important;
-}
-#players .player.active{border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
-#players .player.active .avatar{box-shadow:0 0 0 2px #f4d88b,0 0 17px 5px #e6bd5d77,0 8px 14px #0009!important}
-#players .player .name,#players .player .info{width:max-content;max-width:110px}
-#players .player .bet-stack{position:relative;z-index:8;display:flex!important;align-items:flex-end;justify-content:center;gap:3px;height:34px;margin:3px 0 0;overflow:visible}
-#players .player .chip{
-  position:relative;display:block!important;flex:0 0 27px;width:27px;height:27px;
-  border-radius:50%;border:3px dashed #f8edcf;
-  background:radial-gradient(circle at 35% 28%,#f7a1a1 0 8%,#bd3434 34%,#741919 72%,#3b0d0d 100%);
-  box-shadow:0 2px 0 #3b1111,0 4px 0 #8e2525,0 6px 0 #0009,inset 0 1px 3px #fff8;
-}
-#players .player .chip:nth-child(2){margin-left:-17px;transform:translateY(-3px);z-index:2;background:radial-gradient(circle at 35% 28%,#fff 0 8%,#b5b2a7 35%,#65635b 75%,#302f2a 100%)}
-#players .player .chip:nth-child(3){margin-left:-17px;transform:translateY(-6px);z-index:3;background:radial-gradient(circle at 35% 28%,#9ce0b7 0 8%,#258354 35%,#105033 75%,#082719 100%)}
-#players .player .chip::after{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:50%;box-shadow:inset 0 1px 2px #0006}
-#players .player .bet-label{position:relative;z-index:8;display:inline-block;margin-top:1px}
-
-/* ACTION BADGES — compact poker speech bubbles */
-.player{overflow:visible}
-.action-badge{
-  position:absolute;left:50%;top:-31px;transform:translate(-50%,5px) scale(.94);
-  display:none;align-items:center;justify-content:center;white-space:nowrap;
-  min-height:25px;padding:5px 10px;border-radius:8px;
-  border:1px solid #c6a45e;background:linear-gradient(180deg,#30291e,#11130f);
-  color:#f6dfa0;font-size:10px;font-weight:900;letter-spacing:.8px;
-  text-shadow:0 1px 3px #000;box-shadow:0 5px 12px #000b,inset 0 1px #fff2;
-  z-index:80;pointer-events:none;opacity:0;visibility:hidden;
-}
-.action-badge:after{
-  content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;
-  background:#17150f;border-right:1px solid #c6a45e;border-bottom:1px solid #c6a45e;
-  transform:translateX(-50%) rotate(45deg);
-}
-.action-badge.show{
-  display:flex!important;opacity:1!important;visibility:visible!important;
-  transform:translate(-50%,0) scale(1);animation:badgeIn .18s ease-out both;
-}
-.action-badge.fade{animation:badgeOut .28s ease-in forwards}
-.action-badge.all-in{border-color:#e39a43;color:#ffd18a;background:linear-gradient(180deg,#57351d,#21150d);box-shadow:0 0 13px #d9822c66,0 5px 12px #000b}
-.action-badge.fold{border-color:#8b7770;color:#d9c6bd}
-@keyframes badgeIn{from{opacity:0;transform:translate(-50%,5px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
-@keyframes badgeOut{to{opacity:0;transform:translate(-50%,-4px) scale(.94);visibility:hidden}}
-@media(max-width:480px){.action-badge{top:-29px;padding:4px 8px;font-size:9px}}
-
-
-/* FINAL PLAYER-SEAT OVERRIDE: transparent layout wrappers only.
-   Name/stack plaques and the circular avatar keep their own styling. */
-#players > .player,
-#players > .seat,
-#players > .player-seat,
-#players > .player-slot,
-#players > .player-box,
-#players > .player-area,
-#players > .player-wrap,
-#players .player.active,
-#players .player.current-turn,
-#players .player.is-active {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  padding: 0 !important;
-  width: auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  border-radius: 0 !important;
-}
-#players > .player::before,
-#players > .player::after,
-#players > .seat::before,
-#players > .seat::after,
-#players > .player-seat::before,
-#players > .player-seat::after,
-#players > .player-slot::before,
-#players > .player-slot::after,
-#players > .player-box::before,
-#players > .player-box::after,
-#players > .player-area::before,
-#players > .player-area::after,
-#players > .player-wrap::before,
-#players > .player-wrap::after {
-  content: none !important;
-  display: none !important;
-}
-/* Active turn glow is restricted to the avatar circle. */
-#players > .player.active .avatar {
-  box-shadow: 0 0 0 2px #f4d88b, 0 0 17px 5px #e6bd5d77, 0 8px 14px #0009 !important;
-}
-#players > .player.active .name,
-#players > .player.active .info {
-  background: linear-gradient(180deg,#25251f,#10120f);
-  border: 1px solid #76613a;
-  box-shadow: 0 3px 8px #0008;
-}
-.opponent-cards{display:flex;justify-content:center;gap:3px;margin:2px 0 1px;min-height:33px}
-.card-back{
-  display:block;width:22px;height:31px;border-radius:4px;
-  border:1px solid #f5eee4;
-  background-color:#7d1728;
-  background-image:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff20 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#ffffff18 4px 5px),linear-gradient(145deg,#9b2435,#5d0e20);
-  box-shadow:0 3px 7px #0009,inset 0 0 0 2px #ffffff18;
-}
-.seat-turn-clock{
-  position:absolute;left:50%;top:-27px;transform:translateX(-50%);
-  display:none;align-items:center;justify-content:center;white-space:nowrap;
-  min-width:64px;padding:5px 9px;border:1px solid #f1d58e;border-radius:999px;
-  background:linear-gradient(180deg,#40331d,#17130d);color:#ffe49d;
-  font-size:11px;font-weight:900;letter-spacing:.7px;
-  text-shadow:0 1px 3px #000;box-shadow:0 0 12px #e4bb5c66,0 4px 9px #000a;
-  z-index:90;pointer-events:none;
-}
+.rail-lights{display:none!important}
+#players{width:100%;min-height:180px;display:flex;flex-wrap:nowrap;justify-content:space-evenly;align-items:flex-start;gap:10px;padding:12px 4px 8px}
+.player{position:relative;display:flex;flex:1 1 0;min-width:0;max-width:180px;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:2px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center;overflow:visible}
+.player:before,.player:after{content:none!important;display:none!important}
+.player .avatar{position:relative;display:flex;align-items:center;justify-content:center;width:68px;height:68px;flex:0 0 68px;overflow:hidden;border-radius:50%;border:2px solid #b7a16e;background:radial-gradient(circle at 34% 25%,var(--coat1),var(--coat2) 72%,#101812);box-shadow:0 7px 16px #0008,inset 0 1px 5px #ffffff25}
+.player .avatar:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff35;border-radius:50%}
+.player .avatar:after{content:"";position:absolute;left:15%;right:15%;bottom:-27%;height:62%;border-radius:50% 50% 0 0;background:linear-gradient(145deg,var(--hair),#101713);opacity:.72}
+.avatar-initials{position:relative;z-index:2;color:#fff8e9;font-family:Georgia,serif;font-size:25px;font-weight:900;letter-spacing:-1px;text-shadow:0 2px 5px #0009}
+.player.active .avatar{border-color:#f1d58e;box-shadow:0 0 0 2px #f1d58e,0 0 19px 5px #e6bd5d66,0 7px 16px #0009}
+.player .name{position:relative;z-index:4;max-width:100%;padding:5px 9px;border:1px solid #a88d56;border-radius:8px;background:linear-gradient(180deg,rgba(35,37,30,.94),rgba(8,13,11,.94));color:#f1dfb1;font-size:12px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;box-shadow:0 3px 9px #0007}
+.player .info{position:relative;z-index:4;margin:0;padding:4px 9px;border:1px solid #ffffff20;border-radius:7px;background:var(--glass);color:#eee2c5;font-size:12px;font-weight:800;line-height:1.25;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.player .bet-label{padding:3px 8px;border:1px solid #9a814d;border-radius:999px;background:#111a14d9;color:#f1d796;font-size:10px;font-weight:800}
+.player.active .name{border-color:#d6b66f}
+.opponent-cards{display:flex;justify-content:center;gap:5px;margin:5px 0 1px;min-height:58px}
+.card-back{display:block;width:40px;height:56px;flex:0 0 40px;border-radius:6px;border:1px solid #d5c6a5;background-color:#172c48;background-image:repeating-linear-gradient(45deg,transparent 0 5px,#ffffff20 5px 6px),repeating-linear-gradient(-45deg,transparent 0 5px,#ffffff18 5px 6px),linear-gradient(145deg,#29466b,#101d36);box-shadow:0 4px 9px #0008,inset 0 0 0 2px #ffffff20}
+.seat-turn-clock{position:absolute;left:50%;top:-23px;transform:translateX(-50%);display:none;align-items:center;justify-content:center;white-space:nowrap;min-width:64px;padding:5px 9px;border:1px solid #f1d58e;border-radius:999px;background:linear-gradient(180deg,#40331d,#17130d);color:#ffe49d;font-size:11px;font-weight:900;letter-spacing:.7px;box-shadow:0 0 12px #e4bb5c55,0 4px 9px #000a;z-index:90;pointer-events:none}
 .player.active .seat-turn-clock{display:flex}
 .seat-turn-clock.urgent{border-color:#ff6659;color:#ffaaa1;box-shadow:0 0 13px #ff554d88,0 4px 9px #000a}
-.table{background-color:#0b3424}
-.rail-lights{
-  position:absolute;inset:-19px;border-radius:50% / 43%;pointer-events:none;z-index:7;
-  background:
-    radial-gradient(circle at 50% 0%,#fff 0 4px, #ffffffa8 5px,transparent 11px),
-    radial-gradient(circle at 68% 4%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
-    radial-gradient(circle at 84% 17%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
-    radial-gradient(circle at 96% 39%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
-    radial-gradient(circle at 96% 63%,#fff 0 4px,#ffffff88 5px,transparent 12px),
-    radial-gradient(circle at 84% 83%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
-    radial-gradient(circle at 68% 96%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
-    radial-gradient(circle at 50% 100%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
-    radial-gradient(circle at 32% 96%,#fff 0 4px,#ffffff88 5px,transparent 12px),
-    radial-gradient(circle at 16% 83%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
-    radial-gradient(circle at 4% 63%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
-    radial-gradient(circle at 4% 39%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
-    radial-gradient(circle at 16% 17%,#fff 0 4px,#ffffff88 5px,transparent 12px),
-    radial-gradient(circle at 32% 4%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px);
-  filter:drop-shadow(0 0 4px #ffffff55);
-}
-body:after{
-  content:"";position:fixed;left:0;right:0;bottom:0;height:76px;
-  background:#070908;z-index:-1;pointer-events:none;
-}
-
-
-/* Canonical playing-card skin: one authoritative rule set */
-.card,.board .card,.mycards .card{
-  position:relative;display:block;flex:0 0 auto;
-  width:48px;height:68px;padding:5px 4px;overflow:hidden;
-  border:1px solid #fff;border-radius:6px;
-  background:linear-gradient(145deg,#fff 0%,#fffdf7 62%,#eee9df 100%)!important;
-  color:#101010!important;opacity:1!important;filter:none!important;
-  box-shadow:0 5px 12px #0009,inset 0 1px 0 #fff!important;
-  font-size:17px;font-weight:900;
-}
-.card .corner{
-  position:absolute;top:4px;left:5px;display:flex;flex-direction:column;
-  align-items:center;line-height:1;font-size:12px;font-weight:900;color:inherit;
-}
-.card .corner small{font-size:11px;line-height:1;margin-top:1px}
-.card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
-.card .center{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,serif;font-size:29px;font-weight:900;color:inherit!important;
-  text-shadow:none!important;pointer-events:none;
-}
-.card.red,.card.red .center,.card.red .corner{color:#e0182d!important}
-.card:not(.red),.card:not(.red) .center,.card:not(.red) .corner{color:#101010!important}
+#phase{color:#e9d8a8;letter-spacing:1.6px;font-size:11px;font-weight:900;text-align:center}
+.board{display:flex;justify-content:center;align-items:center;gap:8px;min-height:72px;flex-wrap:wrap}
+.mycards{display:flex;justify-content:center;align-items:center;gap:10px;margin:7px 0 2px;min-height:122px}
+.card,.board .card,.mycards .card{position:relative;display:block;flex:0 0 auto;width:48px;height:68px;padding:5px 4px;overflow:hidden;border:1px solid #d9d1c0;border-radius:9px;background:linear-gradient(145deg,#fffdf8 0%,#faf6ec 65%,#f2ece0 100%)!important;color:#16181d!important;opacity:1!important;filter:none!important;box-shadow:0 7px 15px #0008,inset 0 1px 0 #fff!important;font-size:17px;font-weight:900}
+.card .corner{position:absolute;top:5px;left:6px;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:12px;font-weight:900;color:inherit}
+.card .corner small{font-size:11px;line-height:1;margin-top:2px}
+.card .corner.bottom{top:auto;left:auto;right:6px;bottom:5px;transform:rotate(180deg)}
+.card .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:29px;font-weight:900;color:inherit!important;text-shadow:none!important;pointer-events:none}
+.card.red,.card.red .center,.card.red .corner{color:#d62828!important}
+.card:not(.red),.card:not(.red) .center,.card:not(.red) .corner{color:#16181d!important}
 .board .card{width:48px;height:68px}
-.mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px}
-.mycards .card .corner{font-size:14px}
-.mycards .card .corner small{font-size:12px}
-.mycards .card .center{font-size:36px}
-.opponent-cards .card-back{width:22px;height:31px;flex:0 0 22px}
-@media(max-width:480px){
-  .board .card{width:48px;height:68px}
-  .mycards .card{width:67px;height:94px}
-  .opponent-cards .card-back{width:22px;height:31px}
+.mycards .card{width:86px;height:122px;padding:7px 6px;border-radius:11px;font-size:19px;margin:0;transform:none;box-shadow:0 9px 18px #0009,inset 0 1px 0 #fff!important}
+.mycards .card .corner{top:7px;left:8px;font-size:16px}
+.mycards .card .corner small{font-size:14px}
+.mycards .card .corner.bottom{top:auto;left:auto;right:8px;bottom:7px}
+.mycards .card .center{font-size:43px}
+.pot{padding:8px 17px;border:1px solid #b99a5c;border-radius:999px;background:linear-gradient(180deg,#20271fdd,#080e0bdd);color:#f2d895;font-size:14px;font-weight:900;letter-spacing:.8px;box-shadow:0 5px 14px #0006;backdrop-filter:blur(8px)}
+.notice{text-align:center;color:#f3dda2;min-height:20px;font-size:13px;margin:12px 0;text-shadow:0 2px 8px #000}
+.turn-timer{display:none}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:16px}
+.actions button{width:100%;min-height:52px;border-radius:12px;font-size:12px;letter-spacing:.6px}
+.actions input{grid-column:1/3;min-height:48px}
+.actions #raiseBtn{grid-column:3;grid-row:2}
+.status{color:#aaa18a}
+.action-badge{position:absolute;left:50%;top:-30px;transform:translate(-50%,5px) scale(.94);display:none;align-items:center;justify-content:center;white-space:nowrap;min-height:25px;padding:5px 10px;border-radius:8px;border:1px solid #c6a45e;background:linear-gradient(180deg,#30291e,#11130f);color:#f6dfa0;font-size:10px;font-weight:900;letter-spacing:.8px;text-shadow:0 1px 3px #000;box-shadow:0 5px 12px #000b;z-index:80;pointer-events:none;opacity:0;visibility:hidden}
+.action-badge.show{display:flex!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,0) scale(1)}
+.action-badge.fade{opacity:0;visibility:hidden}
+.action-badge.all-in{border-color:#e39a43;color:#ffd18a}
+.action-badge.fold{border-color:#8b7770;color:#d9c6bd}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 16px);padding-top:10px}
+ .panel{padding:14px}
+ .table{min-height:400px;padding:19px 7px;border-width:2px;border-radius:42% / 35%;gap:10px}
+ #players{gap:5px;padding:10px 0 5px}
+ .player{gap:5px}
+ .player .avatar{width:54px;height:54px;flex-basis:54px}
+ .avatar-initials{font-size:21px}
+ .player .name{font-size:10px;padding:4px 5px}
+ .player .info{font-size:11px;padding:3px 6px}
+ .opponent-cards{min-height:47px;gap:4px}
+ .card-back{width:33px;height:46px;flex-basis:33px}
+ .mycards{gap:8px;min-height:106px}
+ .mycards .card{width:74px;height:106px;padding:6px}
+ .mycards .card .corner{top:6px;left:7px;font-size:14px}
+ .mycards .card .corner small{font-size:12px}
+ .mycards .card .corner.bottom{top:auto;left:auto;right:7px;bottom:6px}
+ .mycards .card .center{font-size:37px}
+ .board{gap:5px;min-height:62px}
+ .board .card{width:43px;height:61px}
+ .actions{gap:7px}
+ .actions button{min-height:48px;padding:10px 5px;font-size:10px}
+ .actions input{grid-column:1/3}
+ .actions #raiseBtn{grid-column:3;grid-row:2}
 }
-
+@media(max-width:370px){
+ .mycards .card{width:68px;height:98px}
+ .player .avatar{width:48px;height:48px;flex-basis:48px}
+ .opponent-cards .card-back{width:29px;height:41px;flex-basis:29px}
+}
 </style>
 </head>
 <body>
@@ -409,8 +205,7 @@ body:after{
         <div class="turn-timer" id="turnTimer">ТАЙМЕР ХОДА —</div>
         <div class="board" id="board"></div>
         <div class="pot" id="pot">Банк: 0</div>
-        <div class="muted" style="text-align:center;color:#d9c99f;font-size:10px;letter-spacing:2px">ВАШИ КАРТЫ</div>
-        <div class="mycards" id="myCards"></div>
+        <div class="mycards hidden" id="myCards" aria-hidden="true"></div>
       </div>
       <div class="notice" id="turnNotice">Ожидаем начала игры</div>
 
@@ -473,30 +268,29 @@ function showHome() {
 
 function cardHTML(card) {
   if (!card) return "";
-  let value = "";
+  let rank = "";
   let suit = "";
   if (typeof card === "string") {
-    const match = card.trim().match(/^(10|[2-9]|[AJQK])\s*([♠♥♦♣])$/i);
-    if (match) { value = match[1]; suit = match[2]; }
-    else value = card.trim();
-  } else {
-    value = card.value || card.rank || card.v || "";
-    suit = card.suit || card.s || "";
+    const raw = card.trim();
+    const match = raw.match(/^(10|[2-9]|[AJQK])\s*([♠♥♦♣])$/i);
+    if (match) { rank = match[1].toUpperCase(); suit = match[2]; }
+    else return "";
+  } else if (typeof card === "object") {
+    rank = String(card.rank || card.value || card.v || "").toUpperCase();
+    suit = String(card.suit || card.s || "");
   }
-  const symbol = ({
-    hearts:"♥", heart:"♥", h:"♥",
-    diamonds:"♦", diamond:"♦", d:"♦",
-    clubs:"♣", club:"♣", c:"♣",
-    spades:"♠", spade:"♠", s:"♠"
-  })[String(suit).toLowerCase()] || suit;
-  const red = symbol === "♥" || symbol === "♦";
-  const rank = String(value).toUpperCase();
-  const face = ["J","Q","K","A"].includes(rank);
-  const center = rank === "A" ? symbol : (["J","Q","K"].includes(rank) ? rank : symbol);
-  return '<div class="card '+(red ? "red " : "")+(face ? "face" : "")+'">'+
-    '<span class="corner">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span>'+
+  const suitNames = {
+    hearts:"♥",heart:"♥",h:"♥",diamonds:"♦",diamond:"♦",d:"♦",
+    clubs:"♣",club:"♣",c:"♣",spades:"♠",spade:"♠",s:"♠"
+  };
+  suit = suitNames[suit.toLowerCase()] || suit;
+  if (!/^(10|[2-9]|[AJQK])$/.test(rank) || !["♠","♥","♦","♣"].includes(suit)) return "";
+  const red = suit === "♥" || suit === "♦";
+  const center = ["J","Q","K"].includes(rank) ? rank : suit;
+  return '<div class="card '+(red ? "red " : "")+(['J','Q','K','A'].includes(rank) ? "face" : "")+'">'+
+    '<span class="corner">'+escapeHTML(rank)+'<small>'+escapeHTML(suit)+'</small></span>'+
     '<span class="center">'+escapeHTML(center)+'</span>'+
-    '<span class="corner bottom">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span></div>';
+    '<span class="corner bottom">'+escapeHTML(rank)+'<small>'+escapeHTML(suit)+'</small></span></div>';
 }
 
 const actionBadgeTimers = new Map();
@@ -608,17 +402,19 @@ function render() {
       ["#4c6250","#25372b","#17130f"],["#675b36","#30291d","#17120f"],
       ["#3e5362","#1d2c37","#161313"]
     ][players.indexOf(player) % 9];
-    const stack = bet > 0 ? '<div class="bet-stack"><i class="chip"></i><i class="chip"></i>'+(bet > 20 ? '<i class="chip"></i>' : '')+'</div><div class="bet-label">Ставка · '+bet+'</div>' : '';
+    const stack = bet > 0 ? '<div class="bet-label">Ставка · '+bet+'</div>' : '';
+    const initials = String(player.nick || player.name || "И").trim().split(/\s+/).slice(0,2).map(part => part[0] || "").join("").toUpperCase();
+    const ownCards = player.id === myId && Array.isArray(player.cards) ? '<div class="mycards">'+player.cards.map(cardHTML).join("")+'</div>' : '';
     const backs = player.id !== myId && !player.folded && !["waiting","showdown"].includes(phase)
       ? '<div class="opponent-cards" aria-hidden="true"><i class="card-back"></i><i class="card-back"></i></div>' : '';
     return '<div class="player '+(active ? "active" : "")+'" data-player-id="'+escapeHTML(player.id)+'" style="--coat1:'+palette[0]+';--coat2:'+palette[1]+';--hair:'+palette[2]+'">'+
       '<div class="action-badge" aria-live="polite"></div>'+
       '<div class="seat-turn-clock">25 СЕК</div>'+
-      '<div class="avatar"><i class="hair"></i></div>'+
+      '<div class="avatar"><span class="avatar-initials">'+escapeHTML(initials)+'</span></div>'+
       backs+
       '<div class="name">'+escapeHTML(player.nick || player.name || "Игрок")+
       (player.id === myId ? " · Вы" : "")+'</div>'+
-      '<div class="info">'+chips+' фишек'+escapeHTML(folded)+'</div>'+stack+
+      '<div class="info">'+chips.toLocaleString("ru-RU")+escapeHTML(folded)+'</div>'+stack+ownCards+
       '</div>';
   }).join("");
 
@@ -627,8 +423,7 @@ function render() {
   $("pot").textContent = "Банк: " + pot;
 
   const me = players.find(player => player.id === myId);
-  const myCards = me && Array.isArray(me.cards) ? me.cards : [];
-  $("myCards").innerHTML = myCards.map(cardHTML).join("");
+  $("myCards").innerHTML = "";
 
   const inGame = !!hand && phase !== "waiting" && phase !== "showdown";
   const myTurn = !!(me && hand.turnId === myId && !me.folded && !me.allIn);
