@@ -2387,7 +2387,7 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
 }
 #game .table-wrap{
  box-sizing:border-box!important;position:relative!important;flex:0 1 auto!important;
- width:min(94vw,1180px,calc((100dvh - 220px)*1.65))!important;
+ width:min(94vw,1180px,135.3dvh)!important;
  height:auto!important;min-width:0!important;min-height:0!important;max-height:100%!important;
  aspect-ratio:1.65/1!important;margin:0 auto!important;overflow:visible!important;isolation:isolate!important;
 }
@@ -2570,7 +2570,7 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  #game .fullscreen-tool{font-size:17px!important}
  #game .exit-tool{font-size:8px!important}
  #game .table-wrap{
-  width:min(96vw,calc((100dvh - 180px)*1.38))!important;
+  width:min(96vw,80.04dvh)!important;
   height:auto!important;max-height:58dvh!important;aspect-ratio:1.38/1!important;flex:0 1 auto!important;
  }
  #game .table-wrap .pot{top:7%!important;height:22px!important;min-height:22px!important;padding:0 8px!important;font-size:10px!important}
@@ -2626,7 +2626,7 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  #game #seats#seats>.seat[data-seat-side="right"][data-slot-y="22"]{top:12%!important}
  #game #seats#seats>.seat[data-seat-side="left"][data-slot-y="76"],
  #game #seats#seats>.seat[data-seat-side="right"][data-slot-y="76"]{top:82%!important}
- #game #seats#seats>.seat[data-seat-side="top"]{top:4%!important}
+ #game #seats#seats>.seat[data-seat-side="top"]{top:10%!important}
  #game #seats#seats>.seat[data-seat-side="bottom"]{top:auto!important;bottom:4%!important}
  #game #seats#seats>.seat[data-seat-side] .seat-clock{top:-17px!important;font-size:9px!important}
  #game #seats#seats>.seat[data-seat-side] .chip-stack,
@@ -2643,10 +2643,10 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  #game .raise-presets button{font-size:8px!important;padding:7px 2px!important}
 }
 @media(min-width:601px){
- #game .table-wrap{width:min(94vw,1180px,calc((100dvh - 220px)*1.65))!important;aspect-ratio:1.65/1!important}
+ #game .table-wrap{width:min(94vw,1180px,135.3dvh)!important;aspect-ratio:1.65/1!important}
 }
 @media(max-width:380px){
- #game .table-wrap{width:min(96vw,calc((100dvh - 180px)*1.38))!important}
+ #game .table-wrap{width:min(96vw,80.04dvh)!important}
  #game .table-wrap .board{gap:3px!important}
 }
 
@@ -2947,9 +2947,9 @@ function syncActionBadges(state,isNewHand,previousHand){
 function calculateSeatSlots(totalPlayers){
  // Presentation-only seat coordinates. The local player is always bottom-centre.
  const layouts={
-  2:[{side:"top",x:50,y:5}],
+  2:[{side:"top",x:50,y:10}],
   3:[{side:"left",x:2.5,y:22},{side:"right",x:97.5,y:22}],
-  4:[{side:"left",x:2.5,y:22},{side:"top",x:50,y:5},{side:"right",x:97.5,y:22}],
+  4:[{side:"left",x:2.5,y:22},{side:"top",x:50,y:10},{side:"right",x:97.5,y:22}],
   5:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:5},{side:"right",x:97.5,y:22}],
   6:[{side:"left",x:2.5,y:76},{side:"left",x:2.5,y:22},{side:"top",x:50,y:5},{side:"right",x:97.5,y:22},{side:"right",x:97.5,y:76}]
  };
