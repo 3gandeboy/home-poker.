@@ -218,6 +218,8 @@ io.on("connection", (socket) => {
         for (const key of ["smallBlindPlayerId","bigBlindPlayerId","dealerPlayerId"]) if (hand[key] === oldId) hand[key] = socket.id;
         if (Array.isArray(hand.acted)) hand.acted = hand.acted.map(id => id === oldId ? socket.id : id);
         if (Array.isArray(hand.actionHistory)) hand.actionHistory.forEach(a => { if (a.playerId === oldId) a.playerId = socket.id; });
+        if (hand.lastAction && hand.lastAction.playerId === oldId) hand.lastAction.playerId = socket.id;
+        if (Array.isArray(hand.winners)) hand.winners.forEach(winner => { if (winner.playerId === oldId) winner.playerId = socket.id; });
       }
       socket.data.roomCode = code;
       socket.join(code);
