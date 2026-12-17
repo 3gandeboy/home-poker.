@@ -308,7 +308,7 @@ function disconnectPlayer(table, playerId) {
   const player = getPlayer(table, playerId);
   player.connected = false;
 
-  if (table.hand && table.hand.status === "playing" && !player.folded) {
+  if (table.hand && table.hand.status === "playing" && !player.folded && !player.allIn && player.stack > 0) {
     player.folded = true;
     const hand = table.hand;
     if (activePlayers(table).length === 1) {
