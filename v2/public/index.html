@@ -1792,6 +1792,59 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
  #game .table-wrap .board .card{width:28px!important;height:41px!important}
 }
 
+
+/* 03:23 regression repair — crisp white card faces, readable suits and patterned burgundy backs. */
+#game .table-wrap .card,
+#game .table-wrap .board .card,
+#game .table-wrap .seat .cards .card{
+ opacity:1!important;filter:none!important;-webkit-filter:none!important;
+ background:#fff!important;background-image:linear-gradient(145deg,#fff 0%,#fff 58%,#f8f6ef 100%)!important;
+ color:#080a08!important;text-shadow:none!important;
+ border:1px solid #fff!important;
+ box-shadow:0 4px 11px #000b,0 0 0 1px #bcb7aa,inset 0 1px 2px #fff!important;
+}
+#game .table-wrap .card .simple-card-face{
+ color:#080a08!important;opacity:1!important;filter:none!important;
+ font-weight:950!important;text-shadow:none!important;
+}
+#game .table-wrap .card.red .simple-card-face{color:#d20e24!important}
+#game .table-wrap .card.back{
+ opacity:1!important;filter:none!important;
+ border:2px solid #fff!important;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 5px,#fff 5px 5.8px,transparent 5.8px 11px),
+  repeating-linear-gradient(-45deg,transparent 0 5px,#fff 5px 5.8px,transparent 5.8px 11px),
+  linear-gradient(145deg,#92283b 0%,#681626 58%,#3e0c18 100%)!important;
+ box-shadow:0 4px 10px #000b,inset 0 0 0 2px #7f2535!important;
+}
+#game .table-wrap .card.back:before{background:linear-gradient(180deg,#7c1d30,#3d0c17)!important}
+#game .table-wrap .seat-clock{
+ display:block!important;position:absolute!important;top:-31px!important;left:50%!important;
+ transform:translateX(-50%)!important;z-index:90!important;visibility:visible!important;
+ min-width:48px!important;padding:4px 8px!important;border-radius:12px!important;
+ background:linear-gradient(180deg,#45351e,#171008)!important;
+ border:1px solid #f0d18a!important;color:#ffe9b7!important;
+ font-size:11px!important;font-weight:1000!important;line-height:1!important;
+ text-align:center!important;box-shadow:0 3px 10px #000c,0 0 10px #d9ac5b55!important;
+}
+#game .table-wrap .seat-clock[hidden]{display:none!important}
+#game .table-wrap .seat.clock-active .seat-clock{display:block!important;visibility:visible!important}
+#game .table-wrap .seat.clock-active .avatar{box-shadow:0 0 0 2px #ffe18a,0 0 0 5px #6b4c23,0 0 19px #f3cf6caa,0 3px 10px #000d!important}
+#game .table-wrap>.table:after{
+ background:
+  radial-gradient(circle,#fff7d2 0 4px, #f8c75b 4.2px 5.4px,#f8c75b55 5.5px 8px,transparent 8.5px) 0 0/28px 28px,
+  radial-gradient(circle,#ffb2a5 0 4px,#ed493e 4.2px 5.4px,#ed493e55 5.5px 8px,transparent 8.5px) 14px 14px/28px 28px,
+  radial-gradient(circle,#c5ffd0 0 4px,#3ed56c 4.2px 5.4px,#3ed56c55 5.5px 8px,transparent 8.5px) 0 14px/28px 28px,
+  radial-gradient(circle,#d6f5ff 0 4px,#4abde9 4.2px 5.4px,#4abde955 5.5px 8px,transparent 8.5px) 14px 0/28px 28px!important;
+ filter:drop-shadow(0 0 4px #f3d17a88)!important;
+}
+html,body,#game{background:#080604!important}
+body{background:radial-gradient(ellipse at 50% 35%,#211a12 0,#100c08 52%,#050403 100%)!important}
+body:before,body:after{opacity:0!important;display:none!important}
+#game{background:linear-gradient(180deg,#080604 0%,#080604 100%)!important}
+#game .club-bottom{background:#080604!important;background-image:none!important;box-shadow:none!important}
+#game .club-bottom:before,#game .club-bottom:after{content:none!important;display:none!important}
+
 </style>
 </head>
 <body>
@@ -1825,7 +1878,7 @@ body:after{opacity:.13!important;pointer-events:none!important;background-size:3
           <div class="rail-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="felt-brand"><span>Home Poker</span><strong>HOLD 'EM</strong></div>
           <div class="table-decor holly holly-left" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div><div class="table-decor holly holly-right" aria-hidden="true"><svg viewBox="0 0 64 42"><path d="M30 31C8 36 2 24 7 15c8 0 16 3 21 11C23 13 30 5 41 4c5 9 2 18-7 24 12-9 22-8 26-1-5 11-16 13-30 4Z" fill="#287344" stroke="#8ab66d" stroke-width="2"/><circle cx="18" cy="8" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="49" cy="13" r="5" fill="#c92e35" stroke="#f3c4a0"/><circle cx="39" cy="35" r="5" fill="#c92e35" stroke="#f3c4a0"/></svg></div>
-          <div class="table-decor beer" aria-hidden="true"><svg viewBox="0 0 42 48"><path d="M7 12h25l-3 31H10L7 12Z" fill="#d88a24" stroke="#f5d58b" stroke-width="2"/><path d="M31 19h4c7 0 7 15 0 15h-5" fill="none" stroke="#f5d58b" stroke-width="4"/><path d="M7 13c-3-7 3-10 7-7 3-7 10-6 12 0 6-4 12 2 7 8H8Z" fill="#fff1d2" stroke="#e6d3ad" stroke-width="1.5"/><path d="M12 19h15l-2 19H14Z" fill="#f3b33f" opacity=".8"/></svg></div><div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
+          <div class="table-decor snowflake snow-left">❄</div><div class="table-decor snowflake snow-right">❄</div>
           <div class="center">
             <div class="pot" id="pot">БАНК · 0</div>
             <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
@@ -1871,18 +1924,20 @@ let fallbackTurnKey="",fallbackTurnDeadline=0;
 let lastClockTickKey="",lastClockTickSecond=-1;
 function updateTurnClock(){
  const hand=lastState&&lastState.hand;
- const activeId=hand&&hand.currentPlayerId!=null?String(hand.currentPlayerId):"";
+ const activeValue=hand&&(hand.currentPlayerId??hand.turnId??hand.activePlayerId);
+ const activeId=activeValue==null?"":String(activeValue);
  document.querySelectorAll("#seats .seat").forEach(seat=>{
   const el=seat.querySelector(".seat-clock");
   if(!el)return;
   const isActive=activeId!==""&&String(seat.dataset.playerId)===activeId;
   if(!isActive){el.hidden=true;el.textContent="";seat.classList.remove("clock-active");return}
   seat.classList.add("clock-active");
-  const turnKey=[activeId,hand.number??"",hand.street??""].join(":");
-  if(hand.turnDeadlineAt){fallbackTurnKey=turnKey;fallbackTurnDeadline=Number(hand.turnDeadlineAt)}
+  const turnKey=[activeId,hand.number??"",hand.street??hand.phase??""].join(":");
+  let rawDeadline=Number(hand.turnDeadlineAt||0);
+  if(rawDeadline>0&&rawDeadline<1e12)rawDeadline*=1000;
+  if(rawDeadline>0){fallbackTurnKey=turnKey;fallbackTurnDeadline=rawDeadline}
   else if(turnKey!==fallbackTurnKey){fallbackTurnKey=turnKey;fallbackTurnDeadline=Date.now()+25000}
-  const deadline=hand.turnDeadlineAt?Number(hand.turnDeadlineAt):fallbackTurnDeadline;
-  const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+  const seconds=Math.max(0,Math.ceil(((rawDeadline>0?rawDeadline:fallbackTurnDeadline)-Date.now())/1000));
   if(turnKey!==lastClockTickKey){lastClockTickKey=turnKey;lastClockTickSecond=-1}
   if(soundEnabled&&audioCtx&&seconds>0&&seconds<=5&&seconds!==lastClockTickSecond){
    tone(seconds===1?880:660,.045,.025,"sine");lastClockTickSecond=seconds;
