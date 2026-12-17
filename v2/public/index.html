@@ -1549,6 +1549,39 @@ body{background-color:#0c0c0d!important}
  top:auto!important;bottom:-24px!important;left:50%!important;right:auto!important;
 }
 
+
+/* Pixel-grid and badge collision correction. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+ width:170px!important;min-width:170px!important;
+ grid-template-rows:21px 21px!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .chip-stack{
+ left:auto!important;right:4px!important;transform:none!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .action-badge,
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .winner-badge{
+ left:4px!important;right:auto!important;
+}
+@media(max-width:700px){
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+  width:170px!important;min-width:170px!important;grid-template-rows:21px 21px!important;
+ }
+}
+@media(max-width:380px){
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+  width:144px!important;min-width:144px!important;grid-template-rows:21px 21px!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1){
+  grid-template-columns:94px 42px!important;left:2%!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){
+  grid-template-columns:42px 94px!important;right:2%!important;
+ }
+ .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){
+  grid-template-columns:42px 94px!important;
+ }
+}
+
 </style>
 </head>
 <body>
