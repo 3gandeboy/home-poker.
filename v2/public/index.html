@@ -1828,6 +1828,271 @@ body{background-color:#0c0c0d!important}
  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{width:clamp(96px,28vw,130px)!important;min-width:clamp(96px,28vw,130px)!important}
 }
 
+
+/* RESPONSIVE TABLE LAYOUT — final responsive layer.
+   Keeps the approved rail/felt palette and all existing game DOM, state and handlers. */
+body:has(#game:not(.hidden)) main{
+ box-sizing:border-box;width:100%;max-width:none;height:100dvh;max-height:100dvh;
+ min-height:0;margin:0;padding:12px clamp(10px,2vw,24px);
+ display:flex;flex-direction:column;gap:8px;overflow:hidden;
+}
+body:has(#game:not(.hidden)) .top{flex:0 0 auto;margin:0;padding:0 2px 8px}
+#game.poker-screen:not(.hidden){
+ box-sizing:border-box;flex:1 1 auto;min-height:0;min-width:0;height:auto;max-height:100%;
+ display:flex!important;flex-direction:column;gap:8px;overflow:hidden;
+}
+#game .club-roomline{flex:0 0 auto;width:100%;margin:0}
+#game .winter-room{
+ box-sizing:border-box;flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:none;
+ margin:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;
+}
+#game .table-wrap{
+ box-sizing:border-box;position:relative;flex:0 1 auto;
+ width:min(94vw,1180px,calc((100dvh - 170px)*1.65));
+ height:auto;min-height:0;max-height:100%;aspect-ratio:1.65/1;
+ margin:0 auto;overflow:visible;isolation:isolate;
+}
+#game .table-wrap>.table{
+ position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100%!important;height:100%!important;max-height:none!important;transform:none!important;
+ border-radius:999px!important;
+}
+#game .table-wrap>.table:before,#game .table-wrap>.table:after{border-radius:inherit!important}
+#game .table-wrap .center{
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ display:block!important;transform:none!important;padding:0!important;
+ overflow:visible!important;background:transparent!important;
+}
+#game .table-wrap .pot{
+ position:absolute!important;left:50%!important;top:7%!important;transform:translateX(-50%)!important;
+ height:24px!important;min-height:24px!important;margin:0!important;padding:0 10px!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ font-size:12px!important;white-space:nowrap!important;z-index:8!important;
+}
+#game .table-wrap .pot-chips{display:none!important}
+#game .table-wrap .board{
+ position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ display:flex!important;flex-flow:row nowrap!important;justify-content:center!important;align-items:center!important;
+ gap:clamp(5px,.7vw,8px)!important;width:max-content!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;z-index:9!important;
+}
+#game .table-wrap .board .card{
+ box-sizing:border-box!important;flex:0 0 58px!important;flex-shrink:0!important;
+ width:58px!important;min-width:58px!important;max-width:58px!important;
+ height:84px!important;min-height:84px!important;max-height:84px!important;
+ aspect-ratio:5/7!important;border-radius:5px!important;font-size:22px!important;
+}
+#game .table-wrap .status{
+ position:absolute!important;left:50%!important;top:65%!important;
+ transform:translateX(-50%)!important;width:max-content!important;max-width:94%;
+ margin:0!important;padding:0!important;color:#929297!important;font-size:11px!important;
+ line-height:1.2!important;white-space:nowrap!important;text-align:center!important;z-index:8!important;
+}
+/* All player counts share the same compact seat component; only the slot side changes. */
+#game .table-wrap #seats{position:absolute!important;inset:0!important;overflow:visible!important;z-index:12!important;pointer-events:none!important}
+#game .table-wrap #seats .seat[data-seat-side]{
+ box-sizing:border-box!important;position:absolute!important;
+ left:var(--slot-x)!important;top:var(--slot-y)!important;right:auto!important;bottom:auto!important;
+ transform:var(--slot-transform)!important;
+ display:grid!important;grid-template-rows:21px 21px!important;
+ grid-template-columns:42px minmax(0,1fr)!important;
+ column-gap:4px!important;row-gap:0!important;
+ width:170px!important;min-width:170px!important;max-width:170px!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ padding:0!important;margin:0!important;overflow:visible!important;
+ border:1px solid #45454a!important;border-radius:7px!important;
+ background:#262629!important;color:#fff!important;
+ box-shadow:0 3px 8px #0009,inset 0 1px #ffffff0b!important;
+ text-shadow:none!important;animation:none!important;pointer-events:auto!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"]{grid-template-columns:minmax(0,1fr) 42px!important}
+#game .table-wrap #seats .seat[data-seat-side] .playerline{display:contents!important}
+#game .table-wrap #seats .seat[data-seat-side] .avatar{
+ box-sizing:border-box!important;position:static!important;grid-row:1/3!important;grid-column:1!important;
+ width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+ max-width:42px!important;max-height:42px!important;flex:0 0 42px!important;
+ border:2px solid #8a8a90!important;border-radius:50%!important;overflow:hidden!important;
+ background:#292a2c!important;box-shadow:0 2px 6px #000b!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .avatar{grid-column:2!important}
+#game .table-wrap #seats .seat[data-seat-side] .seat-name{
+ box-sizing:border-box!important;position:static!important;grid-row:1!important;grid-column:2!important;
+ min-width:0!important;max-width:none!important;display:flex!important;align-items:center!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important;padding:0 8px!important;
+ border:0!important;background:transparent!important;color:#e5e5e8!important;
+ font-size:12px!important;line-height:1.1!important;white-space:nowrap!important;text-shadow:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .seat-name{grid-column:1!important}
+#game .table-wrap #seats .seat[data-seat-side] .stack{
+ box-sizing:border-box!important;position:static!important;grid-row:2!important;grid-column:2!important;
+ min-width:0!important;display:flex!important;align-items:center!important;margin:0!important;padding:0 8px!important;
+ color:#fff!important;font-size:15px!important;font-weight:800!important;line-height:1.1!important;
+ white-space:nowrap!important;text-shadow:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .stack{grid-column:1!important}
+#game .table-wrap #seats .seat[data-seat-side] .seat-meta{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side] .dealer{
+ position:absolute!important;top:-7px!important;right:-7px!important;left:auto!important;
+ width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;
+ display:grid!important;place-items:center!important;border:1px solid #aaa!important;border-radius:50%!important;
+ background:#e0e0e0!important;color:#111!important;font-size:11px!important;font-weight:900!important;
+ line-height:1!important;box-shadow:0 1px 4px #000b!important;z-index:25!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .dealer{left:-7px!important;right:auto!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards{
+ position:absolute!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:center!important;gap:4px!important;width:max-content!important;height:auto!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;z-index:14!important;flex-shrink:0!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .cards,
+#game .table-wrap #seats .seat[data-seat-side="top"] .cards{
+ left:calc(100% + 6px)!important;right:auto!important;top:50%!important;bottom:auto!important;
+ transform:translateY(-50%)!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="right"] .cards,
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards{
+ right:calc(100% + 6px)!important;left:auto!important;top:50%!important;bottom:auto!important;
+ transform:translateY(-50%)!important;
+}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card{
+ box-sizing:border-box!important;flex:0 0 40px!important;flex-shrink:0!important;
+ width:40px!important;height:58px!important;min-width:40px!important;min-height:58px!important;
+ max-width:40px!important;max-height:58px!important;border-radius:5px!important;
+ box-shadow:0 2px 6px rgba(0,0,0,.6)!important;font-size:17px!important;overflow:hidden!important;
+}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card-corner{gap:0!important;font-size:13px!important;line-height:1!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card-corner b{font-size:17px!important;font-weight:900!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card-corner i{font-size:16px!important;font-style:normal!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .simple-card-face{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side] .seat-clock{
+ position:absolute!important;top:-20px!important;left:3px!important;right:auto!important;
+ height:18px!important;min-width:max-content!important;padding:0 6px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #555!important;border-radius:9px!important;background:#292a2c!important;
+ color:#eee!important;font-size:10px!important;line-height:1!important;z-index:24!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="right"] .seat-clock,
+#game .table-wrap #seats .seat[data-seat-side="top"] .seat-clock{left:auto!important;right:3px!important}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{left:auto!important;right:3px!important}
+#game .table-wrap #seats .seat[data-seat-side] .seat-clock[hidden],
+#game .table-wrap #seats .seat[data-seat-side] .action-badge[hidden],
+#game .table-wrap #seats .seat[data-seat-side] .winner-badge[hidden]{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side] .chip-stack{
+ position:absolute!important;top:auto!important;bottom:-23px!important;left:4px!important;right:auto!important;
+ transform:none!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:max-content!important;min-width:0!important;min-height:19px!important;height:19px!important;
+ padding:0 7px!important;border:1px solid #4a7c59!important;border-radius:10px!important;
+ background:#202023!important;color:#eee!important;z-index:18!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="right"] .chip-stack,
+#game .table-wrap #seats .seat[data-seat-side="top"] .chip-stack{left:auto!important;right:4px!important}
+#game .table-wrap #seats .seat[data-seat-side] .chip-stack:empty{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side] .chip-stack .chip,
+#game .table-wrap #seats .seat[data-seat-side] .chip-stack .chip-column{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side] .bet-label{display:inline!important;color:#eee!important;font-size:10px!important}
+#game .table-wrap #seats .seat[data-seat-side] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side] .winner-badge{
+ position:absolute!important;top:auto!important;bottom:-23px!important;left:auto!important;right:4px!important;
+ width:max-content!important;max-width:130px!important;min-height:20px!important;padding:0 7px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:1px solid #555!important;border-radius:10px!important;background:#292a2c!important;color:#eee!important;
+ font-size:10px!important;font-weight:750!important;line-height:1!important;white-space:nowrap!important;
+ box-shadow:0 2px 5px #0009!important;z-index:23!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="left"] .winner-badge{left:4px!important;right:auto!important}
+#game .table-wrap #seats .seat[data-seat-side] .action-badge[hidden],
+#game .table-wrap #seats .seat[data-seat-side] .winner-badge[hidden]{display:none!important}
+#game .table-wrap #seats .seat[data-seat-side].turn{border-color:#777!important;box-shadow:0 0 0 2px #ffffff12,0 3px 8px #000b!important}
+#game .table-wrap #seats .seat[data-seat-side].turn .avatar{border-color:#bbb!important}
+#game .table-wrap #seats .seat[data-seat-side].winner-seat{border-color:#aaa!important}
+
+/* Full-height mobile and desktop viewport; action controls remain anchored below the table. */
+#game .club-bottom{position:relative;flex:0 0 auto;min-width:0;margin:0;padding:0}
+#game .raise-panel{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:50;max-width:none;margin:0}
+@media(max-width:600px){
+ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+ body:has(#game:not(.hidden)) main{
+  padding:max(4px,env(safe-area-inset-top)) 8px max(4px,env(safe-area-inset-bottom));gap:4px;
+ }
+ body:has(#game:not(.hidden)) .top{flex:0 0 24px;height:24px;min-height:24px;margin:0;padding:0 2px 4px;align-items:center;gap:6px}
+ body:has(#game:not(.hidden)) .brand{font-size:12px;letter-spacing:.16em}
+ body:has(#game:not(.hidden)) .tag{font-size:7px;letter-spacing:.06em}
+ #game.poker-screen:not(.hidden){gap:4px}
+ #game .club-roomline{flex:0 0 38px;height:38px;min-height:38px;padding:3px 7px;border-radius:9px}
+ #game .club-logo{font-size:10px;letter-spacing:.14em}
+ #game .club-head-right{gap:5px;min-width:0}
+ #game .room-code{font-size:11px;letter-spacing:.12em;padding:3px 5px}
+ #game .sound-jewel{width:30px;height:30px;min-width:30px;font-size:15px}
+ #game .room-tool{height:30px;min-width:30px;padding:0 6px;font-size:9px;border-radius:7px}
+ #game .fullscreen-tool{width:30px;min-width:30px;font-size:18px}
+ #game .exit-tool{font-size:8px;padding:0 6px}
+ #game .winter-room{overflow:visible}
+ #game .table-wrap{
+  width:min(94vw,calc((100dvh - 130px)*1.5));height:auto;min-height:0;max-height:58dvh;
+  aspect-ratio:1.5/1;flex:0 1 auto;
+ }
+ #game .table-wrap .pot{top:4%!important;height:22px!important;min-height:22px!important;font-size:10px!important}
+ #game .table-wrap .board{top:46%!important;gap:clamp(4px,1.1vw,8px)!important}
+ #game .table-wrap .board .card{
+  flex:0 0 clamp(34px,9vw,58px)!important;width:clamp(34px,9vw,58px)!important;
+  min-width:clamp(34px,9vw,58px)!important;max-width:clamp(34px,9vw,58px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  font-size:clamp(14px,4vw,22px)!important;
+ }
+ #game .table-wrap .board .card-corner{padding:3px!important}
+ #game .table-wrap .board .card-corner b{font-size:clamp(14px,4vw,22px)!important}
+ #game .table-wrap .board .card-corner i{font-size:clamp(12px,3.6vw,20px)!important}
+ #game .table-wrap .status{top:60%!important;font-size:9px!important}
+ #game .table-wrap #seats .seat[data-seat-side]{
+  width:clamp(96px,28vw,130px)!important;min-width:clamp(96px,28vw,130px)!important;
+  max-width:clamp(96px,28vw,130px)!important;height:38px!important;min-height:38px!important;max-height:38px!important;
+  grid-template-rows:18px 18px!important;grid-template-columns:clamp(30px,9vw,42px) minmax(0,1fr)!important;
+  column-gap:2px!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side="left"]{grid-template-columns:minmax(0,1fr) clamp(30px,9vw,42px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .avatar{
+  width:clamp(30px,9vw,42px)!important;height:clamp(30px,9vw,42px)!important;
+  min-width:clamp(30px,9vw,42px)!important;min-height:clamp(30px,9vw,42px)!important;
+  max-width:clamp(30px,9vw,42px)!important;max-height:clamp(30px,9vw,42px)!important;
+  flex:0 0 clamp(30px,9vw,42px)!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side] .seat-name{padding:0 4px!important;font-size:clamp(8px,2.8vw,12px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .stack{padding:0 4px!important;font-size:clamp(10px,3.3vw,15px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card{
+  flex:0 0 clamp(26px,7vw,40px)!important;width:clamp(26px,7vw,40px)!important;
+  min-width:clamp(26px,7vw,40px)!important;max-width:clamp(26px,7vw,40px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  font-size:clamp(11px,3.2vw,17px)!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card-corner{padding:2px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card-corner b{font-size:clamp(11px,3.2vw,17px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card-corner i{font-size:clamp(10px,3vw,16px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .seat-clock{top:-18px!important;font-size:9px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .action-badge,
+ #game .table-wrap #seats .seat[data-seat-side] .winner-badge{bottom:-21px!important;font-size:9px!important}
+ #game .club-bottom{flex:0 0 56px;height:56px;min-height:56px}
+ #game .game-controls{
+  display:flex;flex-flow:row nowrap;align-items:stretch;justify-content:center;
+  width:100%;height:54px;min-height:54px;margin:0;padding:4px;gap:5px;border-radius:10px;
+ }
+ #game .game-controls button{box-sizing:border-box;flex:1 1 0;min-width:0;min-height:44px;height:44px;padding:0 4px;font-size:10px;white-space:nowrap}
+ #game .game-controls .action-symbol{margin-right:3px;font-size:12px}
+ #game .club-bottom .host-actions{display:flex;flex-flow:row nowrap;gap:6px;width:100%;height:54px;margin:0;padding:4px;border-radius:10px}
+ #game .club-bottom .host-actions button{flex:1 1 0;min-width:0;min-height:44px;padding:0 5px;font-size:10px}
+ #game .raise-panel{bottom:calc(100% + 5px);padding:10px;border-radius:12px}
+ #game .raise-presets{gap:4px;margin:8px 0}
+ #game .raise-presets button{font-size:9px;padding:8px 3px}
+}
+@media(max-width:380px){
+ #game .table-wrap{width:min(94vw,calc((100dvh - 130px)*1.5));aspect-ratio:1.5/1}
+ #game .table-wrap .board{gap:4px!important}
+}
+
 </style>
 </head>
 <body>
@@ -2122,6 +2387,34 @@ function syncActionBadges(state,isNewHand,previousHand){
  const signature=actionBadgeSignature(hand,action);
  if(signature!==actionBadgeLastKey){actionBadgeLastKey=signature;showActionBadge(action.playerId,action)}
 }
+function calculateSeatSlots(totalPlayers){
+ const layouts={
+  2:[{side:"top",x:50,y:20}],
+  3:[{side:"left",x:2,y:28},{side:"right",x:98,y:28}],
+  4:[{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28}],
+  5:[{side:"left",x:2,y:76},{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28}],
+  6:[{side:"left",x:2,y:76},{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28},{side:"right",x:98,y:76}]
+ };
+ if(layouts[totalPlayers])return layouts[totalPlayers];
+ const bots=Math.max(0,totalPlayers-1);
+ return Array.from({length:bots},(_,i)=>{
+  const angle=Math.PI+(Math.PI*i/Math.max(1,bots-1));
+  const x=50+45*Math.cos(angle),y=48+36*Math.sin(angle);
+  return {side:x<35?"left":x>65?"right":"top",x,y};
+ });
+}
+function applySeatSlots(ordered,playerId){
+ const slots=calculateSeatSlots(ordered.length);
+ let botIndex=0;
+ ordered.forEach(node=>{
+  const isLocal=String(node.dataset.playerId)===String(playerId);
+  const slot=isLocal?{side:"bottom",x:50,y:90}:slots[botIndex++];
+  const transforms={left:"translateY(-50%)",right:"translate(-100%,-50%)",top:"translate(-50%,-50%)",bottom:"translate(-50%,-50%)"};
+  node.dataset.seatSide=slot.side;
+  node.style.setProperty("--slot-x",slot.x+"%");
+  node.style.setProperty("--slot-y",slot.y+"%");
+  node.style.setProperty("--slot-transform",transforms[slot.side]||"translate(-50%,-50%)");
+}
 function render(state){
  if(typeof state.isHost==="boolean")isHost=state.isHost;
  $("hostActions").classList.toggle("hidden",!isHost||Boolean(state.hand&&state.hand.status==="playing"));
@@ -2139,15 +2432,7 @@ function render(state){
  }
  // Reorder existing seat nodes without destroying them; player cards stay mounted.
  ordered.sort((a,b)=>Number(a.dataset.playerId===myId)-Number(b.dataset.playerId===myId));
-  const own=ordered.findIndex(node=>String(node.dataset.playerId)===String(myId));
- const anchor=own>=0?own:0;
- ordered.forEach((node,index)=>{
-  const relative=(index-anchor+ordered.length)%ordered.length;
-  const angle=(90+relative*360/Math.max(1,ordered.length))*Math.PI/180;
-  node.style.setProperty("--seat-x",(50+38*Math.cos(angle)).toFixed(2)+"%");
-  const seatRadiusY=window.matchMedia("(max-width:700px)").matches?20:22;
-  node.style.setProperty("--seat-y",(50+seatRadiusY*Math.sin(angle)).toFixed(2)+"%");
- });
+  applySeatSlots(ordered,myId);
  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
  syncActionBadges(state,isNewHand,previousHand);
