@@ -777,6 +777,71 @@ body{background:#0c0c0d!important}
  .table-wrap .board .card{width:30px!important;height:42px!important}
 }
 
+
+/* STEP 1 — fit the racetrack table; rail, felt and suit watermark only. */
+html,body{background:#0c0c0d!important;background-image:none!important}
+body{background-color:#0c0c0d!important}
+.table-wrap{
+ height:420px!important;
+ min-height:420px!important;
+ max-height: min(58vh, 480px)!important;
+ overflow:visible!important;
+}
+.table-wrap>.table{
+ left:4%!important;right:auto!important;
+ top:50%!important;bottom:auto!important;
+ width:92%!important;height:auto!important;
+ aspect-ratio:1.72 / 1!important;
+ max-height:calc(100% - 32px)!important;
+ transform:translateY(-50%)!important;
+ box-sizing:border-box!important;
+ overflow:hidden!important;
+ border:11px solid #202022!important;
+ border-radius:999px!important;
+ background:radial-gradient(ellipse at 50% 42%,#151617 0%,#121314 62%,#101112 100%)!important;
+ box-shadow:
+  inset 0 1px 0 rgba(255,255,255,.10),
+  inset 0 -3px 7px rgba(0,0,0,.8),
+  inset 0 0 0 1px #08090a,
+  inset 0 8px 20px rgba(0,0,0,.9),
+  0 5px 9px rgba(0,0,0,.55),
+  0 14px 28px rgba(0,0,0,.85)!important;
+}
+.table-wrap>.table:before{
+ content:""!important;position:absolute!important;inset:0!important;
+ border:1px solid #343638!important;border-radius:999px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -1px 1px rgba(0,0,0,.7)!important;
+ background:none!important;pointer-events:none!important;z-index:1!important;
+}
+.table-wrap>.table:after{
+ content:"♠　　 ♦　　 ♣　　 ♥"!important;
+ position:absolute!important;inset:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:0!important;border-radius:inherit!important;
+ background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.018),transparent 66%)!important;
+ color:#27292b!important;opacity:.15!important;
+ font-family:Georgia,serif!important;
+ font-size:clamp(23px,5vw,43px)!important;
+ letter-spacing:.08em!important;text-shadow:none!important;
+ pointer-events:none!important;z-index:0!important;
+}
+.table-wrap .center{z-index:2!important}
+@media(max-width:700px){
+ .table-wrap{
+  height:390px!important;min-height:390px!important;
+  max-height:54vh!important;
+ }
+ .table-wrap>.table{
+  left:3.5%!important;width:93%!important;
+  max-height:calc(100% - 28px)!important;
+  border-width:10px!important;
+ }
+}
+@media(max-width:390px){
+ .table-wrap{height:360px!important;min-height:360px!important}
+ .table-wrap>.table{left:3%!important;width:94%!important;border-width:9px!important}
+}
+
 </style>
 </head>
 <body>
