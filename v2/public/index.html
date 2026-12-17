@@ -1015,6 +1015,21 @@ body{background-color:#0c0c0d!important}
  .table-wrap .seat .cards .card{width:17px!important;height:24px!important}
 }
 
+
+/* Fine separation: bet chip, dealer, clock and action toast each get a distinct lane. */
+.table-wrap .seat .chip-stack{
+ top:-14px!important;left:4px!important;right:auto!important;
+ transform:none!important;
+}
+.table-wrap .seat:nth-child(2) .chip-stack{left:auto!important;right:4px!important}
+.table-wrap .seat:nth-child(3) .chip-stack{left:4px!important;right:auto!important;top:-14px!important}
+.table-wrap .seat .dealer{top:-8px!important;left:-7px!important;right:auto!important}
+.table-wrap .seat:nth-child(2) .dealer{left:auto!important;right:-7px!important}
+.table-wrap .seat:nth-child(3) .dealer{top:-8px!important;right:4px!important;left:auto!important}
+.table-wrap .seat .seat-clock{top:-23px!important;right:2px!important}
+.table-wrap .seat:nth-child(3) .seat-clock{left:2px!important;right:auto!important}
+.table-wrap .seat .action-badge{bottom:-40px!important}
+
 </style>
 </head>
 <body>
