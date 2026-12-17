@@ -4229,133 +4229,194 @@ setInterval(updateTurnClock,200);
 const $ = (id) => document.getElementById(id);
 function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
 function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
-// Procedural live-poker audio engine. One-shot nodes disconnect after playback.
+// SoundManager: Kenney CC0 audio with Web Audio fallback and bounded polyphony.
 let audioMaster=null;
 function unlockAudio(){
  try{
-  if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=soundEnabled?.72:0;audioMaster.connect(audioCtx.destination)}
+  if(!audioCtx){
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(!AC)return;
+   audioCtx=new AC();
+   audioMaster=audioCtx.createGain();
+   audioMaster.gain.value=soundEnabled?.72:0;
+   audioMaster.connect(audioCtx.destination);
+  }
   if(audioCtx.state==="suspended")audioCtx.resume().catch(()=>{});
  }catch(e){console.warn("Audio unavailable",e)}
 }
-function audioReady(){if(!soundEnabled)return false;unlockAudio();return !!audioCtx&&audioCtx.state!=="closed"}
-function envGain(g,t,peak,attack,decay){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+Math.max(.002,attack));g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay)}
-function noiseBuffer(duration){const n=Math.max(1,Math.floor(audioCtx.sampleRate*duration)),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);return b}
+function audioReady(){
+ if(!soundEnabled)return false;
+ unlockAudio();
+ return !!audioCtx&&audioCtx.state!=="closed";
+}
+function envGain(g,t,peak,attack,decay){
+ g.gain.cancelScheduledValues(t);
+ g.gain.setValueAtTime(.0001,t);
+ g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+Math.max(.002,attack));
+ g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay);
+}
+function noiseBuffer(duration){
+ const n=Math.max(1,Math.floor(audioCtx.sampleRate*duration));
+ const b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ return b;
+}
 function noise(duration,volume,filterType,frequency,when=0,pan=0){
- if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),panner=ctx.createStereoPanner();
- src.buffer=noiseBuffer(duration);filter.type=filterType;filter.frequency.setValueAtTime(frequency,t);filter.Q.value=filterType==="bandpass"?1.1:.65;panner.pan.value=Math.max(-.8,Math.min(.8,pan));envGain(gain,t,volume,.003,Math.max(.01,duration-.003));
- src.connect(filter);filter.connect(gain);gain.connect(panner);panner.connect(audioMaster);src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();panner.disconnect()};src.start(t);src.stop(t+duration+.012)
+ if(!audioReady())return;
+ const ctx=audioCtx,t=ctx.currentTime+when,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),panner=ctx.createStereoPanner();
+ src.buffer=noiseBuffer(duration);filter.type=filterType;filter.frequency.setValueAtTime(frequency,t);filter.Q.value=filterType==="bandpass"?1.1:.65;
+ panner.pan.value=Math.max(-.8,Math.min(.8,pan));envGain(gain,t,volume,.003,Math.max(.01,duration-.003));
+ src.connect(filter);filter.connect(gain);gain.connect(panner);panner.connect(audioMaster);
+ src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();panner.disconnect()};
+ src.start(t);src.stop(t+duration+.012);
 }
 function tone(freq,duration,volume,type="sine",when=0,pan=0){
- if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();o.type=type;o.frequency.setValueAtTime(freq,t);p.pan.value=pan;envGain(g,t,volume,.003,duration-.003);o.connect(g);g.connect(p);p.connect(audioMaster);o.onended=()=>{o.disconnect();g.disconnect();p.disconnect()};o.start(t);o.stop(t+duration+.015)
+ if(!audioReady())return;
+ const ctx=audioCtx,t=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();
+ o.type=type;o.frequency.setValueAtTime(freq,t);p.pan.value=pan;envGain(g,t,volume,.003,duration-.003);
+ o.connect(g);g.connect(p);p.connect(audioMaster);
+ o.onended=()=>{o.disconnect();g.disconnect();p.disconnect()};
+ o.start(t);o.stop(t+duration+.015);
 }
 function softThud(when=0,weight=1){noise(.055,.055*weight,"lowpass",360,when);tone(158,.075,.035*weight,"sine",when+.002)}
 function chipClacks(count,when=0,weight=1,spread=.55){
- for(let i=0;i<Math.max(1,Math.min(10,count));i++){const dt=when+i*(.019+Math.random()*.016),pan=(Math.random()-.5)*spread,scale=weight*(1-i/count*.28);noise(.032,.095*scale,"bandpass",1550+Math.random()*1750,dt,pan);noise(.018,.035*scale,"highpass",3900+Math.random()*700,dt+.003,pan);tone(135+Math.random()*65,.042,.026*scale,"triangle",dt+.001,pan)}
+ for(let i=0;i<Math.max(1,Math.min(10,count));i++){
+  const dt=when+i*(.019+Math.random()*.016),pan=(Math.random()-.5)*spread,scale=weight*(1-i/count*.28);
+  noise(.032,.095*scale,"bandpass",1550+Math.random()*1750,dt,pan);
+  noise(.018,.035*scale,"highpass",3900+Math.random()*700,dt+.003,pan);
+  tone(135+Math.random()*65,.042,.026*scale,"triangle",dt+.001,pan);
+ }
 }
-// Kenney Casino Audio (CC0): preload once after the user's sound-toggle gesture.
-const pokerAudioFiles=["cardSlide1.ogg","cardPlace1.ogg","cardShuffle.ogg","chipLay1.ogg","chipsCollide1.ogg"];
+const pokerSoundMap={
+ deal:{file:"cardSlide1.ogg",volume:.48},
+ shuffle:{file:"cardShuffle.ogg",volume:.55},
+ chips:{file:"chipLay1.ogg",volume:.58},
+ raise:{file:"chipsCollide1.ogg",volume:.64},
+ check:{file:"cardPlace1.ogg",volume:.42},
+ fold:{file:"cardSlide1.ogg",volume:.46},
+ win:{file:"chipsCollide1.ogg",volume:.68},
+ timer:{file:"cardPlace1.ogg",volume:.16},
+ ui:{file:"cardPlace1.ogg",volume:.2}
+};
+const pokerAudioFiles=[...new Set(Object.values(pokerSoundMap).map(x=>x.file))];
 const pokerAudioCache=new Map();
-let pokerSfxQueue=[];
-let pokerSfxCurrent=null;
+const pokerAudioActive=new Set();
+const pokerSoundLastAt=new Map();
+const pokerSoundPolyphony=6;
 function preloadPokerAudio(){
+ if(typeof Audio==="undefined")return;
  pokerAudioFiles.forEach(file=>{
   if(pokerAudioCache.has(file))return;
-  const audio=new Audio("/audio/"+file);
-  audio.preload="auto";
-  audio.volume=.55;
-  pokerAudioCache.set(file,audio);
-  audio.load();
+  const pool=[];
+  for(let i=0;i<3;i++){
+   const audio=new Audio("/audio/"+file);
+   audio.preload="auto";audio.volume=.55;audio.load();pool.push(audio);
+  }
+  pokerAudioCache.set(file,pool);
  });
 }
-function playPokerSfx(file,volume=.5){
- if(!soundEnabled)return;
- if(!pokerAudioCache.has(file)){
-  const audio=new Audio("/audio/"+file);audio.preload="auto";audio.load();pokerAudioCache.set(file,audio);
- }
- if(pokerSfxQueue.length>=12)pokerSfxQueue.shift();
- pokerSfxQueue.push({file,volume:Math.max(0,Math.min(1,volume))});
- pumpPokerSfx();
-}
-function fallbackPokerSfx(file){
+function fallbackPokerSfx(eventName){
  if(!audioReady())return;
- if(file==="cardSlide1.ogg"){noise(.085,.075,"bandpass",1650);tone(520,.045,.018,"sine",.018)}
- else if(file==="cardShuffle.ogg"){noise(.19,.055,"bandpass",1250);noise(.13,.035,"lowpass",2300,.09)}
- else if(file==="cardPlace1.ogg")softThud(0,.85);
- else if(file==="chipLay1.ogg")chipClacks(2,0,.72,.28);
- else if(file==="chipsCollide1.ogg")chipClacks(4,0,.9,.62);
+ switch(eventName){
+  case "deal":
+   noise(.105,.075,"bandpass",1550);noise(.045,.035,"lowpass",2600,.035);tone(480,.045,.016,"sine",.025);break;
+  case "shuffle":
+   noise(.22,.055,"bandpass",1150);noise(.17,.038,"lowpass",2450,.11);noise(.12,.025,"bandpass",1850,.23);break;
+  case "chips":
+   chipClacks(3,0,.72,.3);break;
+  case "raise":
+   chipClacks(5,0,.82,.62);break;
+  case "check":
+   softThud(0,.78);break;
+  case "fold":{
+   const ctx=audioCtx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="triangle";o.frequency.setValueAtTime(235,t);o.frequency.exponentialRampToValueAtTime(118,t+.19);
+   envGain(g,t,.045,.008,.19);o.connect(g);g.connect(audioMaster);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+.21);
+   noise(.07,.018,"lowpass",650,.015);break;
+  }
+  case "win":
+   tone(523.25,.17,.052,"sine",0);tone(659.25,.19,.05,"sine",.09);tone(783.99,.27,.055,"sine",.18);tone(1046.5,.32,.035,"sine",.29);break;
+  case "timer":
+   tone(1850,.028,.018,"square",0);break;
+  default:
+   softThud(0,.45);
+ }
 }
-function pumpPokerSfx(){
- if(pokerSfxCurrent||!pokerSfxQueue.length||!soundEnabled)return;
- const item=pokerSfxQueue.shift();
- const audio=pokerAudioCache.get(item.file);
- if(!audio){fallbackPokerSfx(item.file);pumpPokerSfx();return}
- let finished=false;
- pokerSfxCurrent=audio;
- audio.pause();
- try{audio.currentTime=0}catch{}
- audio.volume=item.volume;
+function playPokerSfx(eventName,volume){
+ if(!soundEnabled)return;
+ const key=pokerSoundMap[eventName]?eventName:"ui";
+ const now=performance.now(),last=pokerSoundLastAt.get(key)||0;
+ if(now-last<45)return;
+ pokerSoundLastAt.set(key,now);
+ const spec=pokerSoundMap[key],gain=volume==null?spec.volume:Math.max(0,Math.min(.8,volume));
+ unlockAudio();
+ const pool=pokerAudioCache.get(spec.file);
+ if(!pool||pokerAudioActive.size>=pokerSoundPolyphony){fallbackPokerSfx(key);return}
+ const audio=pool.find(a=>a.paused||a.ended);
+ if(!audio){fallbackPokerSfx(key);return}
+ let settled=false;
  const finish=(useFallback=false)=>{
-  if(finished)return;finished=true;
-  audio.removeEventListener("ended",onEnded);
+  if(settled)return;settled=true;
   audio.removeEventListener("error",onError);
-  if(pokerSfxCurrent===audio)pokerSfxCurrent=null;
-  if(useFallback)fallbackPokerSfx(item.file);
-  pumpPokerSfx();
+  audio.removeEventListener("ended",onEnded);
+  pokerAudioActive.delete(audio);
+  if(useFallback)fallbackPokerSfx(key);
  };
- const onEnded=()=>finish(false);
- const onError=()=>finish(true);
- audio.addEventListener("ended",onEnded,{once:true});
+ const onError=()=>finish(true),onEnded=()=>finish(false);
  audio.addEventListener("error",onError,{once:true});
+ audio.addEventListener("ended",onEnded,{once:true});
  try{
+  audio.pause();audio.currentTime=0;audio.volume=gain;pokerAudioActive.add(audio);
   const result=audio.play();
   if(result&&typeof result.catch==="function")result.catch(()=>finish(true));
  }catch(e){finish(true)}
 }
 function stopPokerSfx(){
- pokerSfxQueue.length=0;
- if(pokerSfxCurrent){
-  pokerSfxCurrent.pause();try{pokerSfxCurrent.currentTime=0}catch{}
-  pokerSfxCurrent=null;
- }
+ pokerAudioActive.forEach(audio=>{audio.pause();try{audio.currentTime=0}catch{}});
+ pokerAudioActive.clear();
 }
-function dealCard(){playPokerSfx("cardSlide1.ogg",.48)}
-function shuffleSound(){playPokerSfx("cardShuffle.ogg",.55)}
-function chipBet(){playPokerSfx("chipLay1.ogg",.58)}
-function checkSound(){playPokerSfx("cardPlace1.ogg",.42)}
-function callSound(){playPokerSfx("chipLay1.ogg",.55)}
-function raiseSound(){playPokerSfx("chipsCollide1.ogg",.68)}
-function allInSound(){playPokerSfx("chipsCollide1.ogg",.78)}
-function foldSound(){playPokerSfx("cardSlide1.ogg",.46)}
-function winPotSound(){playPokerSfx("chipsCollide1.ogg",.72)}
-function timerTick(seconds){playPokerSfx("cardPlace1.ogg",seconds===1?.24:.14)}
-function uiClickSound(){playPokerSfx("cardPlace1.ogg",.2)}
+function dealCard(){playPokerSfx("deal")}
+function shuffleSound(){playPokerSfx("shuffle")}
+function chipBet(){playPokerSfx("chips")}
+function checkSound(){playPokerSfx("check")}
+function callSound(){playPokerSfx("chips")}
+function raiseSound(){playPokerSfx("raise")}
+function allInSound(){playPokerSfx("raise",.76)}
+function foldSound(){playPokerSfx("fold")}
+function winPotSound(){playPokerSfx("win")}
+function timerTick(seconds){playPokerSfx("timer",seconds<=2?.22:.15)}
+function uiClickSound(){playPokerSfx("ui",.18)}
 function syncTableSounds(state){
- const hand=state.hand,prev=previousSoundState;
+ const hand=state&&state.hand,prev=previousSoundState;
  if(hand){
-  if(!prev||!prev.hand||hand.number!==prev.hand.number){
-   shuffleSound();setTimeout(dealCard,650);
-  }else if(prev.hand){
+  const newHand=!prev||!prev.hand||String(hand.number)!==String(prev.hand.number);
+  if(newHand){
+   shuffleSound();
+   setTimeout(dealCard,220);
+  }else{
    const oldBoard=prev.hand.board||[],newBoard=hand.board||[];
-   const added=newBoard.length-oldBoard.length;
-   if(added>0){
-    const count=Math.min(5,added);
-    for(let i=0;i<count;i++)setTimeout(dealCard,120+i*85);
+   const added=Math.max(0,newBoard.length-oldBoard.length);
+   for(let i=0;i<Math.min(5,added);i++)setTimeout(dealCard,100+i*105);
+   const action=hand.lastAction;
+   const actionSignature=action?JSON.stringify(action):"";
+   if(action&&actionSignature!==prev.hand.lastActionSignature){
+    const name=String(action.action??action.type??action.name??action.kind??"").toLowerCase().replace(/[\s-]+/g,"_");
+    if(["bet","small_blind","big_blind","blind","post_blind","ante"].includes(name))chipBet();
+    else if(name==="call")callSound();
+    else if(name==="raise")raiseSound();
+    else if(name==="all_in"||name==="allin")allInSound();
+    else if(name==="check")checkSound();
+    else if(["fold","pass","muck"].includes(name))foldSound();
    }
-   const a=hand.lastAction,b=prev.hand.lastAction;
-   const action=String(a&&(a.action??a.type??a.name)||"").toLowerCase().replace(/[ -]/g,"_");
-   const previousAction=String(b&&(b.action??b.type??b.name)||"").toLowerCase().replace(/[ -]/g,"_");
-   if(a&&(!b||a.playerId!==b.playerId||action!==previousAction||a.amount!==b.amount)){
-    if(action==="bet"||action==="small_blind"||action==="big_blind")chipBet();
-    else if(action==="call")callSound();
-    else if(action==="raise")raiseSound();
-    else if(action==="all_in"||action==="allin")allInSound();
-    else if(action==="check")checkSound();
-    else if(action==="fold"||action==="pass"||action==="muck")foldSound();
-   }
-   if(hand.status==="complete"&&prev.hand.status!=="complete")winPotSound();
+   const status=String(hand.status||"").toLowerCase();
+   const oldStatus=String(prev.hand.status||"").toLowerCase();
+   if(["complete","completed","finished","ended"].includes(status)&&!["complete","completed","finished","ended"].includes(oldStatus))winPotSound();
   }
  }
- previousSoundState={hand:hand?{number:hand.number,status:hand.status,board:[...(hand.board||[])],lastAction:hand.lastAction?{...hand.lastAction}:null,currentPlayerId:hand.currentPlayerId}:null};
+ previousSoundState={hand:hand?{
+  number:hand.number,status:hand.status,board:[...(hand.board||[])],
+  lastActionSignature:hand.lastAction?JSON.stringify(hand.lastAction):""
+ }:null};
 }
 function suitSvgMarkup(suit,className){
  const paths={
@@ -4652,12 +4713,15 @@ $("fullscreenToggle").onclick=async()=>{
  syncFullscreenButton();
 };
 document.addEventListener("fullscreenchange",syncFullscreenButton);
-document.addEventListener("pointerdown",()=>{unlockAudio();preloadPokerAudio()},{once:true,capture:true});
-document.addEventListener("keydown",()=>{unlockAudio();preloadPokerAudio()},{once:true,capture:true});
+const unlockPokerSound=()=>{unlockAudio();preloadPokerAudio()};
+document.addEventListener("pointerdown",unlockPokerSound,{once:true,capture:true});
+document.addEventListener("click",unlockPokerSound,{once:true,capture:true});
+document.addEventListener("keydown",unlockPokerSound,{once:true,capture:true});
 $("soundToggle").setAttribute("aria-pressed","true");$("soundToggle").title="Выключить звук";
 $("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;if(!soundEnabled)stopPokerSfx();else{preloadPokerAudio();unlockAudio()}if(audioMaster&&audioCtx)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
 // Tactile click for interface controls; poker action sounds are driven by server state.
-document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle")uiClickSound()},true);
+const pokerActionButtonIds=new Set(["fold","checkCall","raiseToggle","raise","allin"]);
+document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle"&&!pokerActionButtonIds.has(btn.id))uiClickSound()},true);
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
 $("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
 </script>
