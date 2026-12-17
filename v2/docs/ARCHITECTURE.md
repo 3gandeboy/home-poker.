@@ -58,9 +58,11 @@ Treat these names and payloads as compatibility contracts. Update client, server
 - Card shuffling uses Node's cryptographic random integer source.
 - Best-hand evaluation considers all five-card combinations from five to seven cards.
 - The engine models player seats, stacks, street/hand contributions, all-in/folded state, action history, and side-pot layers.
-- Reconnect support attempts to restore a disconnected seat.
-- The browser includes a private-club UI, player action controls, card/stack rendering, sound effects, timers, bots, and localStorage session hints.
-- Node's built-in test runner is already configured.
+- Reconnect uses a server-generated 256-bit bearer token per seat. The token is stored in browser localStorage and rotated after a successful resume; nicknames are display names, not reconnect credentials.
+- Abandoned rooms are removed 30 minutes after the last connected human disconnects.
+- Bot and turn callbacks are scoped to the exact hand object so stale callbacks cannot act on a later hand.
+- The browser includes a private-club UI, player action controls, card/stack rendering, sound effects, timers, bots, and localStorage session restoration.
+- Node's built-in test runner covers the engine and Socket.IO integration; GitHub Actions runs tests and syntax checks on pull requests.
 
 ## Known risks and gaps to verify
 These are audit findings or open verification items, not claims that every scenario is currently broken.
