@@ -58,6 +58,8 @@ Treat these names and payloads as compatibility contracts. Update client, server
 - Card shuffling uses Node's cryptographic random integer source.
 - Best-hand evaluation considers all five-card combinations from five to seven cards.
 - The engine models player seats, stacks, street/hand contributions, all-in/folded state, action history, and side-pot layers.
+- A disconnected player who is already all-in remains eligible at showdown; disconnected players who can still act are folded.
+- Short all-in raises do not reopen action for players who have already acted; a full raise resets the acted set.
 - Reconnect uses a server-generated 256-bit bearer token per seat. The token is stored in browser localStorage and rotated after a successful resume; nicknames are display names, not reconnect credentials.
 - Abandoned rooms are removed 30 minutes after the last connected human disconnects.
 - Bot and turn callbacks are scoped to the exact hand object so stale callbacks cannot act on a later hand.
