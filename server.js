@@ -132,6 +132,7 @@ function snapshot(room, viewerId) {
       turnDeadline: hand.turnDeadline || null,
       turnTimeLimit: TURN_TIME_MS,
       winners: hand.winners,
+      lastAction: hand.lastAction || null,
 
       players: hand.players.map(p => ({
         id: p.id,
@@ -173,6 +174,7 @@ function scheduleTurn(room) {
     hand.turnTimer = null;
     if (player && !player.folded && !player.allIn) {
       player.folded = true;
+      hand.lastAction = { id: ++hand.actionSeq, playerId: player.id, action: 'fold', amount: 0 };
       hand.acted.add(player.id);
       advance(room);
       publish(room);
@@ -365,7 +367,9 @@ function startHand(room) {
     dealerId: dealer.id,
     turnId: firstToAct?.id || null,
     acted: new Set(),
-    winners: []
+    winners: [],
+    actionSeq: 0,
+    lastAction: null
   };
 
   if (!firstToAct) advance(room);
@@ -468,6 +472,7 @@ io.on('connection', socket => {
 
     const need = Math.max(0, hand.currentBet - player.bet);
     const action = data.action;
+    const betBeforeAction = player.bet;
 
     if (action === 'fold') {
       player.folded = true;
@@ -499,6 +504,15 @@ io.on('connection', socket => {
       return reply(cb, { error: 'Неизвестное действие.' });
     }
 
+    const paidAmount = Math.max(0, player.bet - betBeforeAction);
+    const actionName = player.allIn ? 'all-in' : action;
+    hand.lastAction = {
+      id: ++hand.actionSeq,
+      playerId: player.id,
+      action: actionName,
+      amount: paidAmount,
+      allIn: player.allIn
+    };
     hand.acted.add(socket.id);
     advance(room);
     publish(room);
@@ -517,6 +531,7 @@ io.on('connection', socket => {
 
       if (handPlayer && !handPlayer.folded) {
         handPlayer.folded = true;
+        room.hand.lastAction = { id: ++room.hand.actionSeq, playerId: handPlayer.id, action: 'fold', amount: 0 };
         room.hand.acted.add(socket.id);
         advance(room);
       }
