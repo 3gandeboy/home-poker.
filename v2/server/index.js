@@ -8,20 +8,50 @@ const { createTable, addPlayer, startHand, act, disconnectPlayer, publicTableSta
 const PORT = Number(process.env.PORT) || 3000;
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
-  if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
-    res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    return res.end(fs.readFileSync(path.join(__dirname, "../public/index.html")));
-  }
-  if (req.url === "/health") {
-    res.writeHead(200, { "content-type": "application/json; charset=utf-8" });
+  if (req.method === "GET" && pathname === "/health") {
+    res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
     return res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
+  }
+  if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
+    res.writeHead(200, {
+      "content-type": "text/html; charset=utf-8",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+      "x-frame-options": "DENY",
+      "cache-control": "no-store"
+    });
+    return res.end(fs.readFileSync(path.join(__dirname, "../public/index.html")));
   }
   res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
   res.end("Not found");
 });
 
-const io = new Server(server, { cors: { origin: true } });
+const io = new Server(server, { cors: { origin: false }, maxHttpBufferSize: 1e5 });
 const rooms = new Map();
+const ROOM_IDLE_TTL_MS = 30 * 60 * 1000;
+
+function clearRoomExpiry(room) {
+  if (room.expiryTimer) clearTimeout(room.expiryTimer);
+  room.expiryTimer = null;
+}
+
+function scheduleRoomExpiry(room) {
+  clearRoomExpiry(room);
+  const hasConnectedHuman = room.table.players.some((player) => !player.isBot && player.connected);
+  if (hasConnectedHuman) return;
+
+  room.expiryTimer = setTimeout(() => {
+    const current = rooms.get(room.code);
+    if (current !== room) return;
+    const stillHasHuman = room.table.players.some((player) => !player.isBot && player.connected);
+    if (stillHasHuman) return;
+    for (const key of ["turnTimer", "botTimer", "nextHandTimer"]) {
+      if (room[key]) clearTimeout(room[key]);
+      room[key] = null;
+    }
+    rooms.delete(room.code);
+  }, ROOM_IDLE_TTL_MS);
+}
 
 function makeRoomCode() {
   let code;
@@ -44,12 +74,13 @@ function scheduleTurnTimeout(room) {
   if (room.turnTimer) { clearTimeout(room.turnTimer); room.turnTimer = null; }
   const hand = room.table.hand;
   if (!hand || hand.status !== "playing" || !hand.currentPlayerId || !hand.turnDeadlineAt) return;
+  const expectedHand = hand;
   const expectedPlayerId = hand.currentPlayerId;
   const expectedDeadline = hand.turnDeadlineAt;
   room.turnTimer = setTimeout(() => {
     room.turnTimer = null;
     const current = room.table.hand;
-    if (!current || current.status !== "playing" || current.currentPlayerId !== expectedPlayerId || current.turnDeadlineAt !== expectedDeadline) return;
+    if (current !== expectedHand || current.status !== "playing" || current.currentPlayerId !== expectedPlayerId || current.turnDeadlineAt !== expectedDeadline) return;
     try {
       const player = room.table.players.find(p => p.id === expectedPlayerId);
       if (!player) return;
@@ -81,14 +112,18 @@ function scheduleNextHand(room) {
 }
 
 function runBotTurn(room) {
+  if (room.botTimer) {
+    clearTimeout(room.botTimer);
+    room.botTimer = null;
+  }
   const hand = room.table.hand;
   if (!hand || hand.status !== "playing") return;
   const bot = room.table.players.find((p) => p.id === hand.currentPlayerId && p.isBot);
   if (!bot) return;
-  if (room.botTimer) clearTimeout(room.botTimer);
+  const expectedHand = hand;
   room.botTimer = setTimeout(() => {
     const currentHand = room.table.hand;
-    if (!currentHand || currentHand.status !== "playing" || currentHand.currentPlayerId !== bot.id) return;
+    if (currentHand !== expectedHand || currentHand.status !== "playing" || currentHand.currentPlayerId !== bot.id) return;
     try {
       const toCall = Math.max(0, currentHand.currentBet - bot.streetContribution);
       const cards = bot.holeCards || [];
@@ -135,21 +170,26 @@ io.on("connection", (socket) => {
     try {
       if (socket.data.roomCode) throw new Error("You are already seated at a table");
       const code = makeRoomCode();
-      const table = createTable({
-        id: code,
-        name: typeof payload.tableName === "string" ? payload.tableName.slice(0, 40) : "Private table",
-        smallBlind: Number.isSafeInteger(payload.smallBlind) ? payload.smallBlind : 10,
-        bigBlind: Number.isSafeInteger(payload.bigBlind) ? payload.bigBlind : 20,
-        maxPlayers: Number.isInteger(payload.maxPlayers) ? payload.maxPlayers : 9
-      });
       const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
       if (!name) throw new Error("Enter your nickname");
-      addPlayer(table, { id: socket.id, name, stack: 1000 });
-      const room = { code, hostId: socket.id, table };
+      if (name.length > 24) throw new Error("Nickname must be 24 characters or fewer");
+      const smallBlind = payload.smallBlind === undefined ? 10 : payload.smallBlind;
+      const bigBlind = payload.bigBlind === undefined ? 20 : payload.bigBlind;
+      const maxPlayers = payload.maxPlayers === undefined ? 9 : payload.maxPlayers;
+      const table = createTable({
+        id: code,
+        name: typeof payload.tableName === "string" ? payload.tableName.trim().slice(0, 40) : "Private table",
+        smallBlind,
+        bigBlind,
+        maxPlayers
+      });
+      const player = addPlayer(table, { id: socket.id, name, stack: 1000 });
+      player.resumeToken = crypto.randomBytes(32).toString("hex");
+      const room = { code, hostId: socket.id, table, turnTimer: null, botTimer: null, nextHandTimer: null, expiryTimer: null };
       rooms.set(code, room);
       socket.data.roomCode = code;
       socket.join(code);
-      socket.emit("roomCreated", { code });
+      socket.emit("roomCreated", { code, resumeToken: player.resumeToken });
       sendState(room);
     } catch (error) {
       sendError(socket, error.message);
@@ -161,12 +201,15 @@ io.on("connection", (socket) => {
       const code = typeof payload.code === "string" ? payload.code.trim().toUpperCase() : "";
       const room = rooms.get(code);
       if (!room) throw new Error("Стол больше не существует. Создай новый стол или войди по коду.");
-      const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
-      const player = room.table.players.find(p => !p.connected && p.name === name);
-      if (!player) throw new Error("Не удалось восстановить место. Возможно, игрок уже подключён.");
+      const token = typeof payload.resumeToken === "string" ? payload.resumeToken : "";
+      if (!/^[a-f0-9]{64}$/.test(token)) throw new Error("Сессия устарела. Войди за стол по коду приглашения.");
+      const player = room.table.players.find((candidate) => !candidate.connected && candidate.resumeToken === token);
+      if (!player) throw new Error("Не удалось восстановить место. Возможно, оно уже занято или сессия истекла.");
       const oldId = player.id;
       player.id = socket.id;
       player.connected = true;
+      player.resumeToken = crypto.randomBytes(32).toString("hex");
+      clearRoomExpiry(room);
       if (room.hostId === oldId || !room.hostId) room.hostId = socket.id;
       if (room.table.hand) {
         const hand = room.table.hand;
@@ -177,7 +220,7 @@ io.on("connection", (socket) => {
       }
       socket.data.roomCode = code;
       socket.join(code);
-      socket.emit("roomResumed", { code, isHost: room.hostId === socket.id });
+      socket.emit("roomResumed", { code, isHost: room.hostId === socket.id, resumeToken: player.resumeToken });
       sendState(room);
     } catch (error) { sendError(socket, error.message); }
   });
@@ -191,11 +234,14 @@ io.on("connection", (socket) => {
       if (room.table.hand && room.table.hand.status === "playing") throw new Error("A game is already in progress");
       const name = typeof payload.playerName === "string" ? payload.playerName.trim() : "";
       if (!name) throw new Error("Enter your nickname");
-      addPlayer(room.table, { id: socket.id, name, stack: 1000 });
+      if (name.length > 24) throw new Error("Nickname must be 24 characters or fewer");
+      const player = addPlayer(room.table, { id: socket.id, name, stack: 1000 });
+      player.resumeToken = crypto.randomBytes(32).toString("hex");
+      clearRoomExpiry(room);
       if (!room.hostId || !io.sockets.sockets.has(room.hostId)) room.hostId = socket.id;
       socket.data.roomCode = code;
       socket.join(code);
-      socket.emit("roomJoined", { code });
+      socket.emit("roomJoined", { code, resumeToken: player.resumeToken });
       sendState(room);
     } catch (error) {
       sendError(socket, error.message);
@@ -258,9 +304,10 @@ io.on("connection", (socket) => {
       const nextHost = room.table.players.find((p) => p.connected);
       room.hostId = nextHost ? nextHost.id : null;
     }
-    // Keep an empty room alive: a mobile browser may disconnect briefly
-    // when its owner switches apps to share the invite code.
+    // Keep an idle room available briefly for mobile reconnects, then clean it up.
     sendState(room);
+    runBotTurn(room);
+    scheduleRoomExpiry(room);
   });
 });
 
