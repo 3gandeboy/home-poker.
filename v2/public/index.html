@@ -349,6 +349,60 @@ body{background:#071526!important;background-image:radial-gradient(ellipse at 50
  .table-wrap .seat .cards .card .simple-card-face{font-size:12px!important}
 }
 
+/* Fix community/board cards too: keep rank and suit indices separated on flop, turn and river. */
+.table-wrap .board .card:not(.back){
+  display:block!important;
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  flex:0 0 auto!important;
+}
+.table-wrap .board .card .card-corner{
+  position:absolute!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:2px!important;
+  width:auto!important;
+  height:14px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+  font-size:11px!important;
+  letter-spacing:0!important;
+  z-index:2!important;
+}
+.table-wrap .board .card .card-corner-top{left:3px!important;top:3px!important}
+.table-wrap .board .card .card-corner-bottom{right:3px!important;bottom:3px!important;left:auto!important;top:auto!important;transform:rotate(180deg)!important}
+.table-wrap .board .card .card-corner b{
+  display:block!important;font-size:13px!important;line-height:1!important;
+  font-weight:900!important;margin:0!important;padding:0!important;
+}
+.table-wrap .board .card .card-corner i{
+  display:block!important;font-size:12px!important;line-height:1!important;
+  font-style:normal!important;margin:0!important;padding:0!important;
+}
+.table-wrap .board .card .simple-card-face{
+  position:absolute!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:grid!important;place-items:center!important;
+  width:100%!important;height:100%!important;
+  font-size:22px!important;line-height:1!important;
+  z-index:1!important;pointer-events:none!important;
+}
+@media(max-width:700px){
+ .table-wrap .board .card .card-corner{height:11px!important;gap:1px!important}
+ .table-wrap .board .card .card-corner-top{left:2px!important;top:2px!important}
+ .table-wrap .board .card .card-corner-bottom{right:2px!important;bottom:2px!important}
+ .table-wrap .board .card .card-corner b{font-size:10px!important}
+ .table-wrap .board .card .card-corner i{font-size:9px!important}
+ .table-wrap .board .card .simple-card-face{font-size:18px!important}
+}
+@media(max-width:390px){
+ .table-wrap .board .card .card-corner b{font-size:9px!important}
+ .table-wrap .board .card .card-corner i{font-size:8px!important}
+ .table-wrap .board .card .simple-card-face{font-size:16px!important}
+}
 </style>
 </head>
 <body>
