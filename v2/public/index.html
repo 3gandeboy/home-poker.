@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101815">
+<title>HOME POKER — Private Club</title>
+<style>:root{color-scheme:dark;--bg:#07110b;--gold:#e3c27b;--cream:#f5f1e5}*{box-sizing:border-box}html{min-width:320px;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#294b35,transparent 55%),#07100a;color:var(--cream);font:15px/1.45 Inter,system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;transition:transform .15s}button:active{transform:scale(.985)}button:disabled,.hidden,[hidden]{opacity:.45}.hidden,[hidden]{display:none!important}main{width:min(1180px,100%);margin:auto;padding:18px clamp(10px,3vw,28px) 30px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;padding:0 2px 14px;border-bottom:1px solid #ffffff18}.brand,.club-logo{font-weight:1000;letter-spacing:.2em}.brand{font-size:17px}.brand span{color:#a9d9b1}.tag{font-size:9px;letter-spacing:.15em;color:#9caf9f}h1{font-size:clamp(34px,7vw,62px);line-height:1;letter-spacing:-.05em;margin:0 0 16px}.lead{max-width:540px;color:#b1c0b4;line-height:1.7;margin:0 0 25px}.panel{padding:clamp(16px,3vw,25px);border:1px solid #465d49;border-radius:20px;background:linear-gradient(145deg,#19281d,#0e1711);box-shadow:0 20px 55px #0008}.section-title,.field label{font-size:10px;letter-spacing:.15em;font-weight:900;color:#aebdac}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field input{width:100%;padding:13px;border-radius:11px;border:1px solid #405744;background:#09130c;color:white;outline:none}.field input:focus{border-color:#a9d9b1;box-shadow:0 0 0 3px #a9d9b122}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.actions button,.game-controls button,.raise-panel button{min-height:46px;padding:0 18px;border-radius:11px;font-size:11px;font-weight:950;letter-spacing:.08em}.primary{color:#112016;background:linear-gradient(#c4e5bc,#86c995);box-shadow:0 3px 0 #477c4f}.secondary{color:#f4f2e9;background:linear-gradient(#293b2d,#17251b);border:1px solid #526c57}.danger{color:white;background:linear-gradient(#dc7165,#a83d36);box-shadow:0 3px 0 #702b25}.gold{color:#30230d;background:linear-gradient(#f6dda0,#d6ad5d);box-shadow:0 3px 0 #8b6429}.club-roomline{max-width:1040px;margin:0 auto 6px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #b99b5b55;border-radius:13px;background:linear-gradient(#19281c,#0c150f);box-shadow:0 8px 22px #0004}.club-logo{font-size:13px}.club-head-right{display:flex;align-items:center;gap:12px}.room-code{font-size:17px;font-weight:1000;letter-spacing:.2em;color:#f1d48c}.sound-jewel{width:36px;height:36px;border-radius:50%;color:#f3dda8;background:linear-gradient(145deg,#314a35,#142319);border:1px solid #c5a66a88;font-size:18px}.winter-room{max-width:1040px;margin:auto}.table-wrap{--seat-w:112px;--seat-h:112px;position:relative;width:100%;height:650px;margin:auto;isolation:isolate;overflow:visible}.table-wrap>.table{position:absolute;inset:105px 7% 105px;margin:0;width:auto;height:auto;overflow:hidden;border:15px solid #3b291a;border-radius:50%/46%;background:radial-gradient(ellipse at 50% 38%,#2b965b 0,#17643b 48%,#0d4328 82%,#08321e);box-shadow:inset 0 0 0 2px #f0d59a,inset 0 0 0 6px #6b4a29,inset 0 0 0 9px #c49a55,inset 0 0 45px 12px #ffffff19,inset 0 0 75px #052d18aa,0 8px 0 #21170f,0 18px 30px #000b}.table-wrap>.table:before{content:"";position:absolute;inset:12px;border:1px solid #e7d6a866;border-radius:50%/46%;box-shadow:inset 0 0 30px #fff1;pointer-events:none}.table-wrap>.table:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse,transparent 48%,#061d1070)}.table-wrap .center{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:70%;padding:12px 8px;text-align:center;border-radius:50%;background:radial-gradient(ellipse,#0b482b88,#0b482b35 64%,transparent)}.table-wrap .pot{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 18px;border-radius:30px;background:linear-gradient(#fff2c9,#ddbd78);border:1px solid #9b7134;color:#493316;font-size:12px;font-weight:1000;letter-spacing:.09em;box-shadow:0 3px 0 #765323,0 8px 18px #062a17aa}.table-wrap .pot-chips{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:25px;margin:6px auto 0}.table-wrap .board{display:flex;justify-content:center;align-items:center;gap:7px;min-height:76px;margin:11px 0}.table-wrap .board .card{width:48px;height:67px;border-radius:7px;font-size:20px}.table-wrap .status{color:#f4f7e9;font-size:11px;font-weight:850;text-shadow:0 2px 4px #06351d}.table-wrap .seats{position:absolute;inset:0;z-index:5;pointer-events:none}.table-wrap .seat{position:absolute;left:var(--seat-x,50%);top:var(--seat-y,50%);transform:translate(-50%,-50%);width:var(--seat-w);min-height:var(--seat-h);padding:8px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;overflow:visible;pointer-events:auto;border:1.5px solid #e6d5a9;border-radius:16px;background:linear-gradient(155deg,#fffef8,#e9eee5 58%,#d2dfd1);color:#1b3022;box-shadow:0 5px 0 #82683e,0 10px 20px #031d10aa,inset 0 1px #fff}.table-wrap .seat.me{border:2px solid #f5d477;box-shadow:0 0 0 3px #f5d47755,0 5px 0 #8f6c2e,0 12px 24px #031d10bb}.table-wrap .seat.turn{border:2px solid #f9df8e;background:linear-gradient(#fffef1,#e5f2df);box-shadow:0 0 0 4px #ffe08b88,0 0 28px #ffe08b99,0 5px 0 #8f6c2e;animation:glow 1.5s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px #ffe08b55,0 0 34px #ffe08baa,0 5px 0 #8f6c2e}}.table-wrap .seat.winner-seat{border:3px solid #f4ce59;box-shadow:0 0 0 4px #f4ce5944,0 0 25px #ffdf70aa,0 5px 0 #8f6c2e}.table-wrap .playerline{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.table-wrap .avatar{position:relative;width:46px;height:46px;flex:0 0 46px;overflow:hidden;border-radius:50%;border:2px solid #fff;background:#344b40;box-shadow:0 0 0 2px #9bb09b,0 3px 8px #17291d66;line-height:0}.table-wrap .avatar svg{display:block;width:100%;height:100%}.table-wrap .seat-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:#203829;font-size:11px;font-weight:950;line-height:1.15}.table-wrap .dealer{position:absolute;right:1px;top:0;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:#f4d47e;border:1px solid #a57b32;color:#3a290e;font-size:9px;font-weight:1000}.table-wrap .stack{color:#27613b;font-size:11px;font-weight:1000;line-height:1.1;white-space:nowrap}.table-wrap .seat-meta{color:#728579;font-size:8px;font-weight:850;letter-spacing:.05em}.table-wrap .chip-stack{display:flex;align-items:center;justify-content:center;gap:3px;min-height:15px}.table-wrap .chip{width:14px;height:14px;border:2px solid white;border-radius:50%;box-shadow:0 2px 3px #142b1b88}.table-wrap .chip.red{background:repeating-conic-gradient(#d83b40 0 12deg,#fff 12deg 20deg)}.table-wrap .chip.blue{background:repeating-conic-gradient(#2366ce 0 12deg,#fff 12deg 20deg)}.table-wrap .chip.black{background:repeating-conic-gradient(#252c30 0 12deg,#fff 12deg 20deg)}.table-wrap .chip.gold{background:repeating-conic-gradient(#d6a52e 0 12deg,#fff 12deg 20deg)}.table-wrap .bet-label{color:#805b24;font-size:9px;font-weight:1000}.table-wrap .cards{display:flex;justify-content:center;gap:4px;margin-top:3px;min-height:0}.card{position:relative;display:flex;align-items:center;justify-content:center;width:29px;height:40px;flex:0 0 auto;border-radius:5px;border:1px solid #d7d3c8;background:linear-gradient(145deg,#fff,#fffef8 70%,#e8e5d9);color:#18251d;font-weight:950;box-shadow:0 4px 9px #0a291b55,inset 0 1px #fff;animation:deal .28s ease-out both}@keyframes deal{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}.card.red{color:#d3313e}.card.back{color:transparent;background-color:#79283a;background-image:repeating-linear-gradient(45deg,transparent 0 4px,#f1d8d0 4px 5px,transparent 5px 9px),repeating-linear-gradient(-45deg,#762638 0 4px,#a64c5a 4px 5px,#762638 5px 9px);border:2px solid #fff0dd;box-shadow:inset 0 0 0 2px #7b293b,0 4px 9px #102d1e88}.card-corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:0;font-size:9px;line-height:.92}.card-corner b{font-size:11px}.card-corner i{font-style:normal;font-size:10px}.card-corner-top{left:3px;top:3px}.card-corner-bottom{right:3px;bottom:3px;transform:rotate(180deg)}.simple-card-face{font-size:19px;line-height:1}.table-wrap .seat .cards .card{width:25px;height:34px;font-size:10px;border-radius:4px}.table-wrap .seat .card-corner{font-size:6px}.table-wrap .seat .card-corner b{font-size:8px}.table-wrap .seat .card-corner i{font-size:7px}.table-wrap .seat .simple-card-face{font-size:13px}.stack-chip{width:19px;height:8px;margin-top:-3px;border-radius:50%;border:1px dashed #fff;background:repeating-linear-gradient(90deg,#238c56 0 3px,#d7f0d3 3px 4px);box-shadow:0 2px 2px #0008}.chip-column{display:flex;flex-direction:column-reverse;align-items:center;min-width:16px}.chip-denom{font-size:7px;color:#f5e6bf;font-weight:900;margin-top:3px}.seat-clock{position:absolute;top:-17px;left:50%;transform:translateX(-50%);z-index:12;min-width:max-content;padding:4px 8px;border-radius:14px;background:linear-gradient(135deg,#237c4b,#125b35);border:1px solid #e6f4d8;color:white;font-size:9px;font-weight:1000;line-height:1;box-shadow:0 2px 8px #0a482b77}.seat-clock[hidden]{display:none!important}.seat-clock.urgent{background:linear-gradient(135deg,#e85b43,#a92c24);color:white}.winner-badge{position:absolute;z-index:18;top:-15px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:99px;background:linear-gradient(135deg,#fff1ad,#e6b83d);color:#553a0b;font-size:8px;font-weight:1000;white-space:nowrap;box-shadow:0 0 14px #ffdf79}.winner-badge[hidden]{display:none}.action-badge{position:absolute;z-index:20;left:50%;top:-31px;transform:translateX(-50%);padding:5px 9px;border-radius:9px;background:#12251a;color:#fff2c8;border:1px solid #d7b86c;font-size:9px;font-weight:1000;white-space:nowrap;box-shadow:0 4px 10px #0008}.action-badge[hidden]{display:none}.club-bottom{max-width:1040px;margin:auto;padding-bottom:10px}.game-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px auto;padding:10px;border:1px solid #bba36d77;border-radius:17px;background:#0b1b10ef;box-shadow:0 9px 26px #0007;backdrop-filter:blur(12px)}.game-controls button{min-width:120px;min-height:50px}.game-controls .action-symbol{margin-right:7px;font-size:14px}.raise-panel{max-width:520px;margin:12px auto;padding:15px;border:1px solid #bba36d77;border-radius:16px;background:linear-gradient(145deg,#17271c,#0b160f);box-shadow:0 12px 30px #0007}.raise-head,.raise-edit{display:flex;align-items:center;justify-content:space-between;gap:12px}.raise-head{font-size:10px;font-weight:900;color:#b9c7b9;letter-spacing:.13em}.raise-head strong{font-size:20px;color:#f2d58c}.raise-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}.raise-presets button{padding:10px 5px;font-size:10px}.raise-panel input[type=range]{width:100%;accent-color:#e5c27b}.raise-edit{margin:8px 0 12px}.raise-edit input{width:120px;background:#09130d;color:white;border:1px solid #536c59;border-radius:9px;padding:9px;font-size:16px}.raise-edit span{font-size:10px;color:#a2b1a5;text-align:right}.raise-panel>#raise,.raise-panel>#allin{width:100%;margin-top:7px}.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;max-width:calc(100% - 28px);padding:12px 17px;border:1px solid #78977a;border-radius:12px;background:#1a3021;color:#fff;box-shadow:0 8px 30px #0009}@media(max-width:700px){main{padding:12px 10px 24px}.top{margin-bottom:18px;padding-bottom:11px}.tag{font-size:7px;letter-spacing:.08em}.club-roomline{padding:8px 10px}.club-logo{font-size:11px}.room-code{font-size:14px}.table-wrap{--seat-w:86px;--seat-h:86px;height:570px}.table-wrap>.table{inset:91px 5% 91px;border-width:10px}.table-wrap>.table:before{inset:7px}.table-wrap .seat{padding:5px 3px;gap:2px;border-radius:12px}.table-wrap .avatar{width:35px;height:35px;flex-basis:35px}.table-wrap .seat-name,.table-wrap .stack{font-size:9px}.table-wrap .seat-meta{font-size:7px}.table-wrap .seat .cards .card{width:21px;height:29px;font-size:9px}.table-wrap .seat .card-corner{font-size:5px}.table-wrap .seat .card-corner b{font-size:7px}.table-wrap .seat .simple-card-face{font-size:11px}.table-wrap .center{width:78%;padding:6px 2px}.table-wrap .pot{min-height:29px;padding:5px 10px;font-size:10px}.table-wrap .board{gap:4px;min-height:53px;margin:8px 0}.table-wrap .board .card{width:35px;height:49px;font-size:15px}.table-wrap .status{font-size:9px}.table-wrap .pot-chips{height:19px;margin-top:4px}.seat-clock{top:-15px;font-size:8px;padding:3px 6px}.game-controls{position:sticky;bottom:5px;z-index:30;gap:6px;padding:7px;margin:8px 0;border-radius:14px}.game-controls button{flex:1;min-width:0;min-height:46px;padding:0 7px;font-size:10px}.raise-panel{padding:11px}.raise-presets{gap:4px}.raise-presets button{font-size:8px;padding:9px 3px}.grid{grid-template-columns:1fr}.panel{padding:16px}}@media(max-width:390px){.table-wrap{--seat-w:76px;--seat-h:76px;height:540px}.table-wrap>.table{inset:86px 4% 86px;border-width:9px}.table-wrap .avatar{width:30px;height:30px;flex-basis:30px}.table-wrap .seat-name,.table-wrap .stack{font-size:8px}.table-wrap .seat .cards .card{width:18px;height:26px}.table-wrap .board .card{width:31px;height:44px;font-size:13px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* Visual correction: true oval felt, floating player seats, crisp card indices. */
+.table-wrap{height:650px}
+.table-wrap>.table{border-radius:50%/44%}
+.table-wrap .seat{
+  padding:2px 1px!important;gap:3px!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;color:#f8f3e6!important;
+  box-shadow:none!important;min-height:0!important;
+  text-shadow:0 1px 5px #001b0d,0 1px 2px #001b0d;
+}
+.table-wrap .seat.me,.table-wrap .seat.turn,.table-wrap .seat.winner-seat{
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.table-wrap .seat.turn .avatar{
+  box-shadow:0 0 0 3px #ffe08b,0 0 18px 5px #ffe08b99,0 4px 12px #0009!important;
+}
+.table-wrap .seat.me .avatar{
+  box-shadow:0 0 0 2px #f5d477,0 0 0 5px #f5d47744,0 4px 12px #0009!important;
+}
+.table-wrap .seat.winner-seat .avatar{
+  box-shadow:0 0 0 3px #f4ce59,0 0 20px #ffdf70aa,0 4px 12px #0009!important;
+}
+.table-wrap .avatar{
+  width:52px;height:52px;flex:0 0 52px;
+  border:2px solid #f0dfb8!important;border-radius:50%!important;
+  overflow:hidden;background:#263b30;
+  box-shadow:0 3px 12px #000b!important;
+}
+.table-wrap .seat-name{color:#fff8e8!important;font-size:12px!important;font-weight:900;max-width:110px}
+.table-wrap .stack{color:#f3d99a!important;font-size:12px!important;font-weight:950}
+.table-wrap .seat-meta{color:#d7e5d5!important;font-size:9px!important}
+.table-wrap .seat .cards .card{
+  width:27px;height:37px;border-radius:4px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-variant-numeric:lining-nums;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:geometricPrecision;
+  box-shadow:0 3px 8px #001b0d99,inset 0 0 0 1px #fff;
+}
+.table-wrap .seat .card-corner{font-family:Georgia,"Times New Roman",serif;font-size:8px;line-height:1}
+.table-wrap .seat .card-corner b{font-size:10px;font-weight:900}
+.table-wrap .seat .card-corner i{font-size:10px;font-style:normal;font-weight:900}
+.table-wrap .seat .simple-card-face{font-size:16px;line-height:1;font-family:"DejaVu Sans",Arial,sans-serif}
+.table-wrap .board .card{
+  font-family:Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+}
+.table-wrap .board .card-corner{font-size:11px}
+.table-wrap .board .card-corner b{font-size:14px}
+.table-wrap .board .card-corner i{font-size:13px}
+.table-wrap .board .simple-card-face{font-size:23px;font-family:"DejaVu Sans",Arial,sans-serif}
+@media(max-width:700px){
+  .table-wrap{height:490px;--seat-w:88px;--seat-h:82px}
+  .table-wrap>.table{inset:116px 3% 116px;border-width:10px;border-radius:50%/43%}
+  .table-wrap>.table:before{inset:7px;border-radius:50%/43%}
+  .table-wrap .seat{width:var(--seat-w);min-height:0}
+  .table-wrap .avatar{width:40px;height:40px;flex-basis:40px}
+  .table-wrap .seat-name{font-size:10px!important;max-width:88px}
+  .table-wrap .stack{font-size:10px!important}
+  .table-wrap .seat-meta{font-size:8px!important}
+  .table-wrap .seat .cards .card{width:24px;height:33px}
+  .table-wrap .seat .card-corner{font-size:7px}
+  .table-wrap .seat .card-corner b{font-size:9px}
+  .table-wrap .seat .card-corner i{font-size:9px}
+  .table-wrap .seat .simple-card-face{font-size:14px}
+  .table-wrap .board .card{width:36px;height:50px}
+  .table-wrap .center{width:78%}
+}
+@media(max-width:390px){
+  .table-wrap{height:470px;--seat-w:78px;--seat-h:76px}
+  .table-wrap>.table{inset:112px 2% 112px;border-width:9px}
+  .table-wrap .avatar{width:36px;height:36px;flex-basis:36px}
+  .table-wrap .seat .cards .card{width:22px;height:31px}
+  .table-wrap .board .card{width:32px;height:45px}
+}
+
+
+/* Classic oval felt-table skin, inspired by the visual language of social poker apps. */
+body{background-color:#171311;background-image:radial-gradient(ellipse at 50% 40%,#3b3027 0%,#211b18 56%,#100e0d 100%),repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,#00000018 0 1px,transparent 1px 9px)}
+.club-roomline,.game-controls,.raise-panel{background:linear-gradient(180deg,#30271f,#171411)!important;border-color:#9c7948!important;box-shadow:0 5px 0 #090807,0 12px 28px #000b,inset 0 1px #e8c98a33!important}
+.table-wrap{height:650px}
+.table-wrap>.table{inset:104px 5% 104px!important;border:17px solid #34231a!important;border-radius:50%/45%!important;background:radial-gradient(ellipse at 50% 43%,#26814c 0%,#17663a 54%,#0b492b 100%)!important;box-shadow:inset 0 0 0 2px #c5a16a,inset 0 0 0 5px #65452c,inset 0 0 0 8px #d1ad70,inset 0 0 0 10px #38271b,inset 0 0 55px 12px #001c0d88,0 5px 0 #1b120d,0 11px 0 #5c3c26,0 18px 30px #000d!important}
+.table-wrap>.table:before{inset:10px!important;border:1px solid #d5b67b99!important;border-radius:50%/45%!important;box-shadow:inset 0 0 26px #d9e8c811,0 0 0 2px #071f12!important;background:repeating-linear-gradient(135deg,#ffffff04 0 1px,transparent 1px 5px)}
+.table-wrap>.table:after{border-radius:inherit!important;background:radial-gradient(ellipse at center,transparent 45%,#001d0e55 100%)!important}
+.table-wrap .center{width:74%;padding:7px 4px}
+.table-wrap .pot{color:#fff0c7!important;background:linear-gradient(180deg,#1d5032,#10351f)!important;border:1px solid #d0ad6d!important;border-radius:20px!important;box-shadow:0 2px 0 #5b3e20,0 4px 12px #001b0d99!important;font-size:12px!important}
+.table-wrap .status{color:#f7e9c7!important;text-shadow:0 2px 5px #001b0d!important}
+.table-wrap .seat{width:var(--seat-w);min-height:0!important;padding:2px 1px!important;gap:3px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff4db!important;box-shadow:none!important;text-shadow:0 1px 4px #00190b,0 1px 2px #00190b!important}
+.table-wrap .seat.me,.table-wrap .seat.turn,.table-wrap .seat.winner-seat{border:0!important;background:transparent!important;box-shadow:none!important}
+.table-wrap .playerline{gap:3px!important}
+.table-wrap .avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;border:2px solid #e5c27c!important;border-radius:50%!important;background:#251b16!important;box-shadow:0 0 0 2px #24170f,0 4px 12px #000c!important}
+.table-wrap .seat.turn .avatar{box-shadow:0 0 0 3px #ffe08b,0 0 20px 5px #ffda7388,0 4px 12px #000c!important}
+.table-wrap .seat-name{display:inline-block;max-width:110px;padding:3px 8px!important;border:1px solid #a7834e;border-radius:5px!important;background:linear-gradient(180deg,#433226,#201711)!important;color:#fff0d0!important;font-size:10px!important;font-weight:950!important;text-shadow:0 1px 2px #000!important}
+.table-wrap .stack{color:#ffe2a0!important;font-size:11px!important;font-weight:1000!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .seat-meta{color:#d8c6a5!important;font-size:8px!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .dealer{right:-4px!important;top:-3px!important;border:1px solid #fff0b4!important;background:linear-gradient(#ffdf80,#c18b2d)!important;color:#38240c!important;box-shadow:0 2px 5px #0009!important}
+.table-wrap .chip-stack{display:flex!important;min-height:17px!important;align-items:center;gap:4px!important}
+.table-wrap .chip{width:17px!important;height:17px!important;flex:0 0 17px!important;border:2px solid #fff0d4!important;border-radius:50%!important;box-shadow:0 2px 4px #000b,inset 0 0 0 1px #6b3325!important}
+.table-wrap .chip.red{background:repeating-conic-gradient(#c92d32 0 18deg,#fff1d9 18deg 30deg)!important}.table-wrap .chip.blue{background:repeating-conic-gradient(#245bb1 0 18deg,#fff1d9 18deg 30deg)!important}.table-wrap .chip.black{background:repeating-conic-gradient(#202326 0 18deg,#fff1d9 18deg 30deg)!important}.table-wrap .chip.gold{background:repeating-conic-gradient(#bd8b24 0 18deg,#fff1d9 18deg 30deg)!important}
+.table-wrap .bet-label{color:#fff0c8!important;font-size:10px!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .stack-chip{width:17px!important;height:17px!important;margin-top:-5px!important;border:2px dashed #fff1d9!important;border-radius:50%!important;background:repeating-conic-gradient(#24784a 0 18deg,#f7e5c9 18deg 30deg)!important;box-shadow:0 2px 4px #000b,inset 0 0 0 1px #5a2920!important}
+.table-wrap .stack-chip.blue{background:repeating-conic-gradient(#245bb1 0 18deg,#f7e5c9 18deg 30deg)!important}.table-wrap .stack-chip.black{background:repeating-conic-gradient(#202326 0 18deg,#f7e5c9 18deg 30deg)!important}.table-wrap .stack-chip.red{background:repeating-conic-gradient(#b52d34 0 18deg,#f7e5c9 18deg 30deg)!important}
+.table-wrap .chip-denom{color:#fff0c8!important;text-shadow:0 1px 3px #000}
+.table-wrap .seat .cards .card{width:27px!important;height:38px!important;border-radius:4px!important;border:1px solid #d9d2c4!important;background:linear-gradient(145deg,#fff,#fffdf5 75%,#e6dfcf)!important;box-shadow:0 3px 8px #0009,inset 0 0 0 1px #fff!important}
+.table-wrap .seat:not(.me) .cards .card.back{width:24px!important;height:34px!important}
+.table-wrap .seat.me .cards .card{width:39px!important;height:54px!important}
+.table-wrap .seat .card-corner{font-family:Georgia,"Times New Roman",serif!important;font-size:9px!important;line-height:.95!important}.table-wrap .seat .card-corner b{font-size:12px!important;font-weight:900!important}.table-wrap .seat .card-corner i{font-size:11px!important;font-style:normal!important}.table-wrap .seat .simple-card-face{font-family:"DejaVu Sans",Arial,sans-serif!important;font-size:18px!important}
+.table-wrap .board{gap:6px!important;min-height:61px!important;margin:8px 0!important}.table-wrap .board .card{width:40px!important;height:56px!important;border-radius:5px!important;font-family:Georgia,"Times New Roman",serif!important;box-shadow:0 3px 8px #001b0d99,inset 0 0 0 1px #fff!important}.table-wrap .board .card-corner{font-size:10px!important}.table-wrap .board .card-corner b{font-size:13px!important}.table-wrap .board .card-corner i{font-size:12px!important}.table-wrap .board .simple-card-face{font-size:22px!important;font-family:"DejaVu Sans",Arial,sans-serif!important}
+.game-controls button{border-radius:8px!important;border:1px solid #d1b278!important;box-shadow:0 3px 0 #080706,0 5px 12px #0009!important}.game-controls .danger{background:linear-gradient(#bd3d37,#76201d)!important;color:#fff!important}.game-controls .secondary{background:linear-gradient(#3971a2,#1e4265)!important;color:#fff!important}.game-controls .gold{background:linear-gradient(#8abf50,#477d2c)!important;color:#fff!important}
+@media(max-width:700px){.table-wrap{height:490px!important;--seat-w:92px;--seat-h:82px}.table-wrap>.table{inset:112px 3% 112px!important;border-width:11px!important}.table-wrap>.table:before{inset:6px!important}.table-wrap .seat{width:var(--seat-w)!important}.table-wrap .avatar{width:39px!important;height:39px!important;flex-basis:39px!important}.table-wrap .seat-name{font-size:9px!important;padding:2px 6px!important;max-width:92px}.table-wrap .stack{font-size:10px!important}.table-wrap .seat .cards .card{width:24px!important;height:34px!important}.table-wrap .seat.me .cards .card{width:36px!important;height:50px!important}.table-wrap .seat:not(.me) .cards .card.back{width:22px!important;height:31px!important}.table-wrap .seat .card-corner b{font-size:10px!important}.table-wrap .seat .card-corner i{font-size:9px!important}.table-wrap .seat .simple-card-face{font-size:15px!important}.table-wrap .board .card{width:35px!important;height:49px!important}.table-wrap .board .simple-card-face{font-size:19px!important}.table-wrap .center{width:78%!important}.table-wrap .pot{font-size:10px!important;min-height:28px!important;padding:4px 10px!important}}
+@media(max-width:390px){.table-wrap{height:470px!important;--seat-w:82px}.table-wrap>.table{inset:108px 2% 108px!important}.table-wrap .avatar{width:35px!important;height:35px!important;flex-basis:35px!important}.table-wrap .seat.me .cards .card{width:33px!important;height:46px!important}.table-wrap .board .card{width:32px!important;height:45px!important}}
+
+
+/* Pokerist-inspired casino table: original styling, existing game logic untouched. */
+body{background:#071526!important;background-image:radial-gradient(ellipse at 50% 24%,#173b58 0%,#0b2035 48%,#050d18 100%),repeating-radial-gradient(ellipse at 20% 20%,#ffffff08 0 1px,transparent 1px 24px)!important;color:#f5f2e9!important}
+.club-roomline{background:linear-gradient(180deg,#0b1c2c,#06111e)!important;border-color:#41627a!important;box-shadow:0 5px 18px #0009,inset 0 1px #ffffff18!important}
+.club-logo{color:#f5f0e5!important;text-shadow:0 2px 8px #000!important;letter-spacing:.18em!important}
+.room-code{background:#102a40!important;border:1px solid #54738b!important;color:#f3d58b!important}
+.sound-jewel{background:linear-gradient(#24465e,#0c2135)!important;border-color:#8ba8bb!important;color:#f6d58d!important}
+.winter-room{max-width:1120px!important}
+.table-wrap{height:650px!important}
+.table-wrap>.table{inset:106px 5% 106px!important;border:15px solid #596a75!important;border-radius:50%/45%!important;background:radial-gradient(ellipse at 48% 42%,#c84a3e 0%,#a72e2b 57%,#741b22 100%)!important;box-shadow:inset 0 0 0 2px #e6d6c1,inset 0 0 0 5px #465967,inset 0 0 0 8px #a9b5b8,inset 0 0 0 11px #263b4a,inset 0 0 55px 15px #330d17aa,0 5px 0 #283c4b,0 10px 0 #83939a,0 18px 34px #000e!important}
+.table-wrap>.table:before{inset:11px!important;border:1px solid #f4d8c477!important;border-radius:50%/45%!important;box-shadow:inset 0 0 34px #fff2!important;background:repeating-linear-gradient(135deg,#ffffff05 0 1px,transparent 1px 6px)!important}
+.table-wrap>.table:after{background:radial-gradient(ellipse,transparent 48%,#360c1680 100%)!important}
+.table-wrap .center{width:76%!important;background:radial-gradient(ellipse,#781e2488,#781e2422 65%,transparent)!important}
+.table-wrap .pot{background:linear-gradient(#233d50,#102638)!important;border:1px solid #d5bd8c!important;color:#fff0c8!important;border-radius:7px!important;box-shadow:0 2px 0 #06111b,0 4px 12px #0009!important}
+.table-wrap .status{color:#fff3e5!important;text-shadow:0 2px 5px #380d12!important}
+.table-wrap .seat,.table-wrap .seat.me,.table-wrap .seat.turn,.table-wrap .seat.winner-seat{width:var(--seat-w)!important;min-height:0!important;padding:3px 2px!important;gap:3px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important;text-shadow:0 1px 4px #000!important;overflow:visible!important}
+.table-wrap .seat:before{content:"";position:absolute;z-index:-1;left:8%;right:8%;top:19%;height:44%;border-radius:16px 16px 9px 9px;background:linear-gradient(100deg,#152638,#52616b 22%,#263b4c 50%,#111f30 100%);border:1px solid #84949b;box-shadow:0 7px 0 #0a1725,0 12px 18px #000a,inset 0 2px 5px #ffffff35}
+.table-wrap .seat.turn .avatar{box-shadow:0 0 0 3px #f4d36d,0 0 20px 5px #ffdc7b99,0 5px 14px #000d!important}
+.table-wrap .playerline{gap:3px!important}
+.table-wrap .avatar{width:52px!important;height:52px!important;flex:0 0 52px!important;border:2px solid #e8d5b1!important;border-radius:50%!important;background:linear-gradient(145deg,#8b9eaa,#233b50)!important;box-shadow:0 0 0 2px #243a4b,0 5px 12px #000d!important}
+.table-wrap .seat-name{display:inline-block!important;max-width:112px!important;padding:3px 8px!important;border:1px solid #607c8e!important;border-radius:3px!important;background:linear-gradient(#132a3c,#071827)!important;color:#fff!important;font-size:10px!important;font-weight:950!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .stack{color:#ffe0a0!important;font-size:11px!important;font-weight:1000!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .seat-meta{color:#d8e2e8!important;text-shadow:0 1px 3px #000!important}
+.table-wrap .dealer{background:linear-gradient(#fff0b0,#d5a63e)!important;border:1px solid #fff4d2!important;color:#3c2810!important}
+.table-wrap .chip{border-color:#f6e8d0!important;box-shadow:0 2px 4px #000c,inset 0 0 0 1px #24313c!important}
+.table-wrap .chip.red{background:repeating-conic-gradient(#c52c32 0 18deg,#f6e8d0 18deg 30deg)!important}
+.table-wrap .chip.blue{background:repeating-conic-gradient(#2462b2 0 18deg,#f6e8d0 18deg 30deg)!important}
+.table-wrap .chip.black{background:repeating-conic-gradient(#202b35 0 18deg,#f6e8d0 18deg 30deg)!important}
+.table-wrap .chip.gold{background:repeating-conic-gradient(#c18b27 0 18deg,#f6e8d0 18deg 30deg)!important}
+.table-wrap .stack-chip{border:2px dashed #fff0d6!important;box-shadow:0 2px 4px #000c!important}
+.table-wrap .seat .cards .card,.table-wrap .board .card{background:linear-gradient(145deg,#fff,#fffdf7 75%,#e6e0d4)!important;border:1px solid #e9e1d4!important;box-shadow:0 4px 9px #0009,inset 0 0 0 1px #fff!important}
+.table-wrap .board .card{width:43px!important;height:60px!important}
+.table-wrap .seat.me .cards .card{width:40px!important;height:56px!important}
+.game-controls,.raise-panel{background:linear-gradient(180deg,#102b40,#071725)!important;border:1px solid #58758a!important;box-shadow:0 7px 20px #000b,inset 0 1px #ffffff18!important}
+.game-controls button{border:1px solid #7d9bac!important;border-radius:5px!important;box-shadow:0 3px 0 #030b12,0 5px 12px #0009!important}
+.game-controls .danger{background:linear-gradient(#b94743,#79242b)!important}
+.game-controls .secondary{background:linear-gradient(#376c91,#173c5b)!important}
+.game-controls .gold{background:linear-gradient(#d5a63d,#92611c)!important;color:#fff!important}
+.club-bottom .actions button,.raise-panel button{border-radius:5px!important}
+@media(max-width:700px){
+ .table-wrap{height:510px!important;--seat-w:92px!important;--seat-h:82px!important}
+ .table-wrap>.table{inset:112px 3% 112px!important;border-width:11px!important}
+ .table-wrap .avatar{width:41px!important;height:41px!important;flex-basis:41px!important}
+ .table-wrap .board .card{width:35px!important;height:49px!important}
+ .table-wrap .seat.me .cards .card{width:35px!important;height:49px!important}
+}
+@media(max-width:390px){
+ .table-wrap{height:490px!important;--seat-w:82px!important}
+ .table-wrap>.table{inset:108px 2% 108px!important}
+ .table-wrap .avatar{width:37px!important;height:37px!important;flex-basis:37px!important}
+ .table-wrap .board .card{width:32px!important;height:45px!important}
+ .table-wrap .seat.me .cards .card{width:32px!important;height:45px!important}
+}
+
+
+/* User-requested cleanup: remove every chip graphic; sharpen card faces and give backs a proper casino pattern. */
+.table-wrap .pot-chips,
+.table-wrap .chip-stack,
+.table-wrap .chip-column,
+.table-wrap .stack-chip,
+.table-wrap .chip,
+.table-wrap .chip-denom{display:none!important}
+.table-wrap .seat .cards .card,
+.table-wrap .board .card{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#fffefa 0%,#f8f4e9 58%,#e9e1d2 100%)!important;
+ border:1px solid #c9c0af!important;border-radius:5px!important;
+ color:#171d27!important;
+ box-shadow:0 3px 8px #0009,inset 0 0 0 1px #fff!important;
+ filter:none!important;opacity:1!important;
+ -webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;
+}
+.table-wrap .seat .cards .card.back,
+.table-wrap .board .card.back{
+ background-color:#102d50!important;
+ background-image:
+  repeating-linear-gradient(45deg,transparent 0 5px,#d8bd7c 5px 6px,transparent 6px 11px),
+  repeating-linear-gradient(-45deg,transparent 0 5px,#d8bd7c 5px 6px,transparent 6px 11px),
+  radial-gradient(ellipse at center,#27547c 0%,#163b62 58%,#0a213c 100%)!important;
+ background-size:auto,auto,100% 100%!important;
+ border:2px solid #e6d3a4!important;
+ box-shadow:inset 0 0 0 2px #102a47,inset 0 0 0 4px #d4b978,0 3px 8px #000b!important;
+ color:transparent!important;
+}
+.table-wrap .seat .cards .card.back:before,
+.table-wrap .board .card.back:before{
+ content:"✦";position:absolute;inset:5px;display:grid;place-items:center;
+ border:1px solid #e5cf91;border-radius:2px;color:#f4dfaa;
+ font-family:Georgia,serif;font-size:17px;font-weight:400;
+ text-shadow:0 1px 2px #071a2c;
+}
+.table-wrap .seat .cards .card .card-corner,
+.table-wrap .board .card .card-corner{
+ color:inherit!important;font-family:Georgia,"Times New Roman",serif!important;
+ font-weight:900!important;line-height:1!important;letter-spacing:-.03em!important;
+ text-shadow:none!important;filter:none!important;opacity:1!important;
+}
+.table-wrap .seat .cards .card .card-corner b,
+.table-wrap .board .card .card-corner b{font-size:13px!important;font-weight:900!important}
+.table-wrap .seat .cards .card .card-corner i,
+.table-wrap .board .card .card-corner i{font-size:13px!important;font-style:normal!important}
+.table-wrap .seat .cards .card .simple-card-face,
+.table-wrap .board .card .simple-card-face{
+ display:block!important;font-family:"DejaVu Sans",Arial,sans-serif!important;
+ font-size:25px!important;line-height:1!important;font-weight:700!important;
+ color:inherit!important;text-shadow:none!important;filter:none!important;
+ -webkit-font-smoothing:antialiased!important;
+}
+.table-wrap .seat .cards .card.red,
+.table-wrap .board .card.red{color:#c52232!important}
+.table-wrap .seat .cards .card:not(.red),
+.table-wrap .board .card:not(.red){color:#17212b!important}
+@media(max-width:700px){
+ .table-wrap .seat .cards .card .simple-card-face,.table-wrap .board .card .simple-card-face{font-size:21px!important}
+ .table-wrap .seat .cards .card .card-corner b,.table-wrap .board .card .card-corner b{font-size:11px!important}
+ .table-wrap .seat .cards .card .card-corner i,.table-wrap .board .card .card-corner i{font-size:11px!important}
+}
+
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div class="brand">HOME <span>POKER</span></div><div class="tag">PRIVATE CLUB · TEXAS HOLD'EM</div></div>
+  <section id="lobby">
+    <h1>Своя игра.<br><span style="color:var(--green)">Свои правила.</span></h1>
+    <p class="lead">Создай приватный стол и пригласи друзей по коду. До 9 игроков, виртуальные фишки и игра в реальном времени.</p>
+    <div class="panel">
+      <div class="section-title">Новый стол или вход по коду</div>
+      <div class="grid">
+        <div class="field"><label for="nickname">ТВОЙ НИК</label><input id="nickname" maxlength="24" placeholder="Например, Artem" autocomplete="nickname"></div>
+        <div class="field"><label for="tablename">НАЗВАНИЕ СТОЛА</label><input id="tablename" maxlength="40" value="Наша домашняя игра"></div>
+        <div class="field"><label for="smallblind">МАЛЫЙ БЛАЙН</label><input id="smallblind" type="number" min="1" value="10"></div>
+        <div class="field"><label for="bigblind">БОЛЬШОЙ БЛАЙН</label><input id="bigblind" type="number" min="2" value="20"></div>
+      </div>
+      <div class="actions"><button class="primary" id="create">СОЗДАТЬ СТОЛ</button></div>
+      <div style="height:1px;background:var(--line);margin:22px 0"></div>
+      <div class="field"><label for="roomcode">КОД ПРИГЛАШЕНИЯ</label><input id="roomcode" maxlength="6" placeholder="Например, A1B2C3" autocapitalize="characters"></div>
+      <div class="actions"><button class="secondary" id="join">ВОЙТИ ПО КОДУ</button></div>
+    </div>
+  </section>
+
+  <section id="game" class="hidden poker-screen">
+    <div class="club-roomline"><span class="club-logo">HOME POKER</span><div class="club-head-right"><span class="room-code" id="codeLabel">------</span><button class="sound-jewel" id="soundToggle" aria-pressed="false" title="Звук включён/выключен">♫</button></div></div>
+
+    <!-- Центральная игровая зона: вертикальный стадион, сукно, декор и динамические места -->
+    <div class="winter-room">
+      <div class="table-wrap">
+        <div class="table">
+
+
+
+
+          <div class="center">
+            <div class="pot" id="pot">БАНК · 0</div>
+            <div class="pot-chips" id="potChips" aria-label="Фишки в банке"></div>
+            <div class="board" id="board"></div>
+            <div class="status" id="gameStatus">Ожидание игроков</div>
+          </div>
+        </div>
+        <div class="seats" id="seats"></div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель статуса и действий закреплена у нижнего края -->
+    <div class="club-bottom">
+      <div class="game-controls hidden" id="playerActions">
+        <button class="danger" id="fold"><span class="action-symbol">×</span><b>FOLD</b></button>
+        <button class="secondary" id="checkCall"><span class="action-symbol">✓</span><b>CHECK</b></button>
+        <button class="gold" id="raiseToggle"><span class="action-symbol">↗</span><b>RAISE</b></button>
+        
+      </div>
+      <div class="raise-panel hidden" id="raiseField">
+        <div class="raise-head"><span>РАЗМЕР РЕЙЗА</span><strong id="raisePreview">—</strong></div>
+        <div class="raise-presets">
+          <button type="button" class="secondary" data-raise-preset="min">МИН.</button><button type="button" class="secondary" data-raise-preset="half">½ БАНКА</button><button type="button" class="secondary" data-raise-preset="pot">БАНК</button><button type="button" class="secondary" data-raise-preset="max">МАКС.</button>
+        </div>
+        <input id="raiseSlider" type="range" min="1" max="1000" value="40">
+        <div class="raise-edit"><input id="raiseAmount" type="number" min="1" value="40" inputmode="numeric"><span id="raiseLimits">Мин. — · Макс. —</span></div>
+        <button class="primary" id="raise" type="button">ПОДТВЕРДИТЬ РЕЙЗ</button>
+        <button class="gold allin-menu" id="allin" type="button">ALL-IN</button>
+      </div>
+      <div class="actions host-actions" id="hostActions"><button class="secondary" id="addBot">＋ ДОБАВИТЬ БОТА</button><button class="primary" id="start">НАЧАТЬ РАЗДАЧУ</button></div>
+    </div>
+    <div class="hidden" aria-hidden="true"><button id="copyCode" type="button">КОПИРОВАТЬ КОД</button></div>
+  </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+let myId = null, roomCode = null, isHost = false, lastState = null, soundEnabled = false, audioCtx = null, previousSoundState = null;
+let actionBadgeLastKey="";
+const actionBadgeTimers=new Map();
+let fallbackTurnKey="",fallbackTurnDeadline=0;
+let lastClockTickKey="",lastClockTickSecond=-1;
+function updateTurnClock(){
+ const hand=lastState&&lastState.hand;
+ const activeValue=hand&&(hand.currentPlayerId??hand.turnId??hand.activePlayerId);
+ const activeId=activeValue==null?"":String(activeValue);
+ document.querySelectorAll("#seats .seat").forEach(seat=>{
+  const el=seat.querySelector(".seat-clock");
+  if(!el)return;
+  const isActive=activeId!==""&&String(seat.dataset.playerId)===activeId;
+  if(!isActive){el.hidden=true;el.textContent="";seat.classList.remove("clock-active");return}
+  seat.classList.add("clock-active");
+  const turnKey=[activeId,hand.number??"",hand.street??hand.phase??""].join(":");
+  let rawDeadline=Number(hand.turnDeadlineAt||0);
+  if(rawDeadline>0&&rawDeadline<1e12)rawDeadline*=1000;
+  if(rawDeadline>0){fallbackTurnKey=turnKey;fallbackTurnDeadline=rawDeadline}
+  else if(turnKey!==fallbackTurnKey){fallbackTurnKey=turnKey;fallbackTurnDeadline=Date.now()+25000}
+  const seconds=Math.max(0,Math.ceil(((rawDeadline>0?rawDeadline:fallbackTurnDeadline)-Date.now())/1000));
+  if(turnKey!==lastClockTickKey){lastClockTickKey=turnKey;lastClockTickSecond=-1}
+  if(soundEnabled&&audioCtx&&seconds>0&&seconds<=5&&seconds!==lastClockTickSecond){
+   tone(seconds===1?880:660,.045,.025,"sine");lastClockTickSecond=seconds;
+  }
+  el.textContent=String(seconds)+" СЕК";el.hidden=false;el.classList.toggle("urgent",seconds<=5);
+  el.setAttribute("aria-label","До конца хода "+seconds+" секунд");
+ });
+}
+setInterval(updateTurnClock,200);
+const $ = (id) => document.getElementById(id);
+function toast(message){$("toast").textContent=message;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
+function cardLabel(card){const ranks={11:"J",12:"Q",13:"K",14:"A"};const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};return (ranks[card.rank]||card.rank)+suits[card.suit]}
+// Procedural live-poker audio engine. One-shot nodes disconnect after playback.
+let audioMaster=null;
+function unlockAudio(){
+ try{if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=new AC();audioMaster=audioCtx.createGain();audioMaster.gain.value=soundEnabled?.72:0;audioMaster.connect(audioCtx.destination)}if(audioCtx.state==="suspended")audioCtx.resume()}catch(e){console.warn("Audio unavailable",e)}
+}
+function audioReady(){if(!soundEnabled)return false;unlockAudio();return !!audioCtx&&audioCtx.state!=="closed"}
+function envGain(g,t,peak,attack,decay){g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+Math.max(.002,attack));g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay)}
+function noiseBuffer(duration){const n=Math.max(1,Math.floor(audioCtx.sampleRate*duration)),b=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);return b}
+function noise(duration,volume,filterType,frequency,when=0,pan=0){
+ if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),panner=ctx.createStereoPanner();
+ src.buffer=noiseBuffer(duration);filter.type=filterType;filter.frequency.setValueAtTime(frequency,t);filter.Q.value=filterType==="bandpass"?1.1:.65;panner.pan.value=Math.max(-.8,Math.min(.8,pan));envGain(gain,t,volume,.003,Math.max(.01,duration-.003));
+ src.connect(filter);filter.connect(gain);gain.connect(panner);panner.connect(audioMaster);src.onended=()=>{src.disconnect();filter.disconnect();gain.disconnect();panner.disconnect()};src.start(t);src.stop(t+duration+.012)
+}
+function tone(freq,duration,volume,type="sine",when=0,pan=0){
+ if(!audioReady())return;const ctx=audioCtx,t=ctx.currentTime+when,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner();o.type=type;o.frequency.setValueAtTime(freq,t);p.pan.value=pan;envGain(g,t,volume,.003,duration-.003);o.connect(g);g.connect(p);p.connect(audioMaster);o.onended=()=>{o.disconnect();g.disconnect();p.disconnect()};o.start(t);o.stop(t+duration+.015)
+}
+function softThud(when=0,weight=1){noise(.055,.055*weight,"lowpass",360,when);tone(158,.075,.035*weight,"sine",when+.002)}
+function chipClacks(count,when=0,weight=1,spread=.55){
+ for(let i=0;i<Math.max(1,Math.min(10,count));i++){const dt=when+i*(.019+Math.random()*.016),pan=(Math.random()-.5)*spread,scale=weight*(1-i/count*.28);noise(.032,.095*scale,"bandpass",1550+Math.random()*1750,dt,pan);noise(.018,.035*scale,"highpass",3900+Math.random()*700,dt+.003,pan);tone(135+Math.random()*65,.042,.026*scale,"triangle",dt+.001,pan)}
+}
+// Trigger: new hole cards or community cards are dealt.
+function dealCard(){if(!audioReady())return;noise(.052,.085,"bandpass",2850,0);noise(.045,.045,"highpass",4700,.014);noise(.018,.028,"lowpass",950,.035)}
+// Trigger: a bet is committed; stake controls the clack count and level.
+function chipBet(amount=0){if(!audioReady())return;const stake=Math.max(0,Number(amount)||0),weight=Math.max(.55,Math.min(1.12,.62+Math.log10(stake+1)*.14)),count=stake>0?Math.max(1,Math.min(6,1+Math.floor(Math.log10(stake+1)*2))):2;softThud(0,.62*weight);chipClacks(count,.008,weight,.28)}
+// Trigger: player checks; two soft knuckle taps on felt/wood.
+function checkSound(){if(!audioReady())return;[0,.112].forEach((dt,i)=>{tone(151-i*8,.048,.045,"triangle",dt);noise(.034,.052,"lowpass",920,dt);noise(.022,.025,"bandpass",1250,dt+.002)})}
+// Trigger: player calls; short felt slide plus one or two chips.
+function callSound(){if(!audioReady())return;noise(.078,.055,"lowpass",760,0);noise(.045,.026,"bandpass",1550,.018);chipClacks(2,.035,.78,.22)}
+// Trigger: player raises; confident cluster and stack impact.
+function raiseSound(amount=0){if(!audioReady())return;noise(.09,.07,"lowpass",560,0);softThud(.025,1.05);chipClacks(4,.018,1.02,.42)}
+// Trigger: player moves all chips in; heavier stereo cascade.
+function allInSound(){if(!audioReady())return;noise(.19,.095,"lowpass",440,0);softThud(.045,1.35);chipClacks(8,.018,1.12,.78)}
+// Trigger: player folds; quiet card sweep, no hard click.
+function foldSound(){if(!audioReady())return;noise(.145,.052,"bandpass",1850,0);noise(.105,.035,"lowpass",820,.025);noise(.07,.018,"highpass",3300,.055)}
+// Trigger: hand completes and the pot is collected.
+function winPotSound(){if(!audioReady())return;noise(.105,.045,"lowpass",690,0);chipClacks(5,.018,.72,.48)}
+// Trigger: active turn enters one of its last five seconds.
+function timerTick(){if(!audioReady())return;noise(.026,.018,"lowpass",1150,0);tone(178,.028,.012,"triangle",.001)}
+function uiClickSound(){if(audioReady()){noise(.018,.018,"bandpass",1750,0);tone(205,.025,.012,"triangle",0)}}
+function syncTableSounds(state){
+ const hand=state.hand,prev=previousSoundState;
+ if(hand){
+  if(!prev||!prev.hand||hand.number!==prev.hand.number){setTimeout(dealCard,180)}
+  else if(prev.hand){
+   const oldBoard=prev.hand.board||[],newBoard=hand.board||[];
+   if(newBoard.length>oldBoard.length){if(newBoard.length-oldBoard.length===3){setTimeout(dealCard,120);setTimeout(dealCard,165);setTimeout(dealCard,210)}else setTimeout(dealCard,120)}
+   const a=hand.lastAction,b=prev.hand.lastAction;
+   if(a&&(!b||a.playerId!==b.playerId||a.action!==b.action||a.amount!==b.amount)){
+    if(a.action==="bet")chipBet(a.amount);else if(a.action==="call")callSound();else if(a.action==="raise")raiseSound(a.amount);else if(a.action==="all_in")allInSound();else if(a.action==="check")checkSound();else if(a.action==="fold")foldSound()
+   }
+   if(hand.status==="complete"&&prev.hand.status!=="complete")winPotSound()
+  }
+ }
+ previousSoundState={hand:hand?{number:hand.number,status:hand.status,board:[...(hand.board||[])],lastAction:hand.lastAction?{...hand.lastAction}:null,currentPlayerId:hand.currentPlayerId}:null}
+}
+function cardNode(card,back=false,delay=0,animate=false){
+ const el=document.createElement("div");
+ el.className="card"+(back?" back":((card.suit==="hearts"||card.suit==="diamonds")?" red":""))+(animate?" deal-slow":"");
+ if(back){
+  el.setAttribute("aria-label","Рубашка карты");
+ }else{
+  const ranks={11:"J",12:"Q",13:"K",14:"A"};
+  const suits={spades:"♠",hearts:"♥",diamonds:"♦",clubs:"♣"};
+  const rank=String(ranks[card.rank]||card.rank);
+  const suit=suits[card.suit]||"♠";
+  el.setAttribute("aria-label",rank+suit);
+  el.innerHTML='<span class="card-corner card-corner-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="simple-card-face">'+suit+'</span><span class="card-corner card-corner-bottom"><b>'+rank+'</b><i>'+suit+'</i></span>';
+ }
+ if(animate)el.style.animationDelay=delay+"ms";
+ return el
+}
+function enterRoom(code,host){roomCode=code;isHost=host;try{localStorage.setItem("hp_room_session",JSON.stringify({code,playerName:$("nickname").value.trim()||localStorage.getItem("hp_player_name")||"",host:!!host}))}catch{} $("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("codeLabel").textContent=code;$("hostActions").classList.toggle("hidden",!host)}
+
+function renderChipStacks(container,amount,bigBlind,isPot=false){
+ const value=Math.max(0,Math.floor(Number(amount)||0));
+ const unit=Math.max(1,Math.floor(Number(bigBlind)||20));
+ const denoms=[{v:unit*25,c:"black",n:"25 BB"},{v:unit*5,c:"blue",n:"5 BB"},{v:unit,c:"green",n:"1 BB"}];
+ let rest=value;container.replaceChildren();
+ denoms.forEach(d=>{
+  const count=Math.floor(rest/d.v);rest-=count*d.v;
+  if(!count)return;
+  const col=document.createElement("div");col.className="chip-column";
+  const shown=Math.min(count,isPot?12:8);
+  for(let i=0;i<shown;i++){const chip=document.createElement("i");chip.className="stack-chip "+d.c;col.append(chip)}
+  const label=document.createElement("span");label.className="chip-denom";label.textContent=(count>shown?shown+"×":"")+d.n;col.append(label);
+  container.append(col);
+ });
+ if(rest>0){const col=document.createElement("div");col.className="chip-column";const chip=document.createElement("i");chip.className="stack-chip red";col.append(chip);const label=document.createElement("span");label.className="chip-denom";label.textContent=rest.toLocaleString("ru-RU");col.append(label);container.append(col)}
+ if(value>0)container.dataset.amount=String(value);else container.dataset.amount="0";
+}
+function cardKey(c){return c?"face:"+cardLabel(c):"back"}
+function syncCardRow(container,cards,back=false,animate=false){
+ const wanted=(cards||[]).map(c=>back?"back":cardKey(c));
+ const current=[...container.children].map(n=>n.dataset.cardKey);
+ if(current.length===wanted.length&&current.every((v,i)=>v===wanted[i]))return;
+ // Replace only when the actual cards change (normally once, at a new hand).
+ container.replaceChildren(...(cards||[]).map((c,i)=>{const n=cardNode(c,back,0,animate);n.dataset.cardKey=wanted[i];return n}));
+}
+function makeSeat(p){
+ const seat=document.createElement("div");seat.className="seat";seat.dataset.playerId=p.id;
+ const line=document.createElement("div");line.className="playerline";
+ const clock=document.createElement("div");clock.className="seat-clock";clock.hidden=true;clock.setAttribute("aria-live","polite");
+ const avatar=document.createElement("div");avatar.className="avatar";
+ const name=document.createElement("div");name.className="seat-name";
+ const dealer=document.createElement("span");dealer.className="dealer";dealer.textContent="D";dealer.hidden=true;
+ line.append(clock,avatar,name,dealer);seat.append(line);
+ const stack=document.createElement("div");stack.className="stack";seat.append(stack);
+ const meta=document.createElement("div");meta.className="seat-meta";seat.append(meta);
+ const bet=document.createElement("div");bet.className="chip-stack";seat.append(bet);
+ const cards=document.createElement("div");cards.className="cards";seat.append(cards);
+ const winner=document.createElement("div");winner.className="winner-badge";winner.textContent="★ WINNER";winner.hidden=true;seat.append(winner);
+ const actionBadge=document.createElement("div");actionBadge.className="action-badge";actionBadge.hidden=true;actionBadge.setAttribute("aria-live","polite");seat.append(actionBadge);
+ return seat;
+}
+function updateSeat(seat,p,state,isNewHand){
+ const winners=state.hand&&state.hand.status==="complete"&&Array.isArray(state.hand.winners)?state.hand.winners:[];
+ const won=winners.some(w=>w.playerId===p.id);
+ seat.className="seat"+(p.id===myId?" me":"")+(state.hand&&state.hand.currentPlayerId===p.id?" turn":"")+(won?" winner-seat":"");
+ const winnerBadge=seat.querySelector(".winner-badge");
+ if(winnerBadge)winnerBadge.hidden=!won;
+ const [line,stack,meta,bet,cards]=seat.children;
+ const [clock,avatar,name,dealer]=line.children;
+ const portraitKey=String(p.id||p.name||"player");
+  if(avatar.dataset.portraitKey!==portraitKey){
+   avatar.dataset.portraitKey=portraitKey;
+   const palettes=[["#294d68","#d9a77d","#20212a","#e0b65f"],["#665044","#edc39a","#33251f","#83a9a0"],["#3c5960","#9b6549","#171b27","#c47e63"],["#57466d","#e2b58f","#3a2528","#8eb3d1"],["#52633e","#c98e69","#29201c","#d2ad71"],["#694d43","#f0cba6","#604437","#9aafce"]];
+   let hash=0;for(let i=0;i<portraitKey.length;i++)hash=(hash*31+portraitKey.charCodeAt(i))>>>0;
+   const [bg,skin,hair,shirt]=palettes[hash%palettes.length];
+   const hairShape=hash%3===0?"M23 32c-2-15 5-23 17-23 13 0 20 9 17 24l-5-7-4-7c-8 5-15 6-24 5z":hash%3===1?"M22 30c-2-14 5-22 18-22 12 0 20 8 18 23l-5-3-3-9c-9 5-18 6-27 4z":"M21 34c-3-17 6-26 19-26 14 0 22 11 17 27l-6-9c-8 2-17 1-25-3z";
+   avatar.innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true" focusable="false"><defs><linearGradient id="bg'+hash+'" x2=".15" y2="1"><stop stop-color="'+bg+'"/><stop offset=".58" stop-color="#17201d"/><stop offset="1" stop-color="#080c0a"/></linearGradient><linearGradient id="shirt'+hash+'" x2=".2" y2="1"><stop stop-color="'+shirt+'"/><stop offset=".55" stop-color="#26332d"/><stop offset="1" stop-color="#090e0c"/></linearGradient><linearGradient id="skin'+hash+'" x2=".8" y2="1"><stop stop-color="#ffe0bd"/><stop offset=".42" stop-color="'+skin+'"/><stop offset="1" stop-color="#81543e"/></linearGradient><linearGradient id="hair'+hash+'" x2=".2" y2="1"><stop stop-color="#776052"/><stop offset=".35" stop-color="'+hair+'"/><stop offset="1" stop-color="#100d0c"/></linearGradient><radialGradient id="rim'+hash+'"><stop stop-color="#fff0c8" stop-opacity=".28"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient></defs><rect width="80" height="80" fill="url(#bg'+hash+')"/><ellipse cx="40" cy="39" rx="39" ry="43" fill="url(#rim'+hash+')"/><path d="M5 82c1-17 11-27 25-30l10 8 10-8c14 3 24 13 25 30Z" fill="#080b09" stroke="#b48b50" stroke-opacity=".55" stroke-width="2"/><path d="M9 82c3-17 13-25 27-27l4 5 4-5c14 2 24 10 27 27Z" fill="url(#shirt'+hash+')"/><path d="m27 57 13 12 13-12-5-5H32Z" fill="#e1d2b2" opacity=".8"/><path d="m35 56 5 13 5-13-5-4Z" fill="#17231f"/><path d="M32 49h16v13H32z" fill="url(#skin'+hash+')"/><path d="M23 32c-2-9 4-21 17-22 13 0 19 11 17 23l-3 13c-2 9-9 14-14 14s-12-5-14-14Z" fill="#100d0c" opacity=".5"/><ellipse cx="40" cy="34" rx="17" ry="21" fill="url(#skin'+hash+')"/><ellipse cx="23" cy="37" rx="3" ry="6" fill="'+skin+'"/><ellipse cx="57" cy="37" rx="3" ry="6" fill="'+skin+'"/><path d="'+hairShape+'" fill="url(#hair'+hash+')"/><path d="M25 29c4-5 10-8 16-8 7 0 12 3 15 8" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="2"/><path d="M30 35q4-3 8 0M43 35q4-3 8 0" stroke="#35251f" stroke-width="2.1" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="37" rx="1.7" ry="2" fill="#171513"/><ellipse cx="47" cy="37" rx="1.7" ry="2" fill="#171513"/><circle cx="35.5" cy="36.3" r=".55" fill="#fff"/><circle cx="47.5" cy="36.3" r=".55" fill="#fff"/><path d="m40 38-2 7 3 1" stroke="#9a654c" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M35 49q5 3 10 0" stroke="#713e37" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M28 42q-1 7 3 11M52 42q1 7-3 11" stroke="#fff1d9" stroke-opacity=".22" stroke-width="2" fill="none"/><path d="M12 80q5-13 18-18M68 80q-5-13-18-18" stroke="#ffffff" stroke-opacity=".2" stroke-width="1.5" fill="none"/><path d="M8 16q17-13 35-12" stroke="#fff" stroke-opacity=".13" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  }
+  avatar.setAttribute("aria-label","Портрет игрока "+p.name);
+ avatar.setAttribute("aria-label","Игрок "+p.name);
+ name.textContent=p.name+(p.id===myId?" · ВЫ":p.isBot?" · БОТ":"");
+ dealer.hidden=!(state.hand&&state.hand.dealerPlayerId!=null&&String(state.hand.dealerPlayerId)===String(p.id));
+ stack.textContent=p.stack.toLocaleString("ru-RU");
+
+ meta.textContent=p.isBot?"КОМПЬЮТЕР":p.folded?"ФОЛД":p.allIn?"ALL-IN":state.hand&&p.streetContribution>0?"В игре":"За столом";
+ const betKey=String(p.streetContribution||0);
+ if(bet.dataset.amount!==betKey){
+  bet.dataset.amount=betKey;bet.replaceChildren();
+  if(p.streetContribution>0){
+   const colors=["red","blue","black","gold"],count=Math.min(5,Math.max(1,Math.ceil(p.streetContribution/20)));
+   for(let i=0;i<count;i++){const chip=document.createElement("span");chip.className="chip "+colors[(p.seat+i)%colors.length];bet.append(chip)}
+   const amount=document.createElement("span");amount.className="bet-label";amount.textContent=p.streetContribution.toLocaleString("ru-RU");bet.append(amount);
+  }
+ }
+ if(p.holeCards)syncCardRow(cards,p.holeCards,false,isNewHand);
+ else if(state.hand&&state.hand.status==="playing"&&!p.folded)syncCardRow(cards,[null,null],true,isNewHand);
+ else if(cards.childElementCount)cards.replaceChildren();
+
+}
+function clearActionBadges(){
+ actionBadgeTimers.forEach(timer=>{clearTimeout(timer.hide);clearTimeout(timer.remove)});actionBadgeTimers.clear();
+ document.querySelectorAll("#seats .action-badge").forEach(el=>{el.hidden=true;el.classList.remove("is-hiding","action-check","action-call","action-bet","action-raise","action-all-in","action-fold")});
+}
+function actionBadgeSignature(hand,action){return [hand.number??"",action.playerId??"",action.action??"",action.amount??""].join("|")}
+function showActionBadge(playerId,action){
+ const seat=[...document.querySelectorAll("#seats .seat")].find(el=>String(el.dataset.playerId)===String(playerId));
+ if(!seat)return;
+ let badge=seat.querySelector(".action-badge");
+ if(!badge){badge=document.createElement("div");badge.className="action-badge";badge.setAttribute("aria-live","polite");seat.append(badge)}
+ const raw=String(action.action||action.type||action.name||"").toLowerCase().replace(/[ -]/g,"_");
+ const aliases={check:"ЧЕК",checked:"ЧЕК",call:"КОЛЛ",called:"КОЛЛ",bet:"БЕТ",raise:"РЕЙЗ",raised:"РЕЙЗ",all_in:"ОЛЛ-ИН",allin:"ОЛЛ-ИН",fold:"ФОЛД",folded:"ФОЛД"};
+ const label=aliases[raw];if(!label)return;
+ const key=raw==="allin"?"all_in":raw;
+ const amount=Number(action.amount??action.total??action.bet)||0;
+ badge.textContent=label+(amount>0&&!["check","checked","fold","folded"].includes(raw)?" · "+amount.toLocaleString("ru-RU"):"");
+ badge.className="action-badge"+(key==="all_in"||key==="allin"?" action-all-in":key==="fold"||key==="folded"?" action-fold":" action-"+key);
+ badge.removeAttribute("hidden");badge.style.setProperty("display","flex","important");badge.style.setProperty("opacity","1","important");badge.style.setProperty("visibility","visible","important");badge.style.setProperty("z-index","80","important");badge.style.pointerEvents="none";
+ badge.classList.remove("is-hiding");void badge.offsetWidth;
+ const id=String(playerId),old=actionBadgeTimers.get(id);if(old){clearTimeout(old.hide);clearTimeout(old.remove)}
+ const hide=setTimeout(()=>badge.classList.add("is-hiding"),3200);
+ const remove=setTimeout(()=>{badge.style.removeProperty("display");badge.style.removeProperty("opacity");badge.style.removeProperty("visibility");badge.style.removeProperty("z-index");badge.setAttribute("hidden","");badge.classList.remove("is-hiding")},3600);
+ actionBadgeTimers.set(id,{hide,remove});
+}
+function syncActionBadges(state,isNewHand,previousHand){
+ const hand=state.hand;
+ const streetChanged=Boolean(hand&&previousHand&&hand.number===previousHand.number&&hand.street!==previousHand.street);
+ if(!hand){clearActionBadges();actionBadgeLastKey="";return}
+ if(isNewHand||streetChanged){
+  clearActionBadges();
+  actionBadgeLastKey=hand.lastAction?actionBadgeSignature(hand,hand.lastAction):"";
+  return;
+ }
+ const action=hand.lastAction;if(!action)return;
+ const signature=actionBadgeSignature(hand,action);
+ if(signature!==actionBadgeLastKey){actionBadgeLastKey=signature;showActionBadge(action.playerId,action)}
+}
+function render(state){
+ if(typeof state.isHost==="boolean")isHost=state.isHost;
+ $("hostActions").classList.toggle("hidden",!isHost||Boolean(state.hand&&state.hand.status==="playing"));
+ const previousHand=lastState&&lastState.hand;
+ const isNewHand=Boolean(state.hand&&(!previousHand||previousHand.number!==state.hand.number));
+ syncTableSounds(state);
+ lastState=state;
+ const seats=$("seats"), existing=new Map([...seats.children].map(n=>[n.dataset.playerId,n]));
+ const ordered=[];
+ for(const p of state.players){
+  let seat=existing.get(p.id);
+  if(!seat)seat=makeSeat(p);
+  updateSeat(seat,p,state,isNewHand);
+  ordered.push(seat);
+ }
+ // Reorder existing seat nodes without destroying them; player cards stay mounted.
+ ordered.sort((a,b)=>Number(a.dataset.playerId===myId)-Number(b.dataset.playerId===myId));
+  const own=ordered.findIndex(node=>String(node.dataset.playerId)===String(myId));
+ const anchor=own>=0?own:0;
+ ordered.forEach((node,index)=>{
+  const relative=(index-anchor+ordered.length)%ordered.length;
+  const angle=(90+relative*360/Math.max(1,ordered.length))*Math.PI/180;
+  node.style.setProperty("--seat-x",(50+38*Math.cos(angle)).toFixed(2)+"%");
+  const seatRadiusY=window.matchMedia("(max-width:700px)").matches?39:38;
+  node.style.setProperty("--seat-y",(50+seatRadiusY*Math.sin(angle)).toFixed(2)+"%");
+ });
+ ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
+ while(seats.children.length>ordered.length)seats.lastElementChild.remove();
+ syncActionBadges(state,isNewHand,previousHand);
+
+ $("pot").textContent="БАНК · "+(state.hand?state.hand.pot:0).toLocaleString("ru-RU");
+ const potChips=$("potChips");if(potChips)renderChipStacks(potChips,state.hand?state.hand.pot:0,state.bigBlind||20,true);
+
+ const board=$("board");
+ if(isNewHand)board.replaceChildren();
+ if(state.hand){
+  const wanted=state.hand.board;
+  while(board.children.length>wanted.length)board.lastElementChild.remove();
+  wanted.forEach((c,i)=>{
+   const key=cardKey(c),old=board.children[i];
+   if(old&&old.dataset.cardKey===key)return;
+   const node=cardNode(c,false,0,true);node.dataset.cardKey=key;
+   if(old)board.replaceChild(node,old);else board.append(node);
+  });
+ }else if(board.childElementCount)board.replaceChildren();
+ const hand=state.hand;
+ if(!hand)$("gameStatus").textContent="Ожидание начала раздачи";
+ else if(hand.status==="complete"){
+  const winners=(hand.winners||[]).map(w=>{const p=state.players.find(x=>x.id===w.playerId);return (p?p.name:"Игрок")+" +"+w.amount+" ("+w.handName+")"}).join(" · ");
+  $("gameStatus").textContent=winners||"Раздача завершена";
+ }else{
+  const actor=state.players.find(p=>p.id===hand.currentPlayerId);
+  $("gameStatus").textContent=hand.street.toUpperCase()+" · "+(actor?"Ход: "+actor.name:"Ожидание")+" · Ставка: "+hand.currentBet;
+ }
+ const me=state.players.find(p=>p.id===myId);
+ const myTurn=Boolean(hand&&hand.status==="playing"&&hand.currentPlayerId===myId);
+ $("playerActions").classList.toggle("hidden",!myTurn);
+ $("raiseToggle").classList.toggle("hidden",!myTurn);
+ $("raiseField").classList.toggle("hidden",!myTurn||$("raiseField").dataset.open!=="yes");
+ $("hostActions").classList.toggle("hidden",!isHost||Boolean(hand&&hand.status==="playing"));
+ if(myTurn&&me){
+  const call=Math.max(0,hand.currentBet-me.streetContribution);
+  $("checkCall").textContent=call>0?"КОЛЛ · "+call:"ЧЕК";
+  $("checkCall").onclick=()=>socket.emit("playerAction",{action:call>0?"call":"check"});
+  const max=me.streetContribution+me.stack;
+  const min=Math.min(max,Math.max(1,hand.currentBet===0?hand.minRaise:hand.currentBet+hand.minRaise));
+  const half=Math.min(max,Math.max(min,hand.currentBet+Math.ceil((hand.pot+call)/2)));
+  const pot=Math.min(max,Math.max(min,hand.currentBet+hand.pot+call));
+  $("raiseAmount").min=min;$("raiseAmount").max=max;$("raiseSlider").min=min;$("raiseSlider").max=Math.max(min,max);
+  $("raiseLimits").textContent="Мин. "+min.toLocaleString("ru-RU")+" · Макс. "+max.toLocaleString("ru-RU");
+  if(!$("raiseField").dataset.userEdited)setRaiseValue(pot);
+  document.querySelectorAll("[data-raise-preset]").forEach(b=>b.onclick=()=>setRaiseValue(b.dataset.raisePreset==="min"?min:b.dataset.raisePreset==="half"?half:b.dataset.raisePreset==="pot"?pot:max));
+ }else{$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""}
+}
+socket.on("connect",()=>{myId=socket.id;try{const saved=JSON.parse(localStorage.getItem("hp_room_session")||"null");if(saved&&saved.code&&saved.playerName){$("nickname").value=saved.playerName;socket.emit("resumeRoom",saved)}}catch{}});
+socket.on("disconnect",()=>toast("Соединение с сервером потеряно. Перезагрузи страницу."));
+socket.on("connect_error",()=>toast("Не удалось подключиться к серверу. Проверь интернет и обнови страницу."));
+socket.on("connected",()=>{});
+socket.on("roomCreated",({code})=>enterRoom(code,true));
+socket.on("roomJoined",({code})=>enterRoom(code,false));
+socket.on("roomResumed",({code,isHost})=>{enterRoom(code,isHost);toast("Ты вернулся за свой стол")});
+socket.on("tableState",render);
+socket.on("actionError",({message})=>toast(message));
+$("create").onclick=()=>{try{localStorage.setItem("hp_player_name",$("nickname").value.trim())}catch{}
+ const playerName=$("nickname").value.trim(),smallBlind=Number($("smallblind").value),bigBlind=Number($("bigblind").value);
+ if(!playerName)return toast("Введи свой ник");
+ if(!Number.isSafeInteger(smallBlind)||!Number.isSafeInteger(bigBlind)||smallBlind<1||bigBlind<=smallBlind)return toast("Проверь размеры блайндов");
+ socket.emit("createRoom",{playerName,tableName:$("tablename").value,smallBlind,bigBlind,maxPlayers:9});
+};
+$("join").onclick=()=>{const playerName=$("nickname").value.trim(),code=$("roomcode").value.trim();try{localStorage.setItem("hp_player_name",playerName)}catch{}if(!playerName)return toast("Введи свой ник");if(!code)return toast("Введи код стола");socket.emit("joinRoom",{playerName,code})};
+$("start").onclick=()=>{if(!socket.connected)return toast("Нет соединения с сервером");if(!isHost)return toast("Начать раздачу может только создатель стола");socket.emit("startHand")};
+$("addBot").onclick=()=>{if(!socket.connected)return toast("Нет соединения с сервером");if(!isHost)return toast("Добавлять ботов может только создатель стола");socket.emit("addBot",{count:1})};
+$("fold").onclick=()=>socket.emit("playerAction",{action:"fold"});
+$("allin").onclick=()=>socket.emit("playerAction",{action:"all_in"});
+function setRaiseValue(value){const input=$("raiseAmount"),slider=$("raiseSlider"),min=Number(input.min),max=Number(input.max),v=Math.max(min,Math.min(max,Math.round(Number(value)||min)));input.value=v;slider.value=v;$("raisePreview").textContent=v.toLocaleString("ru-RU")+" фишек";$("raiseField").dataset.userEdited="yes"}
+$("raiseToggle").onclick=()=>{$("raiseField").dataset.open=$("raiseField").dataset.open==="yes"?"":"yes";$("raiseField").classList.toggle("hidden",$("raiseField").dataset.open!=="yes")};
+$("raiseAmount").oninput=()=>setRaiseValue($("raiseAmount").value);
+$("raiseSlider").oninput=()=>setRaiseValue($("raiseSlider").value);
+$("raise").onclick=()=>{const amount=Number($("raiseAmount").value),min=Number($("raiseAmount").min),max=Number($("raiseAmount").max);if(!Number.isSafeInteger(amount)||amount<min||amount>max)return toast("Выбери сумму в допустимом диапазоне");socket.emit("playerAction",{action:lastState&&lastState.hand&&lastState.hand.currentBet>0?"raise":"bet",amount});$("raiseField").dataset.open="";$("raiseField").dataset.userEdited=""};
+// The first real user gesture unlocks/resumes AudioContext; audio stays muted until enabled.
+document.addEventListener("pointerdown",unlockAudio,{once:true,capture:true});
+document.addEventListener("keydown",unlockAudio,{once:true,capture:true});
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;unlockAudio();if(audioMaster)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
+// Tactile click for interface controls; poker action sounds are driven by server state.
+document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle")uiClickSound()},true);
+$("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};
+$("roomcode").addEventListener("input",e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6));
+</script>
+</body>
+</html>
+
+<!-- Render auto-deploy verification: 2026-12-16 -->

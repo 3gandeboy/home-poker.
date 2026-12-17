@@ -1,0 +1,17 @@
+{
+  "name": "home-poker-v2",
+  "version": "2.0.0",
+  "private": true,
+  "description": "HOME POKER v2 isolated Texas Hold'em engine",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}
