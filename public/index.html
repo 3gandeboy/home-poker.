@@ -234,6 +234,61 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 @keyframes badgeOut{to{opacity:0;transform:translate(-50%,-4px) scale(.94);visibility:hidden}}
 @media(max-width:480px){.action-badge{top:-29px;padding:4px 8px;font-size:9px}}
 
+
+/* FINAL PLAYER-SEAT OVERRIDE: transparent layout wrappers only.
+   Name/stack plaques and the circular avatar keep their own styling. */
+#players > .player,
+#players > .seat,
+#players > .player-seat,
+#players > .player-slot,
+#players > .player-box,
+#players > .player-area,
+#players > .player-wrap,
+#players .player.active,
+#players .player.current-turn,
+#players .player.is-active {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+}
+#players > .player::before,
+#players > .player::after,
+#players > .seat::before,
+#players > .seat::after,
+#players > .player-seat::before,
+#players > .player-seat::after,
+#players > .player-slot::before,
+#players > .player-slot::after,
+#players > .player-box::before,
+#players > .player-box::after,
+#players > .player-area::before,
+#players > .player-area::after,
+#players > .player-wrap::before,
+#players > .player-wrap::after {
+  content: none !important;
+  display: none !important;
+}
+/* Active turn glow is restricted to the avatar circle. */
+#players > .player.active .avatar {
+  box-shadow: 0 0 0 2px #f4d88b, 0 0 17px 5px #e6bd5d77, 0 8px 14px #0009 !important;
+}
+#players > .player.active .name,
+#players > .player.active .info {
+  background: linear-gradient(180deg,#25251f,#10120f);
+  border: 1px solid #76613a;
+  box-shadow: 0 3px 8px #0008;
+}
+
 </style>
 </head>
 <body>
