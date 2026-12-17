@@ -105,8 +105,9 @@ test("a disconnected player is not dealt into a new hand", () => {
   disconnectPlayer(table, "c");
   const cPlayer = table.players.find((p) => p.id === "c");
   assert.equal(cPlayer.connected, false);
-  assert.deepEqual(cPlayer.holeCards, []);
-  // End the hand and start another one: the disconnected seat stays out.
+  // A player who disconnects mid-hand keeps the cards already dealt to that hand.
+  assert.equal(cPlayer.holeCards.length, 2);
+  // After the hand ends, the disconnected seat is not dealt into the next hand.
   table.hand.status = "complete";
   startHand(table);
   assert.deepEqual(cPlayer.holeCards, []);
@@ -130,7 +131,7 @@ test("runs out the board when only one player can still act and conserves chips"
   act(table, "b", "call");
   assert.equal(table.hand.currentPlayerId, "c");
 
-  assert.throws(() => act(table, "c", "bet", 20), /No opponent can call/);
+  assert.throws(() => act(table, "c", "raise", 20), /No opponent can call/);
   act(table, "c", "check");
 
   assert.equal(table.hand.status, "complete");
