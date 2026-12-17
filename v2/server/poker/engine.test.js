@@ -267,3 +267,24 @@ test("a short all-in raise does not reopen betting for players who already acted
   act(table, "b", "call");
   assert.equal(table.hand.street, "turn");
 });
+
+
+test("a full raise reopens betting for players who acted earlier", () => {
+  const table = createTable({ id: "full-raise-reopens", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 100 });
+  addPlayer(table, { id: "b", name: "B", stack: 100 });
+  addPlayer(table, { id: "c", name: "C", stack: 70 });
+  startHand(table);
+
+  act(table, "a", "call");
+  act(table, "b", "call");
+  act(table, "c", "check");
+  act(table, "b", "bet", 20);
+  act(table, "a", "call");
+  act(table, "c", "raise", 40);
+
+  assert.equal(table.hand.currentPlayerId, "a");
+  act(table, "a", "raise", 60);
+  assert.equal(table.hand.currentBet, 60);
+  assert.equal(table.hand.currentPlayerId, "b");
+});
