@@ -106,6 +106,34 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .turn-timer.urgent{border-color:#b94d42;color:#ffb1a6}
 .turn-timer.urgent:before{background:#ff6557;box-shadow:0 0 9px #ff6557}
 
+
+/* ACTION BADGES — compact poker speech bubbles */
+.player{overflow:visible}
+.action-badge{
+  position:absolute;left:50%;top:-31px;transform:translate(-50%,5px) scale(.94);
+  display:none;align-items:center;justify-content:center;white-space:nowrap;
+  min-height:25px;padding:5px 10px;border-radius:8px;
+  border:1px solid #c6a45e;background:linear-gradient(180deg,#30291e,#11130f);
+  color:#f6dfa0;font-size:10px;font-weight:900;letter-spacing:.8px;
+  text-shadow:0 1px 3px #000;box-shadow:0 5px 12px #000b,inset 0 1px #fff2;
+  z-index:80;pointer-events:none;opacity:0;visibility:hidden;
+}
+.action-badge:after{
+  content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;
+  background:#17150f;border-right:1px solid #c6a45e;border-bottom:1px solid #c6a45e;
+  transform:translateX(-50%) rotate(45deg);
+}
+.action-badge.show{
+  display:flex!important;opacity:1!important;visibility:visible!important;
+  transform:translate(-50%,0) scale(1);animation:badgeIn .18s ease-out both;
+}
+.action-badge.fade{animation:badgeOut .28s ease-in forwards}
+.action-badge.all-in{border-color:#e39a43;color:#ffd18a;background:linear-gradient(180deg,#57351d,#21150d);box-shadow:0 0 13px #d9822c66,0 5px 12px #000b}
+.action-badge.fold{border-color:#8b7770;color:#d9c6bd}
+@keyframes badgeIn{from{opacity:0;transform:translate(-50%,5px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes badgeOut{to{opacity:0;transform:translate(-50%,-4px) scale(.94);visibility:hidden}}
+@media(max-width:480px){.action-badge{top:-29px;padding:4px 8px;font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -250,6 +278,80 @@ function cardHTML(card) {
     '<span class="corner bottom">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span></div>';
 }
 
+
+const actionBadgeTimers = new Map();
+let lastActionKey = null;
+let lastRenderedPhase = null;
+
+function clearActionBadges() {
+  for (const timer of actionBadgeTimers.values()) clearTimeout(timer);
+  actionBadgeTimers.clear();
+  document.querySelectorAll(".action-badge").forEach(el => {
+    el.classList.remove("show","fade","all-in","fold");
+    el.style.display = "none";
+    el.textContent = "";
+  });
+  lastActionKey = null;
+}
+
+function showActionBadge(seat, text, type) {
+  const playerEl = [...document.querySelectorAll(".player")].find(el =>
+    el.dataset.playerId === String(seat)
+  );
+  if (!playerEl) return;
+  const badge = playerEl.querySelector(".action-badge");
+  if (!badge) return;
+
+  const oldTimer = actionBadgeTimers.get(String(seat));
+  if (oldTimer) clearTimeout(oldTimer);
+
+  badge.classList.remove("show","fade","all-in","fold");
+  badge.textContent = text;
+  badge.style.cssText += ";display:flex!important;opacity:1!important;visibility:visible!important;z-index:80;pointer-events:none";
+  if (type === "all-in") badge.classList.add("all-in");
+  if (type === "fold") badge.classList.add("fold");
+  void badge.offsetWidth;
+  badge.classList.add("show");
+
+  const timer = setTimeout(() => {
+    badge.classList.remove("show");
+    badge.classList.add("fade");
+    setTimeout(() => {
+      if (!badge.classList.contains("show")) {
+        badge.classList.remove("fade","all-in","fold");
+        badge.style.display = "none";
+      }
+    }, 300);
+    actionBadgeTimers.delete(String(seat));
+  }, 3400);
+  actionBadgeTimers.set(String(seat), timer);
+}
+
+function consumeLastAction(hand, phase) {
+  if (lastRenderedPhase && phase !== lastRenderedPhase) clearActionBadges();
+  lastRenderedPhase = phase;
+  const action = hand && hand.lastAction;
+  if (!action || !action.id) return;
+  const key = String(action.id);
+  if (key === lastActionKey) return;
+  lastActionKey = key;
+  const labels = {
+    check: "ЧЕК", call: "КОЛЛ", raise: "РЕЙЗ", bet: "БЕТ",
+    fold: "ФОЛД", allin: "ОЛЛ-ИН", "all-in": "ОЛЛ-ИН"
+  };
+  const kind = String(action.action || "").toLowerCase();
+  const type = kind === "fold" ? "fold" :
+    (kind === "allin" || action.allIn ? "all-in" : kind);
+  let label = labels[kind] || "ДЕЙСТВИЕ";
+  if (type === "all-in") label = "ОЛЛ-ИН";
+  if (Number(action.amount) > 0 && ["call","raise","bet","allin","all-in"].includes(kind)) {
+    label += " · " + Number(action.amount);
+  } else if (type === "all-in" && Number(action.amount) > 0) {
+    label += " · " + Number(action.amount);
+  }
+  showActionBadge(action.playerId, label, type);
+}
+
 function render() {
   if (!room) return;
 
@@ -279,7 +381,8 @@ function render() {
       ["#3e5362","#1d2c37","#161313"]
     ][players.indexOf(player) % 9];
     const stack = bet > 0 ? '<div class="bet-stack"><i class="chip"></i><i class="chip"></i>'+(bet > 20 ? '<i class="chip"></i>' : '')+'</div><div class="bet-label">Ставка · '+bet+'</div>' : '';
-    return '<div class="player '+(active ? "active" : "")+'" style="--coat1:'+palette[0]+';--coat2:'+palette[1]+';--hair:'+palette[2]+'">'+
+    return '<div class="player '+(active ? "active" : "")+'" data-player-id="'+escapeHTML(player.id)+'" style="--coat1:'+palette[0]+';--coat2:'+palette[1]+';--hair:'+palette[2]+'">'+
+      '<div class="action-badge" aria-live="polite"></div>'+
       '<div class="avatar"><i class="hair"></i></div>'+
       '<div class="name">'+escapeHTML(player.nick || player.name || "Игрок")+
       (player.id === myId ? " · Вы" : "")+'</div>'+
@@ -312,6 +415,7 @@ function render() {
   $("callBtn").textContent = "КОЛЛ " + (need > 0 ? need : "");
   $("raiseBtn").disabled = !myTurn || !inGame;
   $("startBtn").disabled = players.length < 2;
+  consumeLastAction(hand, phase);
 }
 
 function updateTurnTimer() {
