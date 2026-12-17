@@ -1589,6 +1589,245 @@ body{background-color:#0c0c0d!important}
 .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){top:34%!important}
 .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){top:88.5%!important}
 
+
+/* Mobile-first game viewport: preserve the approved desktop table styling. */
+.room-tool{
+ min-width:34px;height:34px;padding:0 9px;border:1px solid #55565b;
+ border-radius:9px;background:#252629;color:#e8e8eb;
+ font:700 10px/1 Arial,sans-serif;letter-spacing:.04em;
+ box-shadow:0 2px 6px #0008;white-space:nowrap;
+}
+.fullscreen-tool{font-size:20px;padding:0;width:36px}
+.exit-tool{border-color:#654747;background:#302426;color:#f0caca}
+#game:fullscreen{width:100vw;height:100dvh;max-height:100dvh;overflow:hidden;background:#0c0c0d}
+#game:fullscreen .winter-room{min-height:0}
+@media(max-width:600px){
+ html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+ body:has(#game:not(.hidden)){height:100dvh;max-height:100dvh;overflow:hidden}
+ body:has(#game:not(.hidden)) main{
+  box-sizing:border-box;width:100%;height:100dvh;max-height:100dvh;min-height:0;
+  margin:0;padding: max(4px,env(safe-area-inset-top)) 8px max(4px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:4px;overflow:hidden;
+ }
+ body:has(#game:not(.hidden))>.toast{bottom:calc(8px + env(safe-area-inset-bottom))}
+ body:has(#game:not(.hidden)) .top{
+  flex:0 0 24px;height:24px;min-height:24px;margin:0;padding:0 2px 4px;
+  align-items:center;gap:6px;
+ }
+ body:has(#game:not(.hidden)) .brand{font-size:12px;letter-spacing:.16em}
+ body:has(#game:not(.hidden)) .tag{font-size:7px;letter-spacing:.06em}
+ #game.poker-screen:not(.hidden){
+  box-sizing:border-box;flex:1 1 auto;min-height:0;height:auto;max-height:100%;
+  display:flex!important;flex-direction:column;gap:4px;overflow:hidden;
+ }
+ #game .club-roomline{
+  box-sizing:border-box;flex:0 0 38px;height:38px;min-height:38px;
+  width:100%;margin:0;padding:3px 7px;border-radius:9px;
+ }
+ #game .club-logo{font-size:10px;letter-spacing:.14em}
+ #game .club-head-right{gap:5px;min-width:0}
+ #game .room-code{font-size:11px;letter-spacing:.12em;padding:3px 5px}
+ #game .sound-jewel{width:30px;height:30px;min-width:30px;font-size:15px}
+ #game .room-tool{height:30px;min-width:30px;padding:0 6px;font-size:9px;border-radius:7px}
+ #game .fullscreen-tool{width:30px;min-width:30px;font-size:18px}
+ #game .exit-tool{font-size:8px;padding:0 6px}
+ #game .winter-room{
+  box-sizing:border-box;flex:1 1 auto;min-height:0;width:100%;max-width:none;
+  margin:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;
+ }
+ #game .table-wrap{
+  --seat-w:clamp(96px,28vw,130px);
+  box-sizing:border-box;position:relative;flex:0 1 auto;
+  width:min(94vw,920px);height:auto;min-height:0;max-height:58dvh;
+  aspect-ratio:1.65/1;margin:0 auto;isolation:isolate;overflow:visible;
+ }
+ #game .table-wrap>.table{
+  position:absolute!important;inset:0!important;width:100%;height:100%;
+  box-sizing:border-box;border-radius:50%/45%!important;
+ }
+ #game .table-wrap>.table:before,
+ #game .table-wrap>.table:after{border-radius:inherit!important}
+ #game .table-wrap .center{
+  position:absolute!important;inset:0!important;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;
+  display:block!important;transform:none!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;
+ }
+ #game .table-wrap .pot{
+  position:absolute!important;left:50%!important;top:4%!important;transform:translateX(-50%)!important;
+  height:22px!important;min-height:22px!important;margin:0!important;padding:0 8px!important;
+  font-size:10px!important;white-space:nowrap;z-index:8;
+ }
+ #game .table-wrap .pot-chips{display:none!important}
+ #game .table-wrap .board{
+  position:absolute!important;left:50%!important;top:58%!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;flex-flow:row nowrap!important;justify-content:center!important;
+  align-items:center!important;gap:clamp(4px,1.3vw,8px)!important;
+  width:max-content!important;max-width:100%!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;overflow:visible!important;z-index:9!important;
+ }
+ #game .table-wrap .board .card{
+  box-sizing:border-box!important;flex:0 0 clamp(34px,9vw,58px)!important;
+  width:clamp(34px,9vw,58px)!important;min-width:clamp(34px,9vw,58px)!important;max-width:clamp(34px,9vw,58px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  border-radius:5px!important;font-size:clamp(14px,4vw,22px)!important;
+ }
+ #game .table-wrap .board .card-corner{padding:3px!important;gap:0!important;line-height:1!important}
+ #game .table-wrap .board .card-corner b{font-size:clamp(14px,4vw,22px)!important}
+ #game .table-wrap .board .card-corner i{font-size:clamp(12px,3.6vw,20px)!important}
+ #game .table-wrap .status{
+  position:absolute!important;left:50%!important;top:72%!important;
+  transform:translateX(-50%)!important;width:max-content!important;max-width:94%;
+  margin:0!important;padding:0!important;font-size:9px!important;line-height:1.2!important;
+  white-space:nowrap!important;text-align:center!important;z-index:8;
+ }
+ #game .table-wrap #seats{position:absolute!important;inset:0!important;overflow:visible!important;z-index:12}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{
+  box-sizing:border-box!important;position:absolute!important;display:grid!important;
+  width:var(--seat-w)!important;min-width:var(--seat-w)!important;max-width:var(--seat-w)!important;
+  height:38px!important;min-height:38px!important;max-height:38px!important;
+  grid-template-rows:18px 18px!important;column-gap:2px!important;row-gap:0!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  border:1px solid #45454a!important;border-radius:7px!important;
+  background:#262629!important;box-shadow:0 2px 6px #0009!important;
+  transform:none!important;pointer-events:auto!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1){
+  left:2%!important;right:auto!important;top:8%!important;grid-template-columns:minmax(0,1fr) 32px!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){
+  left:auto!important;right:2%!important;top:8%!important;grid-template-columns:32px minmax(0,1fr)!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3){
+  left:50%!important;right:auto!important;top:auto!important;bottom:2%!important;
+  transform:translateX(-50%)!important;grid-template-columns:32px minmax(0,1fr)!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:before{content:none!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .playerline{display:contents!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .avatar{
+  box-sizing:border-box!important;position:static!important;grid-row:1/3!important;
+  width:clamp(30px,9vw,42px)!important;height:clamp(30px,9vw,42px)!important;
+  min-width:clamp(30px,9vw,42px)!important;min-height:clamp(30px,9vw,42px)!important;
+  max-width:clamp(30px,9vw,42px)!important;max-height:clamp(30px,9vw,42px)!important;
+  flex:0 0 clamp(30px,9vw,42px)!important;border:2px solid #8a8a90!important;
+  border-radius:50%!important;overflow:hidden!important;transform:none!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .avatar{grid-column:2!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .avatar,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .avatar{grid-column:1!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-name{
+  box-sizing:border-box!important;position:static!important;grid-row:1!important;min-width:0!important;max-width:none!important;
+  display:flex!important;align-items:center!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  margin:0!important;padding:0 4px!important;border:0!important;background:transparent!important;
+  color:#e5e5e8!important;font-size:clamp(9px,2.8vw,12px)!important;line-height:1.1!important;
+  white-space:nowrap!important;text-shadow:none!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .stack{
+  box-sizing:border-box!important;position:static!important;grid-row:2!important;min-width:0!important;
+  display:flex!important;align-items:center!important;margin:0!important;padding:0 4px!important;
+  color:#fff!important;font-size:clamp(11px,3.3vw,15px)!important;font-weight:800!important;
+  line-height:1.1!important;white-space:nowrap!important;text-shadow:none!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .seat-name,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .stack{grid-column:1!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .seat-name,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .stack,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .seat-name,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .stack{grid-column:2!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-meta{display:none!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards{
+  position:absolute!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;width:max-content!important;height:auto!important;
+  min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+  overflow:visible!important;z-index:14!important;flex-shrink:0!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card{
+  box-sizing:border-box!important;flex:0 0 clamp(26px,7vw,40px)!important;
+  width:clamp(26px,7vw,40px)!important;min-width:clamp(26px,7vw,40px)!important;max-width:clamp(26px,7vw,40px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  border-radius:4px!important;font-size:clamp(11px,3.2vw,17px)!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card-corner{padding:2px!important;gap:0!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card-corner b{font-size:clamp(11px,3.2vw,17px)!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .card-corner i{font-size:clamp(10px,3vw,16px)!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .cards .simple-card-face{display:none!important}
+ /* Bot hands sit directly below their seat plates, well above the central board. */
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .cards,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2) .cards{
+  left:50%!important;right:auto!important;top:calc(100% + 5px)!important;bottom:auto!important;
+  transform:translateX(-50%)!important;
+ }
+ /* The local hand sits beside the lower plate, leaving the status line unobstructed. */
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards{
+  left:auto!important;right:calc(100% + 4px)!important;top:50%!important;bottom:auto!important;
+  transform:translateY(-50%)!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .dealer{
+  position:absolute!important;top:-7px!important;right:-7px!important;left:auto!important;
+  width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;
+  background:#e0e0e0!important;border:1px solid #aaa!important;color:#111!important;
+  font-size:11px!important;font-weight:900!important;line-height:1!important;z-index:25!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .dealer[hidden]{display:none!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-clock{
+  position:absolute!important;top:-19px!important;left:3px!important;right:auto!important;
+  height:17px!important;min-width:max-content!important;padding:0 5px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #555!important;border-radius:9px!important;background:#292a2c!important;
+  color:#eee!important;font-size:10px!important;line-height:1!important;z-index:24!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-clock[hidden]{display:none!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .chip-stack:empty{display:none!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .chip-stack{
+  position:absolute!important;top:calc(100% + 4px)!important;bottom:auto!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;min-height:19px!important;height:19px!important;
+  padding:0 6px!important;border-radius:10px!important;background:#202023!important;border:1px solid #4a7c59!important;
+  z-index:18!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .action-badge,
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .winner-badge{
+  position:absolute!important;top:-19px!important;bottom:auto!important;left:auto!important;right:3px!important;
+  width:max-content!important;min-height:18px!important;padding:0 6px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #555!important;border-radius:9px!important;background:#202023!important;
+  color:#eee!important;font-size:10px!important;line-height:1!important;z-index:23!important;
+ }
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .action-badge[hidden],
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .winner-badge[hidden]{display:none!important}
+ #game .club-bottom{
+  box-sizing:border-box;position:relative;flex:0 0 56px;height:56px;min-height:56px;
+  width:100%;max-width:none;margin:0;padding:0 0 max(0px,env(safe-area-inset-bottom));
+ }
+ #game .game-controls{
+  box-sizing:border-box;display:flex;flex-flow:row nowrap;align-items:stretch;justify-content:center;
+  width:100%;height:54px;min-height:54px;margin:0;padding:4px;gap:5px;border-radius:10px;
+ }
+ #game .game-controls button{
+  box-sizing:border-box;flex:1 1 0;min-width:0;min-height:44px;height:44px;
+  padding:0 4px;font-size:10px;white-space:nowrap;
+ }
+ #game .game-controls .action-symbol{margin-right:3px;font-size:12px}
+ #game .club-bottom .host-actions{
+  box-sizing:border-box;display:flex;flex-flow:row nowrap;gap:6px;
+  width:100%;height:54px;margin:0;padding:4px;border-radius:10px;
+ }
+ #game .club-bottom .host-actions button{flex:1 1 0;min-width:0;min-height:44px;padding:0 5px;font-size:10px}
+ #game .raise-panel{
+  position:absolute;left:0;right:0;bottom:calc(100% + 5px);z-index:50;
+  max-width:none;margin:0;padding:10px;border-radius:12px;
+ }
+ #game .raise-presets{gap:4px;margin:8px 0}
+ #game .raise-presets button{font-size:9px;padding:8px 3px}
+ #game:fullscreen{width:100vw;height:100dvh;max-height:100dvh}
+}
+@media(max-width:380px){
+ #game .table-wrap{width:94vw;aspect-ratio:1.5/1}
+ #game .table-wrap .board{gap:4px!important}
+ #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat{width:clamp(96px,28vw,130px)!important;min-width:clamp(96px,28vw,130px)!important}
+}
+
 </style>
 </head>
 <body>
@@ -1613,7 +1852,7 @@ body{background-color:#0c0c0d!important}
   </section>
 
   <section id="game" class="hidden poker-screen">
-    <div class="club-roomline"><span class="club-logo">HOME POKER</span><div class="club-head-right"><span class="room-code" id="codeLabel">------</span><button class="sound-jewel" id="soundToggle" aria-pressed="false" title="Звук включён/выключен">♫</button></div></div>
+    <div class="club-roomline"><span class="club-logo">HOME POKER</span><div class="club-head-right"><span class="room-code" id="codeLabel">------</span><button class="sound-jewel" id="soundToggle" aria-pressed="false" title="Звук включён/выключен">♫</button><button class="room-tool fullscreen-tool" id="fullscreenToggle" type="button" aria-label="Открыть во весь экран" title="Открыть во весь экран">⛶</button><button class="room-tool exit-tool" id="exitGame" type="button" title="Выйти из игры">ВЫЙТИ</button></div></div>
 
     <!-- Центральная игровая зона: вертикальный стадион, сукно, декор и динамические места -->
     <div class="winter-room">
@@ -1985,6 +2224,28 @@ $("raise").onclick=()=>{const amount=Number($("raiseAmount").value),min=Number($
 // The first real user gesture unlocks/resumes AudioContext; audio stays muted until enabled.
 document.addEventListener("pointerdown",unlockAudio,{once:true,capture:true});
 document.addEventListener("keydown",unlockAudio,{once:true,capture:true});
+// Exit returns to the lobby. The existing server disconnect flow marks this seat disconnected.
+$("exitGame").onclick=()=>{
+ try{localStorage.removeItem("hp_room_session")}catch{}
+ roomCode=null;lastState=null;socket.disconnect();
+ $("game").classList.add("hidden");$("lobby").classList.remove("hidden");
+ socket.connect();
+};
+function syncFullscreenButton(){
+ const active=Boolean(document.fullscreenElement);
+ $("fullscreenToggle").textContent=active?"⤢":"⛶";
+ $("fullscreenToggle").title=active?"Выйти из полноэкранного режима":"Открыть во весь экран";
+ $("fullscreenToggle").setAttribute("aria-label",active?"Выйти из полноэкранного режима":"Открыть во весь экран");
+}
+$("fullscreenToggle").onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else if($("game").requestFullscreen)await $("game").requestFullscreen();
+  else toast("Полноэкранный режим не поддерживается этим браузером");
+ }catch(error){toast("Не удалось открыть полноэкранный режим. Попробуй в обычной вкладке браузера.")}
+ syncFullscreenButton();
+};
+document.addEventListener("fullscreenchange",syncFullscreenButton);
 $("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;unlockAudio();if(audioMaster)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
 // Tactile click for interface controls; poker action sounds are driven by server state.
 document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle")uiClickSound()},true);
