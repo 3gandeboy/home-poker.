@@ -52,3 +52,19 @@ test("best hand is selected from seven cards", () => {
 test("duplicate cards are rejected", () => {
   assert.throws(() => evaluateBest([c(2), c(2), c(3), c(4), c(5)]), /Duplicate/);
 });
+
+
+test("recognizes every standard five-card hand category", () => {
+  const cases = [
+    { name: "high_card", cards: [c(14), c(11, "hearts"), c(8, "clubs"), c(5, "diamonds"), c(2)] },
+    { name: "one_pair", cards: [c(10), c(10, "hearts"), c(8, "clubs"), c(5, "diamonds"), c(2)] },
+    { name: "two_pair", cards: [c(10), c(10, "hearts"), c(4, "clubs"), c(4, "diamonds"), c(2)] },
+    { name: "three_of_a_kind", cards: [c(7), c(7, "hearts"), c(7, "clubs"), c(11, "diamonds"), c(2)] },
+    { name: "straight", cards: [c(4), c(5, "hearts"), c(6, "clubs"), c(7, "diamonds"), c(8)] },
+    { name: "flush", cards: [c(2, "hearts"), c(5, "hearts"), c(8, "hearts"), c(11, "hearts"), c(13, "hearts")] },
+    { name: "full_house", cards: [c(9), c(9, "hearts"), c(9, "clubs"), c(4), c(4, "hearts")] },
+    { name: "four_of_a_kind", cards: [c(6), c(6, "hearts"), c(6, "clubs"), c(6, "diamonds"), c(14)] },
+    { name: "straight_flush", cards: [c(9), c(10), c(11), c(12), c(13)] }
+  ];
+  for (const item of cases) assert.equal(evaluateFive(item.cards).name, item.name);
+});
