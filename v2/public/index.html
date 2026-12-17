@@ -1222,6 +1222,18 @@ body{background-color:#0c0c0d!important}
  }
 }
 
+
+/* Bottom seat: keep clock and action toast beside the bar, never over the hole cards. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .seat-clock{
+ top:50%!important;left:calc(100% + 6px)!important;right:auto!important;
+ transform:translateY(-50%)!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .action-badge,
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1) .winner-badge{
+ top:calc(50% + 13px)!important;left:calc(100% + 6px)!important;
+ right:auto!important;bottom:auto!important;transform:none!important;
+}
+
 </style>
 </head>
 <body>
