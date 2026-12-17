@@ -172,6 +172,70 @@ body{background:#071526!important;background-image:radial-gradient(ellipse at 50
  .table-wrap .seat.me .cards .card{width:32px!important;height:45px!important}
 }
 
+
+/* User-requested cleanup: remove every chip graphic; sharpen card faces and give backs a proper casino pattern. */
+.table-wrap .pot-chips,
+.table-wrap .chip-stack,
+.table-wrap .chip-column,
+.table-wrap .stack-chip,
+.table-wrap .chip,
+.table-wrap .chip-denom{display:none!important}
+.table-wrap .seat .cards .card,
+.table-wrap .board .card{
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#fffefa 0%,#f8f4e9 58%,#e9e1d2 100%)!important;
+ border:1px solid #c9c0af!important;border-radius:5px!important;
+ color:#171d27!important;
+ box-shadow:0 3px 8px #0009,inset 0 0 0 1px #fff!important;
+ filter:none!important;opacity:1!important;
+ -webkit-font-smoothing:antialiased!important;text-rendering:geometricPrecision!important;
+}
+.table-wrap .seat .cards .card.back,
+.table-wrap .board .card.back{
+ background-color:#102d50!important;
+ background-image:
+  repeating-linear-gradient(45deg,transparent 0 5px,#d8bd7c 5px 6px,transparent 6px 11px),
+  repeating-linear-gradient(-45deg,transparent 0 5px,#d8bd7c 5px 6px,transparent 6px 11px),
+  radial-gradient(ellipse at center,#27547c 0%,#163b62 58%,#0a213c 100%)!important;
+ background-size:auto,auto,100% 100%!important;
+ border:2px solid #e6d3a4!important;
+ box-shadow:inset 0 0 0 2px #102a47,inset 0 0 0 4px #d4b978,0 3px 8px #000b!important;
+ color:transparent!important;
+}
+.table-wrap .seat .cards .card.back:before,
+.table-wrap .board .card.back:before{
+ content:"✦";position:absolute;inset:5px;display:grid;place-items:center;
+ border:1px solid #e5cf91;border-radius:2px;color:#f4dfaa;
+ font-family:Georgia,serif;font-size:17px;font-weight:400;
+ text-shadow:0 1px 2px #071a2c;
+}
+.table-wrap .seat .cards .card .card-corner,
+.table-wrap .board .card .card-corner{
+ color:inherit!important;font-family:Georgia,"Times New Roman",serif!important;
+ font-weight:900!important;line-height:1!important;letter-spacing:-.03em!important;
+ text-shadow:none!important;filter:none!important;opacity:1!important;
+}
+.table-wrap .seat .cards .card .card-corner b,
+.table-wrap .board .card .card-corner b{font-size:13px!important;font-weight:900!important}
+.table-wrap .seat .cards .card .card-corner i,
+.table-wrap .board .card .card-corner i{font-size:13px!important;font-style:normal!important}
+.table-wrap .seat .cards .card .simple-card-face,
+.table-wrap .board .card .simple-card-face{
+ display:block!important;font-family:"DejaVu Sans",Arial,sans-serif!important;
+ font-size:25px!important;line-height:1!important;font-weight:700!important;
+ color:inherit!important;text-shadow:none!important;filter:none!important;
+ -webkit-font-smoothing:antialiased!important;
+}
+.table-wrap .seat .cards .card.red,
+.table-wrap .board .card.red{color:#c52232!important}
+.table-wrap .seat .cards .card:not(.red),
+.table-wrap .board .card:not(.red){color:#17212b!important}
+@media(max-width:700px){
+ .table-wrap .seat .cards .card .simple-card-face,.table-wrap .board .card .simple-card-face{font-size:21px!important}
+ .table-wrap .seat .cards .card .card-corner b,.table-wrap .board .card .card-corner b{font-size:11px!important}
+ .table-wrap .seat .cards .card .card-corner i,.table-wrap .board .card .card-corner i{font-size:11px!important}
+}
+
 </style>
 </head>
 <body>
