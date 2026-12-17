@@ -127,33 +127,44 @@ function roundComplete(table) {
     .every((p) => hand.acted.includes(p.id) && p.streetContribution === hand.currentBet);
 }
 
+function runoutBoard(table) {
+  const hand = table.hand;
+  while (hand.board.length < 5) hand.board.push(hand.deck.pop());
+  return showdown(table);
+}
+
 function progressHand(table) {
   const hand = table.hand;
   if (activePlayers(table).length === 1) return finishByFold(table);
+
+  const actionable = activePlayers(table).filter(canAct);
+  if (actionable.length === 0) return runoutBoard(table);
+
   if (roundComplete(table)) {
     const streets = ["preflop", "flop", "turn", "river"];
     const index = streets.indexOf(hand.street);
     if (index === 3) return showdown(table);
+
     hand.street = streets[index + 1];
     if (hand.street === "flop") hand.board.push(hand.deck.pop(), hand.deck.pop(), hand.deck.pop());
     else hand.board.push(hand.deck.pop());
-    for (const p of table.players) p.streetContribution = 0;
+    for (const player of table.players) player.streetContribution = 0;
     hand.currentBet = 0;
     hand.acted = [];
+
+    // When only one player can still act, no opponent can call a new wager.
+    // Automatically run the remaining board instead of offering meaningless bets.
+    if (activePlayers(table).filter(canAct).length <= 1) return runoutBoard(table);
+
     const first = nextActor(table, table.dealerSeat);
-    if (!first) {
-      while (hand.board.length < 5) hand.board.push(hand.deck.pop());
-      return showdown(table);
-    }
+    if (!first) return runoutBoard(table);
     hand.currentPlayerId = first.id;
     return;
   }
+
   const current = getPlayer(table, hand.currentPlayerId);
   const next = nextActor(table, current.seat);
-  if (!next) {
-    while (hand.board.length < 5) hand.board.push(hand.deck.pop());
-    return showdown(table);
-  }
+  if (!next) return runoutBoard(table);
   hand.currentPlayerId = next.id;
 }
 
@@ -162,9 +173,11 @@ function act(table, playerId, action, amount = 0) {
   if (!hand || hand.status !== "playing") throw new Error("No active hand");
   if (!ACTIONS.has(action)) throw new Error("Unknown action");
   if (hand.currentPlayerId !== playerId) throw new Error("It is not your turn");
+
   const player = getPlayer(table, playerId);
   if (!canAct(player)) throw new Error("Player cannot act");
   const toCall = Math.max(0, hand.currentBet - player.streetContribution);
+  const canBeCalled = activePlayers(table).some((other) => other.id !== player.id && canAct(other));
   let paid = 0;
 
   if (action === "fold") {
@@ -181,13 +194,22 @@ function act(table, playerId, action, amount = 0) {
     if (action !== "all_in" && target <= hand.currentBet) throw new Error("Bet must exceed the current bet");
     if (action === "bet" && hand.currentBet !== 0) throw new Error("A bet is not available; use raise");
     if (action === "raise" && hand.currentBet === 0) throw new Error("Use bet when no bet exists");
+
     const due = target - player.streetContribution;
     if (due > player.stack) throw new Error("Bet exceeds stack");
     const increase = target - hand.currentBet;
     const isShortAllInCall = action === "all_in" && target <= hand.currentBet;
-    if (!isShortAllInCall && action !== "all_in" && increase < hand.minRaise && due < player.stack) {
+
+    if (!canBeCalled && !isShortAllInCall) {
+      throw new Error("No opponent can call this wager");
+    }
+    if (!isShortAllInCall && action !== "all_in" && increase < hand.minRaise) {
       throw new Error("Raise is below the minimum");
     }
+    if (action === "all_in" && !isShortAllInCall && increase < hand.minRaise && due !== player.stack) {
+      throw new Error("A short raise is only allowed when going all-in");
+    }
+
     paid = postChips(player, due);
     if (player.stack === 0) player.allIn = true;
     if (!isShortAllInCall && player.streetContribution > hand.currentBet) {
@@ -220,34 +242,62 @@ function finishByFold(table) {
 function showdown(table) {
   const hand = table.hand;
   if (hand.status !== "playing") return;
+
   const contenders = activePlayers(table);
-  const levels = [...new Set(table.players.map((p) => p.handContribution).filter((n) => n > 0))].sort((a, b) => a - b);
+  const levels = [...new Set(table.players.map((player) => player.handContribution).filter((amount) => amount > 0))]
+    .sort((a, b) => a - b);
   let previous = 0;
-  let distributed = 0;
   const winnings = new Map();
+
   for (const level of levels) {
-    const contributors = table.players.filter((p) => p.handContribution >= level);
-    const pot = (level - previous) * contributors.length;
+    const contributors = table.players.filter((player) => player.handContribution >= level);
+    const layerAmount = (level - previous) * contributors.length;
     previous = level;
-    const eligible = contenders.filter((p) => p.handContribution >= level);
-    if (!eligible.length || !pot) continue;
-    const ranked = eligible.map((p) => ({ player: p, hand: evaluateBest([...p.holeCards, ...hand.board]) }));
-    ranked.sort((a, b) => compareScores(b.hand, a.hand));
-    const winners = ranked.filter((x) => compareScores(x.hand, ranked[0].hand) === 0);
-    const share = Math.floor(pot / winners.length);
-    let remainder = pot - share * winners.length;
-    for (const entry of winners) {
+    if (!layerAmount) continue;
+
+    const eligible = contenders.filter((player) => player.handContribution >= level);
+    if (!eligible.length) {
+      // If every player eligible for this layer folded, return that layer
+      // to its contributors rather than silently destroying chips.
+      const ordered = contributors.slice().sort((a, b) => a.seat - b.seat);
+      const share = Math.floor(layerAmount / ordered.length);
+      let remainder = layerAmount - share * ordered.length;
+      for (const contributor of ordered) {
+        const extra = remainder > 0 ? 1 : 0;
+        remainder -= extra;
+        contributor.stack += share + extra;
+      }
+      continue;
+    }
+
+    const ranked = eligible.map((player) => ({
+      player,
+      hand: evaluateBest([...player.holeCards, ...hand.board])
+    })).sort((a, b) => compareScores(b.hand, a.hand));
+
+    const winners = ranked.filter((entry) => compareScores(entry.hand, ranked[0].hand) === 0);
+    const share = Math.floor(layerAmount / winners.length);
+    let remainder = layerAmount - share * winners.length;
+    const clockwise = winners.slice().sort((a, b) => {
+      const da = (a.player.seat - table.dealerSeat + MAX_PLAYERS) % MAX_PLAYERS || MAX_PLAYERS;
+      const db = (b.player.seat - table.dealerSeat + MAX_PLAYERS) % MAX_PLAYERS || MAX_PLAYERS;
+      return da - db;
+    });
+
+    for (const entry of clockwise) {
       const extra = remainder > 0 ? 1 : 0;
       remainder -= extra;
       winnings.set(entry.player.id, (winnings.get(entry.player.id) || 0) + share + extra);
     }
-    distributed += pot;
   }
+
   for (const [id, amount] of winnings) getPlayer(table, id).stack += amount;
   hand.winners = [...winnings.entries()].map(([playerId, amount]) => ({
-    playerId, amount, handName: evaluateBest([...getPlayer(table, playerId).holeCards, ...hand.board]).name
+    playerId,
+    amount,
+    handName: evaluateBest([...getPlayer(table, playerId).holeCards, ...hand.board]).name
   }));
-  hand.pot = Math.max(0, hand.pot - distributed);
+  hand.pot = 0;
   hand.status = "complete";
   hand.currentPlayerId = null;
 }
@@ -256,13 +306,20 @@ function showdown(table) {
 function disconnectPlayer(table, playerId) {
   const player = getPlayer(table, playerId);
   player.connected = false;
+
   if (table.hand && table.hand.status === "playing" && !player.folded) {
     player.folded = true;
-    if (activePlayers(table).length === 1) finishByFold(table);
-    else if (table.hand.currentPlayerId === playerId) {
+    const hand = table.hand;
+    if (activePlayers(table).length === 1) {
+      finishByFold(table);
+    } else if (hand.currentPlayerId === playerId) {
       progressHand(table);
-      table.hand.turnDeadlineAt = table.hand.status === "playing" && table.hand.currentPlayerId ? Date.now() + 25000 : null;
+    } else if (roundComplete(table)) {
+      // A non-acting player may have been the last player preventing the
+      // betting round from closing. Advance only when the round is complete.
+      progressHand(table);
     }
+    hand.turnDeadlineAt = hand.status === "playing" && hand.currentPlayerId ? Date.now() + 25000 : null;
   }
   return publicTableState(table);
 }
