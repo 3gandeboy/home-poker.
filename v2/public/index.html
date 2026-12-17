@@ -1535,6 +1535,20 @@ body{background-color:#0c0c0d!important}
  to{opacity:1;transform:translateY(0)}
 }
 
+
+/* Seat/card lanes: stagger the two opponents so their fixed-size cards never collide. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(1){top:37%!important}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(2){top:50%!important}
+/* Keep the informational state label out of the card/bet lanes; the action badge remains visible. */
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .seat-meta{display:none!important}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat .chip-stack{
+ top:auto!important;bottom:-24px!important;left:50%!important;right:auto!important;
+ transform:translateX(-50%)!important;
+}
+.table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .chip-stack{
+ top:auto!important;bottom:-24px!important;left:50%!important;right:auto!important;
+}
+
 </style>
 </head>
 <body>
