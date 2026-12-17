@@ -210,3 +210,35 @@ test("side pots are awarded only to eligible players and odd chips go clockwise"
   assert.equal(awards.c, undefined);
   assert.equal(table.players.reduce((sum, player) => sum + player.stack, 0), 300);
 });
+
+
+test("a disconnected all-in player remains eligible to win the pot", () => {
+  const table = createTable({ id: "disconnected-all-in", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 5 });
+  addPlayer(table, { id: "b", name: "B", stack: 10 });
+  addPlayer(table, { id: "c", name: "C", stack: 20 });
+  startHand(table);
+
+  table.hand.street = "river";
+  table.hand.board = [10, 11, 12, 13, 14].map((rank) => ({ rank, suit: "spades" }));
+  table.players.find((player) => player.id === "a").holeCards = [
+    { rank: 2, suit: "clubs" }, { rank: 3, suit: "clubs" }
+  ];
+  table.players.find((player) => player.id === "b").holeCards = [
+    { rank: 4, suit: "clubs" }, { rank: 5, suit: "clubs" }
+  ];
+  table.players.find((player) => player.id === "c").holeCards = [
+    { rank: 6, suit: "clubs" }, { rank: 7, suit: "clubs" }
+  ];
+
+  act(table, "a", "all_in");
+  act(table, "b", "call");
+  disconnectPlayer(table, "a");
+  assert.equal(table.players.find((player) => player.id === "a").folded, false);
+  act(table, "c", "check");
+
+  assert.equal(table.hand.status, "complete");
+  const award = table.hand.winners.find((winner) => winner.playerId === "a");
+  assert.equal(award.amount, 5);
+  assert.equal(table.players.reduce((sum, player) => sum + player.stack, 0), 35);
+});
