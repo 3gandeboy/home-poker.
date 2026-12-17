@@ -249,16 +249,17 @@ test("a short all-in raise does not reopen betting for players who already acted
   addPlayer(table, { id: "a", name: "A", stack: 100 });
   addPlayer(table, { id: "b", name: "B", stack: 100 });
   addPlayer(table, { id: "c", name: "C", stack: 35 });
+  table.dealerSeat = 1;
   startHand(table);
 
+  act(table, "c", "call");
   act(table, "a", "call");
-  act(table, "b", "call");
-  act(table, "c", "check");
+  act(table, "b", "check");
   assert.equal(table.hand.street, "flop");
-  assert.equal(table.hand.currentPlayerId, "b");
+  assert.equal(table.hand.currentPlayerId, "a");
 
-  act(table, "b", "bet", 20);
-  act(table, "a", "call");
+  act(table, "a", "bet", 20);
+  act(table, "b", "call");
   act(table, "c", "all_in");
   assert.equal(table.hand.currentPlayerId, "a");
   assert.throws(() => act(table, "a", "raise", 45), /not been reopened/);
@@ -274,13 +275,14 @@ test("a full raise reopens betting for players who acted earlier", () => {
   addPlayer(table, { id: "a", name: "A", stack: 100 });
   addPlayer(table, { id: "b", name: "B", stack: 100 });
   addPlayer(table, { id: "c", name: "C", stack: 70 });
+  table.dealerSeat = 1;
   startHand(table);
 
+  act(table, "c", "call");
   act(table, "a", "call");
+  act(table, "b", "check");
+  act(table, "a", "bet", 20);
   act(table, "b", "call");
-  act(table, "c", "check");
-  act(table, "b", "bet", 20);
-  act(table, "a", "call");
   act(table, "c", "raise", 40);
 
   assert.equal(table.hand.currentPlayerId, "a");
