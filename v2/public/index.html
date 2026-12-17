@@ -2657,10 +2657,10 @@ function syncActionBadges(state,isNewHand,previousHand){
 function calculateSeatSlots(totalPlayers){
  const layouts={
   2:[{side:"top",x:50,y:20}],
-  3:[{side:"left",x:2,y:28},{side:"right",x:98,y:28}],
-  4:[{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28}],
-  5:[{side:"left",x:2,y:76},{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28}],
-  6:[{side:"left",x:2,y:76},{side:"left",x:2,y:28},{side:"top",x:50,y:20},{side:"right",x:98,y:28},{side:"right",x:98,y:76}]
+  3:[{side:"left",x:2,y:22},{side:"right",x:98,y:22}],
+  4:[{side:"left",x:2,y:22},{side:"top",x:50,y:20},{side:"right",x:98,y:22}],
+  5:[{side:"left",x:2,y:76},{side:"left",x:2,y:22},{side:"top",x:50,y:20},{side:"right",x:98,y:22}],
+  6:[{side:"left",x:2,y:76},{side:"left",x:2,y:22},{side:"top",x:50,y:20},{side:"right",x:98,y:22},{side:"right",x:98,y:76}]
  };
  if(layouts[totalPlayers])return layouts[totalPlayers];
  const bots=Math.max(0,totalPlayers-1);
