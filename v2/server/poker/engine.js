@@ -235,6 +235,7 @@ function finishByFold(table) {
   const winner = activePlayers(table)[0];
   winner.stack += table.hand.pot;
   table.hand.winners = [{ playerId: winner.id, amount: table.hand.pot, handName: "uncontested" }];
+  table.hand.pot = 0;
   table.hand.status = "complete";
   table.hand.currentPlayerId = null;
 }
