@@ -176,3 +176,37 @@ test("public table state does not expose another player's hole cards", () => {
   assert.equal(b.holeCards, undefined);
   assert.equal(JSON.stringify(stateForA).includes(JSON.stringify(table.players.find((player) => player.id === "b").holeCards)), false);
 });
+
+
+test("side pots are awarded only to eligible players and odd chips go clockwise", () => {
+  const table = createTable({ id: "odd-side-pot", smallBlind: 2, bigBlind: 3 });
+  addPlayer(table, { id: "a", name: "A", stack: 100 });
+  addPlayer(table, { id: "b", name: "B", stack: 100 });
+  addPlayer(table, { id: "c", name: "C", stack: 100 });
+  startHand(table);
+
+  // A shared royal flush makes the two remaining players tie in both pots.
+  table.hand.street = "river";
+  table.hand.board = [10, 11, 12, 13, 14].map((rank) => ({ rank, suit: "spades" }));
+  table.players.find((player) => player.id === "a").holeCards = [
+    { rank: 2, suit: "clubs" }, { rank: 3, suit: "clubs" }
+  ];
+  table.players.find((player) => player.id === "b").holeCards = [
+    { rank: 4, suit: "clubs" }, { rank: 5, suit: "clubs" }
+  ];
+  table.players.find((player) => player.id === "c").holeCards = [
+    { rank: 6, suit: "clubs" }, { rank: 7, suit: "clubs" }
+  ];
+
+  act(table, "a", "raise", 6);
+  act(table, "b", "call");
+  act(table, "c", "fold");
+
+  assert.equal(table.hand.status, "complete");
+  assert.equal(table.hand.pot, 0);
+  const awards = Object.fromEntries(table.hand.winners.map((winner) => [winner.playerId, winner.amount]));
+  assert.equal(awards.b, 8);
+  assert.equal(awards.a, 7);
+  assert.equal(awards.c, undefined);
+  assert.equal(table.players.reduce((sum, player) => sum + player.stack, 0), 300);
+});
