@@ -289,6 +289,63 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
   box-shadow: 0 3px 8px #0008;
 }
 
+
+/* Targeted visual repair — keep the transparent player layout intact */
+.card,
+.mycards .card,
+.board .card{
+  opacity:1!important;filter:none!important;
+  background:linear-gradient(145deg,#fff 0%,#fffdf7 58%,#eee9df 100%)!important;
+  color:#101010!important;
+  border:1px solid #fff!important;
+  box-shadow:0 7px 15px #0009,inset 0 1px 0 #fff!important;
+}
+.card.red,.card.red .center,.card.red .corner{color:#e0182d!important}
+.card:not(.red),.card:not(.red) .center,.card:not(.red) .corner{color:#101010!important}
+.opponent-cards{display:flex;justify-content:center;gap:3px;margin:2px 0 1px;min-height:33px}
+.card-back{
+  display:block;width:22px;height:31px;border-radius:4px;
+  border:1px solid #f5eee4;
+  background-color:#7d1728;
+  background-image:repeating-linear-gradient(45deg,transparent 0 4px,#ffffff20 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#ffffff18 4px 5px),linear-gradient(145deg,#9b2435,#5d0e20);
+  box-shadow:0 3px 7px #0009,inset 0 0 0 2px #ffffff18;
+}
+.seat-turn-clock{
+  position:absolute;left:50%;top:-27px;transform:translateX(-50%);
+  display:none;align-items:center;justify-content:center;white-space:nowrap;
+  min-width:64px;padding:5px 9px;border:1px solid #f1d58e;border-radius:999px;
+  background:linear-gradient(180deg,#40331d,#17130d);color:#ffe49d;
+  font-size:11px;font-weight:900;letter-spacing:.7px;
+  text-shadow:0 1px 3px #000;box-shadow:0 0 12px #e4bb5c66,0 4px 9px #000a;
+  z-index:90;pointer-events:none;
+}
+.player.active .seat-turn-clock{display:flex}
+.seat-turn-clock.urgent{border-color:#ff6659;color:#ffaaa1;box-shadow:0 0 13px #ff554d88,0 4px 9px #000a}
+.table{background-color:#0b3424}
+.rail-lights{
+  position:absolute;inset:-19px;border-radius:50% / 43%;pointer-events:none;z-index:7;
+  background:
+    radial-gradient(circle at 50% 0%,#fff 0 4px, #ffffffa8 5px,transparent 11px),
+    radial-gradient(circle at 68% 4%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
+    radial-gradient(circle at 84% 17%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
+    radial-gradient(circle at 96% 39%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
+    radial-gradient(circle at 96% 63%,#fff 0 4px,#ffffff88 5px,transparent 12px),
+    radial-gradient(circle at 84% 83%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
+    radial-gradient(circle at 68% 96%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
+    radial-gradient(circle at 50% 100%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
+    radial-gradient(circle at 32% 96%,#fff 0 4px,#ffffff88 5px,transparent 12px),
+    radial-gradient(circle at 16% 83%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px),
+    radial-gradient(circle at 4% 63%,#42d77a 0 4px,#42d77a88 5px,transparent 12px),
+    radial-gradient(circle at 4% 39%,#4b8cff 0 4px,#4b8cff88 5px,transparent 12px),
+    radial-gradient(circle at 16% 17%,#fff 0 4px,#ffffff88 5px,transparent 12px),
+    radial-gradient(circle at 32% 4%,#e83b3b 0 4px,#e83b3b88 5px,transparent 12px);
+  filter:drop-shadow(0 0 4px #ffffff55);
+}
+body:after{
+  content:"";position:fixed;left:0;right:0;bottom:0;height:76px;
+  background:#070908;z-index:-1;pointer-events:none;
+}
+
 </style>
 </head>
 <body>
@@ -345,7 +402,7 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 
     <div class="panel">
       <div class="row"><h2 style="margin:0">Игровой стол</h2><button class="secondary" id="startBtn" style="flex:0 0 auto">НАЧАТЬ</button></div>
-      <div class="table">
+      <div class="table"><div class="rail-lights" aria-hidden="true"></div>
         <div class="players" id="players"></div>
         <div class="muted" id="phase">Ожидание игры</div>
         <div class="turn-timer" id="turnTimer">ТАЙМЕР ХОДА —</div>
@@ -550,9 +607,13 @@ function render() {
       ["#3e5362","#1d2c37","#161313"]
     ][players.indexOf(player) % 9];
     const stack = bet > 0 ? '<div class="bet-stack"><i class="chip"></i><i class="chip"></i>'+(bet > 20 ? '<i class="chip"></i>' : '')+'</div><div class="bet-label">Ставка · '+bet+'</div>' : '';
+    const backs = player.id !== myId && !player.folded && !["waiting","showdown"].includes(phase)
+      ? '<div class="opponent-cards" aria-hidden="true"><i class="card-back"></i><i class="card-back"></i></div>' : '';
     return '<div class="player '+(active ? "active" : "")+'" data-player-id="'+escapeHTML(player.id)+'" style="--coat1:'+palette[0]+';--coat2:'+palette[1]+';--hair:'+palette[2]+'">'+
       '<div class="action-badge" aria-live="polite"></div>'+
+      '<div class="seat-turn-clock">25 СЕК</div>'+
       '<div class="avatar"><i class="hair"></i></div>'+
+      backs+
       '<div class="name">'+escapeHTML(player.nick || player.name || "Игрок")+
       (player.id === myId ? " · Вы" : "")+'</div>'+
       '<div class="info">'+chips+' фишек'+escapeHTML(folded)+'</div>'+stack+
@@ -572,6 +633,7 @@ function render() {
   const need = Math.max(0, currentBet - Number(me?.bet || 0));
 
   updateTurnTimer();
+  updateSeatTurnClocks();
 
   $("turnNotice").textContent = myTurn
     ? (need > 0 ? "Ваш ход — нужно добавить " + need : "Ваш ход — можно сделать чек или ставку")
@@ -585,6 +647,21 @@ function render() {
   $("raiseBtn").disabled = !myTurn || !inGame;
   $("startBtn").disabled = players.length < 2;
   consumeLastAction(hand, phase);
+}
+
+function updateSeatTurnClocks() {
+  const hand = room?.hand;
+  const activeId = hand?.turnId;
+  const running = !!(activeId && hand?.turnDeadline && !["waiting","showdown"].includes(hand.phase));
+  const seconds = running ? Math.max(0, Math.ceil((Number(hand.turnDeadline) - Date.now()) / 1000)) : 0;
+  document.querySelectorAll("#players .player").forEach(playerEl => {
+    const clock = playerEl.querySelector(".seat-turn-clock");
+    if (!clock) return;
+    const active = running && playerEl.dataset.playerId === String(activeId);
+    clock.style.display = active ? "flex" : "none";
+    clock.textContent = seconds + " СЕК";
+    clock.classList.toggle("urgent", active && seconds <= 10);
+  });
 }
 
 function updateTurnTimer() {
@@ -612,7 +689,7 @@ function handleResult(result, errorId) {
   return true;
 }
 
-setInterval(updateTurnTimer, 200);
+setInterval(() => { updateTurnTimer(); updateSeatTurnClocks(); }, 200);
 
 socket.on("connect", () => {
   myId = socket.id;
