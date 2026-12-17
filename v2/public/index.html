@@ -3681,6 +3681,161 @@ main, #game, #game.poker-screen, .winter-room, .table-wrap {
  #game .table-wrap .center .pot{top:-32px!important;padding:4px 11px!important;font-size:11px!important;min-height:26px!important}
 }
 
+
+
+/* TARGETED FIX 2026-12-17: center pot, remove table status, enlarge only local pocket cards. */
+/* 1) Hide the phase/turn/status caption beneath the community cards. */
+#game .table-wrap .center>.status,
+#game .table-wrap .center .status{
+  display:none!important;
+  visibility:hidden!important;
+}
+
+/* 2) Keep the pot centered directly above the unchanged community board. */
+#game .table-wrap .center>.pot,
+#game .table-wrap .pot{
+  position:absolute!important;
+  left:50%!important;
+  top:calc(47% - 74px)!important;
+  transform:translateX(-50%)!important;
+  z-index:30!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+}
+
+/* 3) The shared card-face markup is already used by board and hole cards.
+   The 40x58px rule above was the actual size cap; remove it only for the hero. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards{
+  position:absolute!important;
+  left:50%!important;
+  right:auto!important;
+  top:auto!important;
+  bottom:calc(100% + 8px)!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  width:max-content!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:visible!important;
+  flex-shrink:0!important;
+  z-index:16!important;
+}
+
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card{
+  box-sizing:border-box!important;
+  display:block!important;
+  position:relative!important;
+  flex:0 0 clamp(68px,6vw,84px)!important;
+  width:clamp(68px,6vw,84px)!important;
+  min-width:clamp(68px,6vw,84px)!important;
+  max-width:clamp(68px,6vw,84px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:5/7!important;
+  transform:none!important;
+  border-radius:7px!important;
+  overflow:hidden!important;
+}
+
+/* Match the board's rank/suit hierarchy without changing the board cards. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner{
+  top:5px!important;
+  left:5px!important;
+  right:auto!important;
+  bottom:auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:2px!important;
+  padding:0!important;
+  line-height:1!important;
+  z-index:2!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner b,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner b{
+  font-size:22px!important;
+  line-height:1!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner i,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner i{
+  font-size:20px!important;
+  line-height:1!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner-bottom,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner-bottom{
+  display:none!important;
+}
+
+/* Keep the bottom player's timer outside the enlarged card lane. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock,
+#game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .seat-clock{
+  top:50%!important;
+  left:calc(100% + 8px)!important;
+  right:auto!important;
+  transform:translateY(-50%)!important;
+  z-index:25!important;
+}
+@media(max-width:600px){
+  #game .table-wrap .center>.pot,
+  #game .table-wrap .pot{
+    top:calc(46% - clamp(24px,6.3vw,41px) - 30px)!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards,
+  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards{
+    left:50%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:calc(100% + 7px)!important;
+    transform:translateX(-50%)!important;
+    gap:5px!important;
+    width:max-content!important;
+    max-width:none!important;
+    height:auto!important;
+    overflow:visible!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card,
+  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card{
+    flex:0 0 44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:5/7!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner b,
+  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner b{
+    font-size:14px!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card-corner i,
+  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .cards .card-corner i{
+    font-size:13px!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock,
+  #game .table-wrap #seats:has(>.seat:nth-child(3):last-child)>.seat:nth-child(3) .seat-clock{
+    top:50%!important;
+    left:calc(100% + 6px)!important;
+    right:auto!important;
+    transform:translateY(-50%)!important;
+  }
+}
+
 </style>
 </head>
 <body>
