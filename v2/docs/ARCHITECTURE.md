@@ -30,7 +30,7 @@ Private Texas Hold'em tables, up to 9 seats, invite-code access, human players a
 2. Browser emits a command (create/join/resume, add bot, start hand, or player action).
 3. `server/index.js` validates room/host context and calls the poker engine.
 4. The engine mutates the authoritative table/hand state and returns a public state projection.
-5. The transport sends a per-player `tableState` payload. The projection includes only that viewer's hole cards.
+5. The transport sends a per-player `tableState` payload. Before showdown, the projection includes only that viewer's hole cards; at showdown, it also includes every non-folded contender's cards.
 6. The browser renders the payload and emits the next user intention.
 
 ## Current Socket.IO contract
@@ -58,6 +58,7 @@ Treat these names and payloads as compatibility contracts. Update client, server
 - Card shuffling uses Node's cryptographic random integer source.
 - Best-hand evaluation considers all five-card combinations from five to seven cards.
 - The engine models player seats, stacks, street/hand contributions, all-in/folded state, action history, and side-pot layers.
+- At a real showdown, every non-folded contender's hole cards are revealed to all viewers; folded players' cards remain private. A pot won by folds does not trigger a showdown reveal.
 - A disconnected player who is already all-in remains eligible at showdown; disconnected players who can still act are folded.
 - Short all-in raises do not reopen action for players who have already acted; a full raise resets the acted set.
 - Reconnect uses a server-generated 256-bit bearer token per seat. The token is stored in browser localStorage and rotated after a successful resume; nicknames are display names, not reconnect credentials.
