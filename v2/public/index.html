@@ -4123,6 +4123,28 @@ main, #game, #game.poker-screen, .winter-room, .table-wrap {
 }
 
 </style>
+
+<style id="home-room-ambience">
+/* HOME ROOM AMBIENCE — background only; the table, cards and controls remain untouched. */
+html,body{
+ background-color:#0a100e!important;
+ background-image:
+  radial-gradient(ellipse 38% 56% at 50% 44%,rgba(30,83,61,.30),transparent 74%),
+  radial-gradient(ellipse 17% 31% at 8% 34%,rgba(220,174,112,.13),transparent 74%),
+  radial-gradient(ellipse 17% 31% at 92% 34%,rgba(220,174,112,.12),transparent 74%),
+  linear-gradient(180deg,#131c18 0%,#0e1713 63%,#241b13 64%,#0b0908 100%)!important;
+ background-attachment:fixed!important;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+ background:
+  radial-gradient(ellipse 25% 38% at 8% 27%,rgba(244,199,133,.08),transparent 74%),
+  radial-gradient(ellipse 25% 38% at 92% 27%,rgba(244,199,133,.07),transparent 74%),
+  linear-gradient(180deg,transparent 0 72%,rgba(8,6,5,.28) 72% 100%),
+  repeating-linear-gradient(90deg,transparent 0 168px,rgba(208,174,128,.035) 169px 171px,transparent 172px 338px);
+}
+#lobby,#game{position:relative;z-index:1}
+</style>
 </head>
 <body>
 <main>
