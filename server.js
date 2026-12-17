@@ -11,7 +11,7 @@ const io = new Server(server);
 app.use(express.static('public'));
 
 const rooms = new Map();
-const TURN_TIME_MS = 30000;
+const TURN_TIME_MS = 25000;
 const SUITS = ['♠', '♥', '♦', '♣'];
 const VALUES = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
 
@@ -231,6 +231,7 @@ function finish(room) {
   }
 
   hand.pot = 0;
+  assertChipInvariant(hand);
   hand.phase = 'showdown';
   hand.turnId = null;
   if (hand.turnTimer) clearTimeout(hand.turnTimer);
@@ -266,6 +267,14 @@ function nextStreet(room) {
     hand.board.push(hand.deck.pop());
     hand.phase = 'river';
   } else {
+    finish(room);
+    return;
+  }
+
+  // If only one player can still act, there can be no further betting: run out the board.
+  const playersAbleToAct = hand.players.filter(p => !p.folded && !p.allIn);
+  if (playersAbleToAct.length <= 1) {
+    while (hand.board.length < 5) hand.board.push(hand.deck.pop());
     finish(room);
     return;
   }
@@ -315,6 +324,14 @@ function advance(room) {
   const next = nextPlayer(hand, index, p => !p.folded && !p.allIn);
 
   if (next) hand.turnId = next.id;
+}
+
+function assertChipInvariant(hand) {
+  const total = hand.players.reduce((sum, player) => sum + Number(player.stack || 0), 0) + Number(hand.pot || 0);
+  if (Number.isFinite(hand.totalChips) && total !== hand.totalChips) {
+    throw new Error('Chip invariant violated: expected ' + hand.totalChips + ', got ' + total);
+  }
+  return total;
 }
 
 function handleAction(room, playerId, data = {}) {
@@ -387,6 +404,7 @@ function handleAction(room, playerId, data = {}) {
   };
   hand.acted.add(player.id);
   advance(room);
+  assertChipInvariant(hand);
   return { ok: true };
 }
 
@@ -450,6 +468,7 @@ function startHand(room) {
     deck,
     players: handPlayers,
     pot,
+    totalChips: handPlayers.reduce((sum, p) => sum + p.stack, 0) + pot,
     board: [],
     phase: 'preflop',
     currentBet: 20,
