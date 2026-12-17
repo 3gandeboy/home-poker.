@@ -328,7 +328,14 @@ function showActionBadge(seat, text, type) {
 }
 
 function consumeLastAction(hand, phase) {
-  if (lastRenderedPhase && phase !== lastRenderedPhase) clearActionBadges();
+  const phaseChanged = !!lastRenderedPhase && phase !== lastRenderedPhase;
+  if (phaseChanged) {
+    clearActionBadges();
+    const latest = hand && hand.lastAction;
+    lastActionKey = latest && latest.id ? String(latest.id) : null;
+    lastRenderedPhase = phase;
+    return;
+  }
   lastRenderedPhase = phase;
   const action = hand && hand.lastAction;
   if (!action || !action.id) return;
