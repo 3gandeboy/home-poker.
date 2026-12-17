@@ -2414,6 +2414,7 @@ function applySeatSlots(ordered,playerId){
   node.style.setProperty("--slot-x",slot.x+"%");
   node.style.setProperty("--slot-y",slot.y+"%");
   node.style.setProperty("--slot-transform",transforms[slot.side]||"translate(-50%,-50%)");
+ });
 }
 function render(state){
  if(typeof state.isHost==="boolean")isHost=state.isHost;
