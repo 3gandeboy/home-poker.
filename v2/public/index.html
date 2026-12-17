@@ -3350,6 +3350,93 @@ main, #game, #game.poker-screen, .winter-room, .table-wrap {
   }
 }
 
+
+/* Final polish: fullscreen must paint the same emerald room, not the browser's black default. */
+#game:fullscreen,
+#game:-webkit-full-screen {
+  width:100vw!important;height:100dvh!important;max-height:100dvh!important;
+  overflow:hidden!important;isolation:isolate!important;
+  background-color:#16352e!important;
+  background-image:
+    radial-gradient(ellipse 75% 60% at 50% 45%,#2a6354 0%,#1a443a 45%,#0f2620 100%),
+    radial-gradient(ellipse 48% 28% at 50% 10%,rgba(190,220,195,.12),transparent 76%),
+    radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.22) 100%)!important;
+  background-attachment:fixed!important;background-size:cover!important;
+}
+#game:fullscreen::backdrop,
+#game:-webkit-full-screen::backdrop {
+  background-color:#16352e!important;
+  background-image:radial-gradient(ellipse 75% 60% at 50% 45%,#2a6354 0%,#1a443a 45%,#0f2620 100%)!important;
+}
+#game:fullscreen .winter-room,
+#game:fullscreen .table-wrap,
+#game:-webkit-full-screen .winter-room,
+#game:-webkit-full-screen .table-wrap {background:transparent!important}
+
+/* Hero cards: roughly triple the old hand-card width; board and bot backs stay unchanged. */
+@media (min-width:601px) {
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] {overflow:visible!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards {
+    position:absolute!important;left:50%!important;bottom:calc(100% + 7px)!important;
+    transform:translateX(-50%)!important;display:flex!important;flex-wrap:nowrap!important;
+    width:max-content!important;gap:10px!important;margin:0!important;z-index:8!important;
+    pointer-events:none!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) {
+    box-sizing:border-box!important;flex:0 0 clamp(108px,8.5vw,132px)!important;
+    width:clamp(108px,8.5vw,132px)!important;min-width:clamp(108px,8.5vw,132px)!important;
+    max-width:clamp(108px,8.5vw,132px)!important;height:auto!important;
+    aspect-ratio:5/7!important;border-radius:10px!important;overflow:hidden!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top {
+    top:8px!important;left:9px!important;gap:2px!important;z-index:3!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top b {
+    font:900 clamp(24px,2vw,31px)/1 Inter,system-ui,Arial,sans-serif!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top i {
+    font:800 clamp(20px,1.7vw,26px)/1 Inter,system-ui,Arial,sans-serif!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-center {
+    position:absolute!important;inset:0!important;display:flex!important;
+    align-items:center!important;justify-content:center!important;
+    padding-top:18%!important;box-sizing:border-box!important;
+    font-size:clamp(48px,4.2vw,66px)!important;line-height:1!important;
+    opacity:.94!important;z-index:1!important;pointer-events:none!important;
+  }
+}
+@media (max-width:600px) {
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] {overflow:visible!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards {
+    position:absolute!important;left:50%!important;bottom:calc(100% + 5px)!important;
+    transform:translateX(-50%)!important;display:flex!important;flex-wrap:nowrap!important;
+    width:max-content!important;gap:5px!important;margin:0!important;z-index:8!important;
+    pointer-events:none!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) {
+    box-sizing:border-box!important;flex:0 0 clamp(48px,12.5vw,60px)!important;
+    width:clamp(48px,12.5vw,60px)!important;min-width:clamp(48px,12.5vw,60px)!important;
+    max-width:clamp(48px,12.5vw,60px)!important;height:auto!important;
+    aspect-ratio:5/7!important;border-radius:7px!important;overflow:hidden!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top {
+    top:4px!important;left:5px!important;gap:1px!important;z-index:3!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top b {
+    font:900 clamp(13px,3.2vw,16px)/1 Inter,system-ui,Arial,sans-serif!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-corner-top i {
+    font:800 clamp(11px,2.8vw,14px)/1 Inter,system-ui,Arial,sans-serif!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .cards .card:not(.back) .card-center {
+    position:absolute!important;inset:0!important;display:flex!important;
+    align-items:center!important;justify-content:center!important;
+    padding-top:17%!important;box-sizing:border-box!important;
+    font-size:clamp(25px,7vw,34px)!important;line-height:1!important;
+    opacity:.94!important;z-index:1!important;pointer-events:none!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -3475,29 +3562,44 @@ function softThud(when=0,weight=1){noise(.055,.055*weight,"lowpass",360,when);to
 function chipClacks(count,when=0,weight=1,spread=.55){
  for(let i=0;i<Math.max(1,Math.min(10,count));i++){const dt=when+i*(.019+Math.random()*.016),pan=(Math.random()-.5)*spread,scale=weight*(1-i/count*.28);noise(.032,.095*scale,"bandpass",1550+Math.random()*1750,dt,pan);noise(.018,.035*scale,"highpass",3900+Math.random()*700,dt+.003,pan);tone(135+Math.random()*65,.042,.026*scale,"triangle",dt+.001,pan)}
 }
-// Trigger: new hole cards or community cards are dealt.
-function dealCard(){if(!audioReady())return;noise(.052,.085,"bandpass",2850,0);noise(.045,.045,"highpass",4700,.014);noise(.018,.028,"lowpass",950,.035)}
-// Trigger: a bet is committed; stake controls the clack count and level.
-function chipBet(amount=0){if(!audioReady())return;const stake=Math.max(0,Number(amount)||0),weight=Math.max(.55,Math.min(1.12,.62+Math.log10(stake+1)*.14)),count=stake>0?Math.max(1,Math.min(6,1+Math.floor(Math.log10(stake+1)*2))):2;softThud(0,.62*weight);chipClacks(count,.008,weight,.28)}
-// Trigger: player checks; two soft knuckle taps on felt/wood.
-function checkSound(){if(!audioReady())return;[0,.112].forEach((dt,i)=>{tone(151-i*8,.048,.045,"triangle",dt);noise(.034,.052,"lowpass",920,dt);noise(.022,.025,"bandpass",1250,dt+.002)})}
-// Trigger: player calls; short felt slide plus one or two chips.
-function callSound(){if(!audioReady())return;noise(.078,.055,"lowpass",760,0);noise(.045,.026,"bandpass",1550,.018);chipClacks(2,.035,.78,.22)}
-// Trigger: player raises; confident cluster and stack impact.
-function raiseSound(amount=0){if(!audioReady())return;noise(.09,.07,"lowpass",560,0);softThud(.025,1.05);chipClacks(4,.018,1.02,.42)}
-// Trigger: player moves all chips in; heavier stereo cascade.
-function allInSound(){if(!audioReady())return;noise(.19,.095,"lowpass",440,0);softThud(.045,1.35);chipClacks(8,.018,1.12,.78)}
-// Trigger: player folds; quiet card sweep, no hard click.
-function foldSound(){if(!audioReady())return;noise(.145,.052,"bandpass",1850,0);noise(.105,.035,"lowpass",820,.025);noise(.07,.018,"highpass",3300,.055)}
-// Trigger: hand completes and the pot is collected.
-function winPotSound(){if(!audioReady())return;noise(.105,.045,"lowpass",690,0);chipClacks(5,.018,.72,.48)}
-// Trigger: active turn enters one of its last five seconds.
-function timerTick(){if(!audioReady())return;noise(.026,.018,"lowpass",1150,0);tone(178,.028,.012,"triangle",.001)}
-function uiClickSound(){if(audioReady()){noise(.018,.018,"bandpass",1750,0);tone(205,.025,.012,"triangle",0)}}
+// Real poker Foley from Kenney Casino Audio (CC0). One shared queue prevents overlapping sounds.
+let pokerSfxQueue=[];
+let pokerSfxCurrent=null;
+function playPokerSfx(file,volume=.5){
+ if(!soundEnabled)return;
+ if(pokerSfxQueue.length>=8)return;
+ pokerSfxQueue.push({file,volume:Math.max(0,Math.min(1,volume))});
+ pumpPokerSfx();
+}
+function pumpPokerSfx(){
+ if(pokerSfxCurrent||!pokerSfxQueue.length||!soundEnabled)return;
+ const item=pokerSfxQueue.shift(),audio=new Audio("/audio/"+item.file);
+ let finished=false;
+ pokerSfxCurrent=audio;audio.preload="auto";audio.volume=item.volume;
+ const finish=()=>{if(finished)return;finished=true;if(pokerSfxCurrent===audio)pokerSfxCurrent=null;pumpPokerSfx()};
+ audio.addEventListener("ended",finish,{once:true});
+ audio.addEventListener("error",finish,{once:true});
+ const result=audio.play();if(result&&typeof result.catch==="function")result.catch(finish);
+}
+function stopPokerSfx(){
+ pokerSfxQueue.length=0;
+ if(pokerSfxCurrent){pokerSfxCurrent.pause();pokerSfxCurrent.currentTime=0;pokerSfxCurrent=null}
+}
+function dealCard(){playPokerSfx("cardSlide1.ogg",.48)}
+function shuffleSound(){playPokerSfx("cardShuffle.ogg",.55)}
+function chipBet(){playPokerSfx("chipLay1.ogg",.58)}
+function checkSound(){playPokerSfx("cardPlace1.ogg",.34)}
+function callSound(){playPokerSfx("chipLay1.ogg",.55)}
+function raiseSound(){playPokerSfx("chipsCollide1.ogg",.68)}
+function allInSound(){playPokerSfx("chipsCollide1.ogg",.82);playPokerSfx("chipLay1.ogg",.7)}
+function foldSound(){playPokerSfx("cardSlide1.ogg",.4)}
+function winPotSound(){playPokerSfx("chipsCollide1.ogg",.72);playPokerSfx("chipLay1.ogg",.62)}
+function timerTick(){playPokerSfx("cardPlace1.ogg",.12)}
+function uiClickSound(){playPokerSfx("cardPlace1.ogg",.2)}
 function syncTableSounds(state){
  const hand=state.hand,prev=previousSoundState;
  if(hand){
-  if(!prev||!prev.hand||hand.number!==prev.hand.number){setTimeout(dealCard,180)}
+  if(!prev||!prev.hand||hand.number!==prev.hand.number){shuffleSound();setTimeout(dealCard,650)}
   else if(prev.hand){
    const oldBoard=prev.hand.board||[],newBoard=hand.board||[];
    if(newBoard.length>oldBoard.length){if(newBoard.length-oldBoard.length===3){setTimeout(dealCard,120);setTimeout(dealCard,165);setTimeout(dealCard,210)}else setTimeout(dealCard,120)}
@@ -3793,7 +3895,7 @@ $("fullscreenToggle").onclick=async()=>{
  syncFullscreenButton();
 };
 document.addEventListener("fullscreenchange",syncFullscreenButton);
-$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;unlockAudio();if(audioMaster)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
+$("soundToggle").onclick=()=>{soundEnabled=!soundEnabled;if(!soundEnabled)stopPokerSfx();unlockAudio();if(audioMaster)audioMaster.gain.setTargetAtTime(soundEnabled?.72:0,audioCtx.currentTime,.018);$("soundToggle").textContent=soundEnabled?"♫":"♪";$("soundToggle").title=soundEnabled?"Выключить звук":"Включить звук";$("soundToggle").setAttribute("aria-pressed",String(soundEnabled));if(soundEnabled)uiClickSound();toast(soundEnabled?"Звуки включены":"Звуки выключены")};
 // Tactile click for interface controls; poker action sounds are driven by server state.
 document.addEventListener("click",e=>{const btn=e.target.closest("button");if(btn&&btn.id!=="soundToggle")uiClickSound()},true);
 $("copyCode").onclick=async()=>{try{await navigator.clipboard.writeText(roomCode);toast("Код скопирован")}catch{toast("Код стола: "+roomCode)}};

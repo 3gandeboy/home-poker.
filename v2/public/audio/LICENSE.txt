@@ -1,0 +1,6 @@
+Kenney Casino Audio — sound assets used by HOME POKER
+Creator: Kenney (https://kenney.nl/assets/casino-audio)
+License: CC0 1.0 Universal (public domain dedication)
+Official asset page: https://kenney.nl/assets/casino-audio
+Official license: https://creativecommons.org/publicdomain/zero/1.0/
+Files included: cardSlide1.ogg, cardPlace1.ogg, cardShuffle.ogg, chipLay1.ogg, chipsCollide1.ogg
