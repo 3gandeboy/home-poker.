@@ -620,6 +620,163 @@ body{background-image:radial-gradient(ellipse at 50% 28%,#252525 0%,#181818 58%,
 }
 @media(prefers-reduced-motion:reduce){.table-wrap .seat.turn,.card{animation:none!important;transition:none!important}}
 
+
+/* Canonical racetrack table geometry: visual-only refinement of the table and rail. */
+/* Black room */
+html,body{background:#0c0c0d!important;background-image:none!important;color:#e5e5e5!important}
+body{background:#0c0c0d!important}
+.winter-room{max-width:1040px!important;background:transparent!important}
+.table-wrap{
+ height:510px!important;
+ overflow:visible!important;
+ --seat-w:116px!important;
+ --seat-h:52px!important;
+}
+/* True stadium/racetrack silhouette, wide and shallow */
+.table-wrap>.table{
+ position:absolute!important;
+ left:4%!important;right:4%!important;
+ top:50%!important;bottom:auto!important;
+ width:92%!important;height:auto!important;
+ aspect-ratio:1.72/1!important;
+ max-height:calc(100% - 150px)!important;
+ transform:translateY(-50%)!important;
+ overflow:hidden!important;
+ border:22px solid #242424!important;
+ border-radius:999px!important;
+ background:
+   radial-gradient(ellipse at 50% 43%,#17191a 0%,#131516 55%,#101112 100%)!important;
+ box-shadow:
+   inset 0 2px 2px #ffffff1f,
+   inset 0 -3px 8px #000b,
+   inset 0 0 0 1px #080909,
+   inset 0 8px 20px #000e,
+   0 14px 28px #000d!important;
+}
+/* One quiet inner seam, no rings or texture */
+.table-wrap>.table:before{
+ content:""!important;position:absolute!important;
+ inset:0!important;border:1px solid #343738!important;
+ border-radius:999px!important;
+ box-shadow:inset 0 1px 1px #ffffff12,inset 0 -2px 3px #000a!important;
+ background:none!important;pointer-events:none!important;
+}
+.table-wrap>.table:after{
+ content:"♠　　 ♦　　 ♣　　 ♥"!important;
+ position:absolute!important;inset:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ border:0!important;border-radius:inherit!important;
+ color:#292b2c!important;opacity:.075!important;
+ font-family:Georgia,serif!important;font-size:clamp(22px,4.4vw,42px)!important;
+ letter-spacing:.12em!important;text-shadow:none!important;
+ background:radial-gradient(ellipse at 50% 40%,#ffffff08 0%,transparent 65%)!important;
+ pointer-events:none!important;
+}
+.table-wrap .center{
+ z-index:3!important;left:50%!important;top:50%!important;
+ width:78%!important;padding:4px!important;border-radius:0!important;
+ background:none!important;text-shadow:none!important;
+}
+.table-wrap .pot{
+ min-height:23px!important;padding:4px 10px!important;
+ border-radius:5px!important;background:#202223!important;
+ border:1px solid #414445!important;color:#e4e4e4!important;
+ font-size:10px!important;letter-spacing:.04em!important;
+ box-shadow:0 2px 5px #0009!important;
+}
+.table-wrap .pot-chips{height:13px!important;margin:2px auto!important}
+.table-wrap .board{gap:6px!important;min-height:54px!important;margin:5px 0!important}
+.table-wrap .board .card{
+ width:35px!important;height:49px!important;border-radius:3px!important;
+ box-shadow:0 2px 6px #000b!important;
+}
+.table-wrap .status{color:#aaa!important;font-size:9px!important;text-shadow:none!important}
+/* Compact seat plates sit around the outside edge of the rail */
+.table-wrap .seats{z-index:6!important;overflow:visible!important}
+.table-wrap .seat,
+.table-wrap .seat.me,
+.table-wrap .seat.turn,
+.table-wrap .seat.winner-seat{
+ width:var(--seat-w)!important;height:48px!important;min-height:48px!important;
+ padding:0!important;overflow:visible!important;
+ border:1px solid #3a3d3e!important;border-radius:6px!important;
+ background:linear-gradient(180deg,#292b2c,#202223)!important;
+ color:#ededed!important;box-shadow:0 4px 10px #000b,inset 0 1px #ffffff12!important;
+ animation:none!important;
+}
+.table-wrap .seat:before{content:none!important}
+.table-wrap .playerline{position:absolute!important;inset:0!important;display:block!important}
+.table-wrap .avatar{
+ position:absolute!important;left:-15px!important;top:50%!important;
+ transform:translateY(-50%)!important;width:34px!important;height:34px!important;
+ flex:0 0 34px!important;border:2px solid #777!important;
+ background:#292b2c!important;box-shadow:0 0 0 2px #202223,0 3px 8px #000b!important;
+}
+.table-wrap .seat-name{
+ position:absolute!important;left:23px!important;right:5px!important;top:7px!important;
+ max-width:none!important;padding:0!important;margin:0!important;
+ border:0!important;background:transparent!important;border-radius:0!important;
+ color:#eee!important;font-size:9px!important;font-weight:750!important;
+ text-align:left!important;text-shadow:none!important;
+}
+.table-wrap .stack{
+ position:absolute!important;left:23px!important;right:5px!important;bottom:6px!important;
+ color:#d5d5d5!important;font-size:10px!important;font-weight:850!important;
+ text-align:left!important;text-shadow:none!important;
+}
+.table-wrap .seat-meta,.table-wrap .chip-stack,.table-wrap .bet-label{display:none!important}
+.table-wrap .dealer{
+ right:-5px!important;top:-5px!important;width:16px!important;height:16px!important;
+ background:#d5d5d5!important;border:1px solid #fff!important;color:#161616!important;
+ box-shadow:0 1px 3px #0009!important;
+}
+.table-wrap .seat .cards{
+ position:absolute!important;left:50%!important;top:calc(100% + 4px)!important;
+ transform:translateX(-50%)!important;display:flex!important;gap:3px!important;
+ width:max-content!important;margin:0!important;min-height:0!important;
+}
+.table-wrap .seat .cards .card,
+.table-wrap .seat.me .cards .card,
+.table-wrap .seat:not(.me) .cards .card.back{
+ width:21px!important;height:29px!important;border-radius:2px!important;
+}
+.table-wrap .seat .card-corner b{font-size:8px!important}
+.table-wrap .seat .card-corner i{font-size:7px!important}
+.table-wrap .seat .simple-card-face{font-size:11px!important}
+.table-wrap .seat.turn{
+ border-color:#777!important;
+ box-shadow:0 0 0 2px #ffffff12,0 4px 10px #000b!important;
+}
+.table-wrap .seat.turn .avatar{border-color:#bbb!important;box-shadow:0 0 0 2px #555,0 3px 8px #000b!important}
+.table-wrap .seat.me .avatar{border-color:#999!important}
+.table-wrap .seat.winner-seat{border-color:#aaa!important;box-shadow:0 0 0 2px #ffffff15,0 4px 10px #000b!important}
+.table-wrap .winner-badge{background:#343637!important;color:#eee!important;border:1px solid #666!important;box-shadow:none!important}
+.table-wrap .seat-clock{top:-22px!important;background:#303233!important;border:1px solid #666!important;color:#eee!important;box-shadow:none!important}
+.table-wrap .seat-clock.urgent{background:#552929!important;border-color:#945!important}
+.table-wrap .action-badge,.table-wrap .seat .action-badge{
+ top:-44px!important;background:#303233!important;border:1px solid #666!important;
+ color:#eee!important;box-shadow:0 2px 5px #0009!important;
+}
+/* Remove the previous neon/gold rail treatments from older theme layers */
+@media(max-width:700px){
+ .table-wrap{height:510px!important;--seat-w:112px!important;--seat-h:48px!important}
+ .table-wrap>.table{left:4%!important;right:4%!important;width:92%!important;border-width:18px!important;max-height:calc(100% - 150px)!important}
+ .table-wrap .seat,.table-wrap .seat.me,.table-wrap .seat.turn,.table-wrap .seat.winner-seat{height:46px!important;min-height:46px!important}
+ .table-wrap .avatar{width:32px!important;height:32px!important;flex-basis:32px!important;left:-14px!important}
+ .table-wrap .seat-name{left:22px!important;top:6px!important;font-size:8px!important}
+ .table-wrap .stack{left:22px!important;bottom:5px!important;font-size:9px!important}
+ .table-wrap .board{gap:5px!important;min-height:49px!important}
+ .table-wrap .board .card{width:32px!important;height:45px!important}
+}
+@media(max-width:390px){
+ .table-wrap{height:490px!important;--seat-w:106px!important}
+ .table-wrap>.table{border-width:17px!important}
+ .table-wrap .avatar{width:30px!important;height:30px!important;flex-basis:30px!important;left:-13px!important}
+ .table-wrap .seat-name{left:20px!important;font-size:8px!important}
+ .table-wrap .stack{left:20px!important;font-size:9px!important}
+ .table-wrap .board .card{width:30px!important;height:42px!important}
+}
+
 </style>
 </head>
 <body>
@@ -937,7 +1094,7 @@ function render(state){
   const relative=(index-anchor+ordered.length)%ordered.length;
   const angle=(90+relative*360/Math.max(1,ordered.length))*Math.PI/180;
   node.style.setProperty("--seat-x",(50+38*Math.cos(angle)).toFixed(2)+"%");
-  const seatRadiusY=window.matchMedia("(max-width:700px)").matches?39:38;
+  const seatRadiusY=window.matchMedia("(max-width:700px)").matches?20:22;
   node.style.setProperty("--seat-y",(50+seatRadiusY*Math.sin(angle)).toFixed(2)+"%");
  });
  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
