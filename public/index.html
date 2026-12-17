@@ -35,7 +35,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .player .info{font-size:12px;color:#aaa;margin-top:5px}
 .table{background:radial-gradient(ellipse,#17613f,#0b3525 65%,#10251c);border:8px solid #493a26;border-radius:48%;min-height:205px;margin:20px 0;padding:25px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 35px #0008}
 .board{display:flex;justify-content:center;gap:7px;min-height:48px;flex-wrap:wrap}
-.card{background:#f7f3e9;color:#171717;border-radius:7px;width:39px;height:53px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;box-shadow:0 2px 5px #0007}
 .red{color:#c52e32}
 .mycards{display:flex;justify-content:center;gap:10px;margin:12px 0}
 .mycards .card{width:55px;height:75px;font-size:25px}
@@ -84,21 +83,17 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 #players{min-height:140px}
 #phase{color:#e9d8a8;letter-spacing:2px;font-weight:800;text-shadow:0 2px 8px #000}
 .board{gap:7px;min-height:72px;align-items:center}
-.card{position:relative;display:block;width:48px;height:68px;padding:5px 4px;border-radius:6px;background:linear-gradient(135deg,#fffdf5,#e8e1d1);color:#171717;font-size:17px;font-weight:900;box-shadow:0 5px 12px #0008,inset 0 0 0 1px #d6cebd;border:1px solid #fff}
 .card .corner{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:12px}
-.card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
 .card .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:27px}
-.card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:inherit;text-shadow:none}
 .card.red{color:#bd252c}
 .mycards{gap:0;margin:0;justify-content:center;min-height:100px;align-items:center}
 .mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px;transform:rotate(-7deg);box-shadow:0 9px 18px #0009}
-.mycards .card+ .card{transform:rotate(7deg) translateY(-2px)}
 .pot{padding:7px 15px;border-radius:18px;border:1px solid #a48a56;background:linear-gradient(180deg,#27251a,#11130e);box-shadow:0 4px 12px #0008;color:#f2d895;font-weight:800}
 .notice{color:#f3dda2;text-shadow:0 2px 8px #000}
 .actions{gap:11px}
 .actions button{border-radius:11px;min-height:48px;letter-spacing:.6px}
 .status{color:#aaa18a}
-@media(max-width:480px){.wrap{width:calc(100% - 16px)}.table{min-height:420px;padding:14px 8px;border-width:8px}.players{gap:10px 8px}.player{flex-basis:92px;min-width:80px}.player .avatar{width:58px;height:68px}.player .avatar:before{left:14px}.player .avatar .hair{left:13px}.card{width:43px;height:62px}.mycards .card{width:62px;height:87px}}
+@media(max-width:480px){.wrap{width:calc(100% - 16px)}.table{min-height:420px;padding:14px 8px;border-width:8px}.players{gap:10px 8px}.player{flex-basis:92px;min-width:80px}.player .avatar{width:58px;height:68px}.player .avatar:before{left:14px}.player .avatar .hair{left:13px}.mycards .card{width:62px;height:87px}}
 
 
 .turn-timer{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:9px auto 4px;padding:8px 15px;border:1px solid #b99a5c;border-radius:999px;background:linear-gradient(180deg,#30291c,#11150f);color:#f4d995;font-size:12px;font-weight:900;letter-spacing:1.5px;box-shadow:0 4px 12px #0008,inset 0 1px #ffffff20;text-shadow:0 1px 5px #000}
@@ -155,7 +150,6 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
   font-weight:900;
   text-shadow:none!important;
 }
-.card.red .center{color:#bd252c!important}
 .card:not(.red) .center{color:#171717!important}
 
 /* HARD OVERRIDE: player seat is layout only, never a card/box */
@@ -204,7 +198,6 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 #players .player .chip::after{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:50%;box-shadow:inset 0 1px 2px #0006}
 #players .player .bet-label{position:relative;z-index:8;display:inline-block;margin-top:1px}
 .card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:inherit!important;text-shadow:none!important}
-.card.red .center{color:#bd252c!important}
 .card:not(.red) .center{color:#171717!important}
 
 /* ACTION BADGES — compact poker speech bubbles */
@@ -288,20 +281,7 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
   border: 1px solid #76613a;
   box-shadow: 0 3px 8px #0008;
 }
-
-
-/* Targeted visual repair — keep the transparent player layout intact */
-.card,
-.mycards .card,
-.board .card{
-  opacity:1!important;filter:none!important;
-  background:linear-gradient(145deg,#fff 0%,#fffdf7 58%,#eee9df 100%)!important;
-  color:#101010!important;
-  border:1px solid #fff!important;
-  box-shadow:0 7px 15px #0009,inset 0 1px 0 #fff!important;
-}
 .card.red,.card.red .center,.card.red .corner{color:#e0182d!important}
-.card:not(.red),.card:not(.red) .center,.card:not(.red) .corner{color:#101010!important}
 .opponent-cards{display:flex;justify-content:center;gap:3px;margin:2px 0 1px;min-height:33px}
 .card-back{
   display:block;width:22px;height:31px;border-radius:4px;
