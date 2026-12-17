@@ -92,7 +92,8 @@ function startHand(table) {
     acted: [],
     lastAction: null,
     actionHistory: [],
-    winners: []
+    winners: [],
+    showdown: false
   };
   table.hand = hand;
   const firstActor = ready.length === 2 ? dealer : nextSeatPlayer(ready, bigBlindPlayer.seat, canAct);
@@ -246,6 +247,7 @@ function finishByFold(table) {
 function showdown(table) {
   const hand = table.hand;
   if (hand.status !== "playing") return;
+  hand.showdown = true;
 
   const contenders = activePlayers(table);
   const levels = [...new Set(table.players.map((player) => player.handContribution).filter((amount) => amount > 0))]
@@ -339,14 +341,14 @@ function publicTableState(table, viewerId = null) {
       id: p.id, name: p.name, seat: p.seat, stack: p.stack, isBot: Boolean(p.isBot),
       folded: Boolean(p.folded), allIn: Boolean(p.allIn),
       streetContribution: p.streetContribution || 0,
-      holeCards: p.id === viewerId ? p.holeCards : undefined
+      holeCards: p.id === viewerId || (hand && hand.showdown && !p.folded) ? p.holeCards : undefined
     })),
     hand: hand ? {
       number: hand.number, status: hand.status, street: hand.street,
       board: hand.board, pot: hand.pot, currentBet: hand.currentBet, minRaise: hand.minRaise,
       currentPlayerId: hand.currentPlayerId, dealerPlayerId: hand.dealerPlayerId,
       turnDeadlineAt: hand.turnDeadlineAt || null,
-      winners: hand.winners, lastAction: hand.lastAction,
+      winners: hand.winners, showdown: Boolean(hand.showdown), lastAction: hand.lastAction,
       actionHistory: hand.actionHistory || []
     } : null
   };
