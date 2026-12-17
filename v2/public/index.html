@@ -453,6 +453,25 @@ body{background:#071526!important;background-image:radial-gradient(ellipse at 50
  .table-wrap>.table{border-width:9px!important;box-shadow:inset 0 0 0 1px #b58b3e,inset 0 0 0 3px #090909,inset 0 0 0 5px #d1a64d,inset 0 0 0 7px #181716,inset 0 0 40px 10px #000b,0 0 0 2px #a77c32,0 0 15px 3px #d49b3b44,0 8px 0 #090909,0 16px 25px #000e!important}
 }
 
+
+/* Keep action notifications (CHECK/CALL/RAISE/etc.) in a separate row above the turn timer. */
+.table-wrap .seat{overflow:visible!important}
+.table-wrap .seat .seat-clock{
+  top:-17px!important;
+  z-index:12!important;
+}
+.table-wrap .seat .action-badge{
+  top:-48px!important;
+  z-index:20!important;
+  min-height:20px!important;
+  box-sizing:border-box!important;
+  transform:translateX(-50%)!important;
+}
+@media(max-width:700px){
+ .table-wrap .seat .seat-clock{top:-15px!important}
+ .table-wrap .seat .action-badge{top:-43px!important;min-height:18px!important;padding:4px 7px!important;font-size:8px!important}
+}
+
 </style>
 </head>
 <body>
