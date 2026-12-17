@@ -2868,6 +2868,134 @@ body:has(#game:not(.hidden)) .top{flex:0 0 auto!important;margin:0!important;pad
  #game .table-wrap #seats .seat[data-seat-side]{width:74px!important;min-width:74px!important;max-width:74px!important}
 }
 
+
+/* CARD FACE / BACK + BADGE CLEARANCE — visual-only patch; table geometry and game logic unchanged. */
+#game .table-wrap .board{gap:clamp(10px,.75vw,12px)!important}
+#game .table-wrap .board .card{
+ box-sizing:border-box!important;flex:0 0 clamp(74px,6.2vw,96px)!important;
+ width:clamp(74px,6.2vw,96px)!important;min-width:clamp(74px,6.2vw,96px)!important;
+ max-width:clamp(74px,6.2vw,96px)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:5/7!important;border-radius:7px!important;
+ overflow:hidden!important;flex-shrink:0!important;
+}
+#game .table-wrap #seats .seat[data-seat-side] .cards{gap:5px!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card{
+ box-sizing:border-box!important;flex:0 0 clamp(48px,4vw,64px)!important;
+ width:clamp(48px,4vw,64px)!important;min-width:clamp(48px,4vw,64px)!important;
+ max-width:clamp(48px,4vw,64px)!important;height:auto!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:5/7!important;border-radius:6px!important;
+ overflow:hidden!important;flex-shrink:0!important;
+}
+#game .table-wrap .board .card,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card{
+ position:relative!important;color:#18181b!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-weight:800!important;
+ background:linear-gradient(180deg,#f4f4f6 0%,#fff 100%)!important;
+ border:1px solid rgba(0,0,0,.16)!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+#game .table-wrap .board .card.red,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card.red{color:#c62828!important}
+#game .table-wrap .board .card .card-corner-top,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{
+ position:absolute!important;top:4px!important;left:5px!important;right:auto!important;bottom:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;
+ gap:1px!important;padding:0!important;margin:0!important;line-height:1!important;z-index:2!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-weight:800!important;
+}
+#game .table-wrap .board .card .card-corner-top b{font-size:clamp(16px,2vw,22px)!important;font-weight:800!important;line-height:1!important}
+#game .table-wrap .board .card .card-corner-top i{font-size:clamp(14px,1.7vw,19px)!important;font-style:normal!important;line-height:1!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{top:3px!important;left:4px!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top b{font-size:clamp(12px,1.35vw,16px)!important;font-weight:800!important}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top i{font-size:clamp(11px,1.2vw,15px)!important;font-style:normal!important}
+#game .table-wrap .board .card .card-corner-bottom,
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-bottom{display:none!important}
+#game .table-wrap .board .card .simple-card-face{
+ position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-size:clamp(34px,5.2vw,48px)!important;
+ font-weight:700!important;line-height:1!important;color:inherit!important;z-index:1!important;
+}
+#game .table-wrap #seats .seat[data-seat-side] .cards .card .simple-card-face{
+ position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ font-family:Inter,Roboto,Arial,system-ui,sans-serif!important;font-size:clamp(22px,3vw,30px)!important;
+ font-weight:700!important;line-height:1!important;color:inherit!important;z-index:1!important;
+}
+/* Matte graphite-blue card back with a restrained inset frame and central mark. */
+#game .table-wrap .card.back{
+ color:transparent!important;
+ background-color:#151e2b!important;
+ background-image:
+  repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,255,255,.075) 8px 9px,transparent 9px 17px),
+  linear-gradient(145deg,#1b2433,#121824)!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+#game .table-wrap .card.back:before{
+ content:""!important;position:absolute!important;inset:3px!important;
+ border:1px solid rgba(255,255,255,.16)!important;border-radius:2px!important;
+ pointer-events:none!important;
+}
+#game .table-wrap .card.back:after{
+ content:"♠"!important;position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;color:rgba(255,255,255,.35)!important;
+ font-family:Arial,system-ui,sans-serif!important;font-size:18px!important;line-height:1!important;
+ pointer-events:none!important;
+}
+/* Put badges in the free outer lanes, not in either player's card lane. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{
+ top:50%!important;left:auto!important;right:calc(100% + 6px)!important;transform:translateY(-50%)!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .winner-badge{
+ top:auto!important;bottom:0!important;left:calc(100% + 6px)!important;right:auto!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .seat-clock{
+ top:0!important;left:auto!important;right:calc(100% + 6px)!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="left"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="left"] .winner-badge{
+ top:auto!important;bottom:0!important;left:auto!important;right:calc(100% + 6px)!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="right"] .seat-clock{
+ top:0!important;left:calc(100% + 6px)!important;right:auto!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="right"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="right"] .winner-badge{
+ top:auto!important;bottom:0!important;left:calc(100% + 6px)!important;right:auto!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="top"] .seat-clock{
+ top:-20px!important;left:2px!important;right:auto!important;transform:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="top"] .action-badge,
+#game .table-wrap #seats .seat[data-seat-side="top"] .winner-badge{
+ top:-42px!important;bottom:auto!important;left:2px!important;right:auto!important;transform:none!important;
+}
+@media(max-width:600px){
+ #game .table-wrap .board{gap:4px!important}
+ #game .table-wrap .board .card{
+  flex:0 0 clamp(30px,8vw,42px)!important;width:clamp(30px,8vw,42px)!important;
+  min-width:clamp(30px,8vw,42px)!important;max-width:clamp(30px,8vw,42px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  border-radius:4px!important;
+ }
+ #game .table-wrap #seats .seat[data-seat-side] .cards{gap:2px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card{
+  flex:0 0 clamp(22px,5.8vw,30px)!important;width:clamp(22px,5.8vw,30px)!important;
+  min-width:clamp(22px,5.8vw,30px)!important;max-width:clamp(22px,5.8vw,30px)!important;
+  height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:5/7!important;
+  border-radius:3px!important;
+ }
+ #game .table-wrap .board .card .card-corner-top{top:3px!important;left:3px!important;gap:1px!important}
+ #game .table-wrap .board .card .card-corner-top b{font-size:clamp(11px,3.1vw,14px)!important}
+ #game .table-wrap .board .card .card-corner-top i{font-size:clamp(10px,2.8vw,13px)!important}
+ #game .table-wrap .board .card .simple-card-face{font-size:clamp(18px,5vw,24px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top{top:2px!important;left:3px!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top b{font-size:clamp(9px,2.6vw,11px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .card-corner-top i{font-size:clamp(8px,2.3vw,10px)!important}
+ #game .table-wrap #seats .seat[data-seat-side] .cards .card .simple-card-face{font-size:clamp(13px,3.4vw,17px)!important}
+ #game .table-wrap .card.back:after{font-size:12px!important}
+}
+
 </style>
 </head>
 <body>
@@ -3039,7 +3167,8 @@ function cardNode(card,back=false,delay=0,animate=false){
   const rank=String(ranks[card.rank]||card.rank);
   const suit=suits[card.suit]||"♠";
   el.setAttribute("aria-label",rank+suit);
-  el.innerHTML='<span class="card-corner card-corner-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="simple-card-face">'+suit+'</span><span class="card-corner card-corner-bottom"><b>'+rank+'</b><i>'+suit+'</i></span>';
+  // One clean corner index plus one centered suit. No rotated lower duplicate.
+  el.innerHTML='<span class="card-corner card-corner-top"><b>'+rank+'</b><i>'+suit+'</i></span><span class="simple-card-face" aria-hidden="true">'+suit+'</span>';
  }
  if(animate)el.style.animationDelay=delay+"ms";
  return el
