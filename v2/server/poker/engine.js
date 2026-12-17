@@ -200,6 +200,9 @@ function act(table, playerId, action, amount = 0) {
     const increase = target - hand.currentBet;
     const isShortAllInCall = action === "all_in" && target <= hand.currentBet;
 
+    if (!isShortAllInCall && hand.acted.includes(player.id)) {
+      throw new Error("Betting has not been reopened for this player");
+    }
     if (!canBeCalled && !isShortAllInCall) {
       throw new Error("No opponent can call this wager");
     }
