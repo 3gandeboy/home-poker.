@@ -173,8 +173,10 @@ function scheduleTurn(room) {
 
     const player = hand.players.find(p => p.id === timedPlayerId);
     hand.turnTimer = null;
+    hand.timerTurnId = null;
     if (player && !player.folded && !player.allIn) {
       handleAction(room, timedPlayerId, { action: hand.currentBet > player.bet ? 'fold' : 'check' });
+      publish(room);
     }
   }, TURN_TIME_MS);
 }
