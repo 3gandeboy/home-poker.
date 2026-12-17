@@ -399,7 +399,8 @@ function render(state){
   const relative=(index-anchor+ordered.length)%ordered.length;
   const angle=(90+relative*360/Math.max(1,ordered.length))*Math.PI/180;
   node.style.setProperty("--seat-x",(50+38*Math.cos(angle)).toFixed(2)+"%");
-  node.style.setProperty("--seat-y",(50+40*Math.sin(angle)).toFixed(2)+"%");
+  const seatRadiusY=window.matchMedia("(max-width:700px)").matches?26:32;
+  node.style.setProperty("--seat-y",(50+seatRadiusY*Math.sin(angle)).toFixed(2)+"%");
  });
  ordered.forEach((node,i)=>{if(seats.children[i]!==node)seats.insertBefore(node,seats.children[i]||null)});
  while(seats.children.length>ordered.length)seats.lastElementChild.remove();
