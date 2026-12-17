@@ -31,7 +31,9 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm --prefix v2 install --no-audit --no-fund
-      - name: Run unit tests
+      - name: Run unit and realtime integration tests
         run: npm --prefix v2 test
       - name: Verify server and engine syntax
         run: node --check v2/server/index.js && node --check v2/server/poker/engine.js
+      - name: Verify inline browser JavaScript
+        run: node v2/scripts/check-inline-js.js
