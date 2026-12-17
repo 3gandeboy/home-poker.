@@ -346,6 +346,42 @@ body:after{
   background:#070908;z-index:-1;pointer-events:none;
 }
 
+
+/* Canonical playing-card skin: one authoritative rule set */
+.card,.board .card,.mycards .card{
+  position:relative;display:block;flex:0 0 auto;
+  width:48px;height:68px;padding:5px 4px;overflow:hidden;
+  border:1px solid #fff;border-radius:6px;
+  background:linear-gradient(145deg,#fff 0%,#fffdf7 62%,#eee9df 100%)!important;
+  color:#101010!important;opacity:1!important;filter:none!important;
+  box-shadow:0 5px 12px #0009,inset 0 1px 0 #fff!important;
+  font-size:17px;font-weight:900;
+}
+.card .corner{
+  position:absolute;top:4px;left:5px;display:flex;flex-direction:column;
+  align-items:center;line-height:1;font-size:12px;font-weight:900;color:inherit;
+}
+.card .corner small{font-size:11px;line-height:1;margin-top:1px}
+.card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
+.card .center{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,serif;font-size:29px;font-weight:900;color:inherit!important;
+  text-shadow:none!important;pointer-events:none;
+}
+.card.red,.card.red .center,.card.red .corner{color:#e0182d!important}
+.card:not(.red),.card:not(.red) .center,.card:not(.red) .corner{color:#101010!important}
+.board .card{width:48px;height:68px}
+.mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px}
+.mycards .card .corner{font-size:14px}
+.mycards .card .corner small{font-size:12px}
+.mycards .card .center{font-size:36px}
+.opponent-cards .card-back{width:22px;height:31px;flex:0 0 22px}
+@media(max-width:480px){
+  .board .card{width:48px;height:68px}
+  .mycards .card{width:67px;height:94px}
+  .opponent-cards .card-back{width:22px;height:31px}
+}
+
 </style>
 </head>
 <body>
@@ -479,8 +515,8 @@ function cardHTML(card) {
     if (match) { value = match[1]; suit = match[2]; }
     else value = card.trim();
   } else {
-    value = card.value || card.rank || "";
-    suit = card.suit || "";
+    value = card.value || card.rank || card.v || "";
+    suit = card.suit || card.s || "";
   }
   const symbol = ({
     hearts:"♥", heart:"♥", h:"♥",
@@ -582,7 +618,8 @@ function render() {
   if (!room) return;
 
   const hand = room.hand || {};
-  const players = room.players || hand.players || [];
+  const liveHand = !!(hand.phase && !['waiting','showdown'].includes(hand.phase));
+  const players = liveHand ? (hand.players || []) : (room.players || hand.players || []);
   const board = hand.board || room.board || [];
   const phase = hand.phase || room.phase || "waiting";
   const currentBet = Number(hand.currentBet || 0);
@@ -596,7 +633,7 @@ function render() {
   $("players").innerHTML = players.map(player => {
     const active = player.id === hand.turnId;
     const folded = player.folded ? " · сбросил карты" : "";
-    const chips = Number(player.chips || 0);
+    const chips = Number(player.stack ?? player.chips ?? 0);
     const bet = Number(player.bet || 0);
 
     const palette = [
@@ -631,20 +668,24 @@ function render() {
   const inGame = !!hand && phase !== "waiting" && phase !== "showdown";
   const myTurn = !!(me && hand.turnId === myId && !me.folded && !me.allIn);
   const need = Math.max(0, currentBet - Number(me?.bet || 0));
+  const minRaise = Number(hand.minRaise || 20);
 
   updateTurnTimer();
   updateSeatTurnClocks();
 
+  const turnPlayer = players.find(player => player.id === hand.turnId);
   $("turnNotice").textContent = myTurn
     ? (need > 0 ? "Ваш ход — нужно добавить " + need : "Ваш ход — можно сделать чек или ставку")
     : (phase === "waiting" ? "Ожидаем начала игры" :
-       phase === "showdown" ? "Раздача завершена" : "Ожидаем ход другого игрока");
+       phase === "showdown" ? "Раздача завершена" :
+       (turnPlayer ? "Ход: " + (turnPlayer.nick || "Игрок") : "Ожидаем ход другого игрока"));
 
   $("foldBtn").disabled = !myTurn;
   $("checkBtn").disabled = !myTurn || need > 0;
   $("callBtn").disabled = !myTurn || need <= 0;
   $("callBtn").textContent = "КОЛЛ " + (need > 0 ? need : "");
   $("raiseBtn").disabled = !myTurn || !inGame;
+  $("raiseAmount").min = String(currentBet + minRaise);
   $("startBtn").disabled = players.length < 2;
   consumeLastAction(hand, phase);
 }
