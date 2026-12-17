@@ -242,3 +242,28 @@ test("a disconnected all-in player remains eligible to win the pot", () => {
   assert.equal(award.amount, 5);
   assert.equal(table.players.reduce((sum, player) => sum + player.stack, 0), 35);
 });
+
+
+test("a short all-in raise does not reopen betting for players who already acted", () => {
+  const table = createTable({ id: "short-raise", smallBlind: 5, bigBlind: 10 });
+  addPlayer(table, { id: "a", name: "A", stack: 100 });
+  addPlayer(table, { id: "b", name: "B", stack: 100 });
+  addPlayer(table, { id: "c", name: "C", stack: 35 });
+  startHand(table);
+
+  act(table, "a", "call");
+  act(table, "b", "call");
+  act(table, "c", "check");
+  assert.equal(table.hand.street, "flop");
+  assert.equal(table.hand.currentPlayerId, "b");
+
+  act(table, "b", "bet", 20);
+  act(table, "a", "call");
+  act(table, "c", "all_in");
+  assert.equal(table.hand.currentPlayerId, "a");
+  assert.throws(() => act(table, "a", "raise", 45), /not been reopened/);
+
+  act(table, "a", "call");
+  act(table, "b", "call");
+  assert.equal(table.hand.street, "turn");
+});
