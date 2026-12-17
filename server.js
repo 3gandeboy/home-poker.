@@ -128,6 +128,7 @@ function snapshot(room, viewerId) {
       pot: hand.pot,
       board: hand.board,
       currentBet: hand.currentBet,
+      minRaise: hand.minRaise || 20,
       turnId: hand.turnId,
       turnDeadline: hand.turnDeadline || null,
       turnTimeLimit: TURN_TIME_MS,
@@ -173,11 +174,7 @@ function scheduleTurn(room) {
     const player = hand.players.find(p => p.id === timedPlayerId);
     hand.turnTimer = null;
     if (player && !player.folded && !player.allIn) {
-      player.folded = true;
-      hand.lastAction = { id: ++hand.actionSeq, playerId: player.id, action: 'fold', amount: 0 };
-      hand.acted.add(player.id);
-      advance(room);
-      publish(room);
+      handleAction(room, timedPlayerId, { action: hand.currentBet > player.bet ? 'fold' : 'check' });
     }
   }, TURN_TIME_MS);
 }
@@ -234,13 +231,27 @@ function finish(room) {
   hand.pot = 0;
   hand.phase = 'showdown';
   hand.turnId = null;
+  if (hand.turnTimer) clearTimeout(hand.turnTimer);
+  hand.turnTimer = null;
+  hand.timerTurnId = null;
+  hand.turnDeadline = null;
+  // Hand players are working copies; persist their final stacks for the next hand.
+  for (const hp of hand.players) {
+    const roomPlayer = room.players.get(hp.id);
+    if (roomPlayer) roomPlayer.stack = hp.stack;
+  }
 }
 
 function nextStreet(room) {
   const hand = room.hand;
 
+  if (hand.turnTimer) clearTimeout(hand.turnTimer);
+  hand.turnTimer = null;
+  hand.timerTurnId = null;
+  hand.turnDeadline = null;
   hand.players.forEach(p => p.bet = 0);
   hand.currentBet = 0;
+  hand.minRaise = 20;
   hand.acted.clear();
 
   if (hand.phase === 'preflop') {
@@ -267,6 +278,7 @@ function nextStreet(room) {
   }
 
   hand.turnId = next.id;
+  hand.timerTurnId = null;
 }
 
 function advance(room) {
@@ -303,6 +315,79 @@ function advance(room) {
   if (next) hand.turnId = next.id;
 }
 
+function handleAction(room, playerId, data = {}) {
+  const hand = room?.hand;
+  if (!hand || hand.phase === 'showdown') return { ok: false, error: 'Нет активной раздачи.' };
+  if (hand.turnId !== playerId) return { ok: false, error: 'Сейчас ход другого игрока.' };
+
+  const player = hand.players.find(p => p.id === playerId);
+  if (!player || player.folded || player.allIn) return { ok: false, error: 'Сейчас нельзя сделать ход.' };
+
+  const need = Math.max(0, hand.currentBet - player.bet);
+  const action = String(data.action || '').toLowerCase();
+  const beforeBet = player.bet;
+  let paid = 0;
+
+  if (action === 'fold') {
+    player.folded = true;
+  } else if (action === 'check') {
+    if (need !== 0) return { ok: false, error: 'Нельзя сделать чек: сначала уравняйте ставку.' };
+  } else if (action === 'call') {
+    if (need <= 0) return { ok: false, error: 'Нет ставки для колла — используйте чек.' };
+    paid = Math.min(need, player.stack);
+    player.stack -= paid;
+    player.bet += paid;
+    hand.pot += paid;
+    player.allIn = player.stack === 0;
+  } else if (action === 'raise') {
+    const target = Number(data.amount);
+    const minRaise = Number(hand.minRaise || 20);
+    if (!Number.isFinite(target) || target < hand.currentBet + minRaise) {
+      return { ok: false, error: 'Рейз должен быть не меньше минимального повышения: ' + minRaise + '.' };
+    }
+    paid = target - player.bet;
+    if (paid <= need || paid > player.stack) {
+      return { ok: false, error: 'Недостаточно фишек для указанного рейза.' };
+    }
+    player.stack -= paid;
+    player.bet = target;
+    hand.pot += paid;
+    hand.minRaise = target - hand.currentBet;
+    hand.currentBet = target;
+    player.allIn = player.stack === 0;
+    hand.acted.clear();
+  } else if (action === 'all-in') {
+    if (player.stack <= 0) return { ok: false, error: 'Нет фишек для олл-ина.' };
+    paid = player.stack;
+    player.stack = 0;
+    player.bet += paid;
+    hand.pot += paid;
+    player.allIn = true;
+    if (player.bet > hand.currentBet) {
+      const increase = player.bet - hand.currentBet;
+      hand.currentBet = player.bet;
+      if (increase >= Number(hand.minRaise || 20)) {
+        hand.minRaise = increase;
+        hand.acted.clear();
+      }
+    }
+  } else {
+    return { ok: false, error: 'Неизвестное действие.' };
+  }
+
+  const paidAmount = player.bet - beforeBet;
+  hand.lastAction = {
+    id: ++hand.actionSeq,
+    playerId: player.id,
+    action: player.allIn ? 'all-in' : action,
+    amount: paidAmount,
+    allIn: player.allIn
+  };
+  hand.acted.add(player.id);
+  advance(room);
+  return { ok: true };
+}
+
 function startHand(room) {
   const players = [...room.players.values()]
     .filter(p => p.connected && p.stack > 0);
@@ -330,7 +415,9 @@ function startHand(room) {
 
   const deck = makeDeck();
 
-  const handPlayers = players.map(p => ({
+  // Keep the hand array in clockwise order, with the dealer at index 0.
+  const clockwisePlayers = players.slice(dealerIndex).concat(players.slice(0, dealerIndex));
+  const handPlayers = clockwisePlayers.map(p => ({
     ...p,
     bet: 0,
     folded: false,
@@ -364,6 +451,7 @@ function startHand(room) {
     board: [],
     phase: 'preflop',
     currentBet: 20,
+    minRaise: 20,
     dealerId: dealer.id,
     turnId: firstToAct?.id || null,
     acted: new Set(),
@@ -395,7 +483,7 @@ io.on('connection', socket => {
     room.players.set(socket.id, {
       id: socket.id,
       nick,
-      stack: 2000,
+      stack: 1000,
       connected: true
     });
 
@@ -424,7 +512,7 @@ io.on('connection', socket => {
     room.players.set(socket.id, {
       id: socket.id,
       nick,
-      stack: 2000,
+      stack: 1000,
       connected: true
     });
 
@@ -454,67 +542,8 @@ io.on('connection', socket => {
 
   socket.on('game:action', (data = {}, cb) => {
     const room = rooms.get(socket.data.code);
-    const hand = room?.hand;
-
-    if (!hand || hand.phase === 'showdown') {
-      return reply(cb, { error: 'Нет активной раздачи.' });
-    }
-
-    if (hand.turnId !== socket.id) {
-      return reply(cb, { error: 'Сейчас ход другого игрока.' });
-    }
-
-    const player = hand.players.find(p => p.id === socket.id);
-
-    if (!player || player.folded || player.allIn) {
-      return reply(cb, { error: 'Сейчас нельзя сделать ход.' });
-    }
-
-    const need = Math.max(0, hand.currentBet - player.bet);
-    const action = data.action;
-    const betBeforeAction = player.bet;
-
-    if (action === 'fold') {
-      player.folded = true;
-    } else if (action === 'call' || action === 'check') {
-      const paid = Math.min(need, player.stack);
-      player.stack -= paid;
-      player.bet += paid;
-      hand.pot += paid;
-      player.allIn = player.stack === 0;
-    } else if (action === 'raise') {
-      const target = Math.max(
-        hand.currentBet + 20,
-        Number(data.amount) || hand.currentBet + 20
-      );
-
-      const paid = Math.min(player.stack, target - player.bet);
-
-      if (paid <= need) {
-        return reply(cb, { error: 'Для рейза недостаточно фишек.' });
-      }
-
-      player.stack -= paid;
-      player.bet += paid;
-      hand.pot += paid;
-      hand.currentBet = player.bet;
-      player.allIn = player.stack === 0;
-      hand.acted.clear();
-    } else {
-      return reply(cb, { error: 'Неизвестное действие.' });
-    }
-
-    const paidAmount = Math.max(0, player.bet - betBeforeAction);
-    const actionName = player.allIn ? 'all-in' : action;
-    hand.lastAction = {
-      id: ++hand.actionSeq,
-      playerId: player.id,
-      action: actionName,
-      amount: paidAmount,
-      allIn: player.allIn
-    };
-    hand.acted.add(socket.id);
-    advance(room);
+    const result = handleAction(room, socket.id, data);
+    if (!result.ok) return reply(cb, { error: result.error });
     publish(room);
     reply(cb, { ok: true });
   });
