@@ -3975,6 +3975,153 @@ main, #game, #game.poker-screen, .winter-room, .table-wrap {
   #game .table-wrap #seats .seat[data-seat-side="bottom"] .chip-stack{top:-8px!important;right:calc(100% + 6px)!important}
 }
 
+
+ 
+/* FINAL ALIGNMENT HOTFIX 2026-12-17 — board row, pot flow, hero card lane and side badges. */
+/* 1. Center overlay fills the felt; board-zone is centered independently. */
+#game .table-wrap>.table>.center{
+  position:absolute!important;
+  inset:0!important;
+  left:0!important;top:0!important;right:0!important;bottom:0!important;
+  width:100%!important;height:100%!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;
+  display:block!important;
+  background:transparent!important;
+  border:0!important;border-radius:0!important;
+  z-index:20!important;
+}
+#game .table-wrap>.table>.center>.center-board-zone{
+  position:absolute!important;
+  top:47%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:12px!important;
+  width:max-content!important;max-width:70%!important;
+  height:auto!important;max-height:none!important;
+  margin:0!important;padding:0!important;
+  overflow:visible!important;
+  z-index:30!important;pointer-events:none!important;
+}
+#game .table-wrap>.table>.center>.center-board-zone>.pot{
+  position:relative!important;
+  inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:inline-flex!important;
+  align-self:center!important;
+  transform:none!important;
+  flex:0 0 auto!important;
+  margin:0!important;
+  z-index:31!important;
+  visibility:visible!important;opacity:1!important;
+  white-space:nowrap!important;
+}
+#game .table-wrap>.table>.center>.center-board-zone>.board{
+  position:relative!important;
+  inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:flex!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  align-self:center!important;
+  width:max-content!important;max-width:none!important;
+  height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;
+  gap:7px!important;
+  transform:none!important;
+  overflow:visible!important;
+}
+#game .table-wrap>.table>.center>.status{display:none!important;visibility:hidden!important}
+
+/* 2. Hero cards keep the exact cardNode() markup and board-card face design.
+      Only the hero lane is positioned/sized; board card dimensions are untouched. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"]{
+  overflow:visible!important;max-width:none!important;max-height:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"]>.hero-hole-cards,
+#game .table-wrap #seats .seat[data-seat-side="bottom"]>.cards.hero-hole-cards{
+  position:absolute!important;
+  left:50%!important;right:auto!important;top:auto!important;
+  bottom:calc(100% + 7px)!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;justify-content:center!important;
+  gap:8px!important;
+  width:max-content!important;min-width:max-content!important;max-width:none!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  transform:translateX(-50%)!important;zoom:1!important;
+  flex:0 0 auto!important;flex-shrink:0!important;
+  z-index:35!important;pointer-events:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"]>.hero-hole-cards>.hero-hole-card,
+#game .table-wrap #seats .seat[data-seat-side="bottom"]>.cards.hero-hole-cards>.hero-hole-card{
+  box-sizing:border-box!important;position:relative!important;display:block!important;
+  width:clamp(68px,5.4vw,84px)!important;
+  min-width:68px!important;max-width:84px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  aspect-ratio:5/7!important;flex:0 0 auto!important;flex-shrink:0!important;
+  transform:none!important;zoom:1!important;
+  border-radius:7px!important;overflow:hidden!important;
+}
+/* Keep rank/suit SVGs aligned like the board cards; never render a bottom index. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-top{
+  position:absolute!important;top:5px!important;left:5px!important;right:auto!important;bottom:auto!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  gap:2px!important;padding:0!important;line-height:1!important;z-index:3!important;overflow:visible!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-top b{
+  display:block!important;font-size:clamp(15px,1.35vw,19px)!important;line-height:1!important;font-weight:900!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-suit{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:1em!important;height:1em!important;flex:0 0 auto!important;line-height:1!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-suit .suit-mini{
+  display:block!important;width:.8em!important;height:.8em!important;object-fit:contain!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-center{
+  position:absolute!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+  transform:none!important;z-index:1!important;pointer-events:none!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-center .suit-main{
+  display:block!important;width:42%!important;max-width:44%!important;height:auto!important;
+  aspect-ratio:1/1!important;object-fit:contain!important;flex:0 0 auto!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-bottom{display:none!important}
+
+/* 3. Timer/action/stack badges start below the card lane, beside the hero plaque. */
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{
+  position:absolute!important;top:0!important;left:calc(100% + 8px)!important;
+  right:auto!important;bottom:auto!important;transform:none!important;z-index:40!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .action-badge{
+  position:absolute!important;top:24px!important;left:calc(100% + 8px)!important;
+  right:auto!important;bottom:auto!important;transform:none!important;z-index:40!important;
+}
+#game .table-wrap #seats .seat[data-seat-side="bottom"] .chip-stack{
+  position:absolute!important;top:0!important;right:calc(100% + 8px)!important;
+  left:auto!important;bottom:auto!important;transform:none!important;z-index:40!important;
+}
+@media(max-width:600px){
+  #game .table-wrap>.table>.center>.center-board-zone{gap:9px!important;max-width:96%!important}
+  #game .table-wrap>.table>.center>.center-board-zone>.board{gap:4px!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"]>.hero-hole-cards,
+  #game .table-wrap #seats .seat[data-seat-side="bottom"]>.cards.hero-hole-cards{
+    bottom:calc(100% + 7px)!important;gap:5px!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"]>.hero-hole-cards>.hero-hole-card,
+  #game .table-wrap #seats .seat[data-seat-side="bottom"]>.cards.hero-hole-cards>.hero-hole-card{
+    width:clamp(44px,11vw,56px)!important;min-width:44px!important;max-width:56px!important;
+  }
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-top{top:3px!important;left:3px!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-top b{font-size:13px!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .hero-hole-card .card-corner-suit .suit-mini{width:10px!important;height:10px!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .seat-clock{top:0!important;left:calc(100% + 6px)!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .action-badge{top:22px!important;left:calc(100% + 6px)!important}
+  #game .table-wrap #seats .seat[data-seat-side="bottom"] .chip-stack{top:0!important;right:calc(100% + 6px)!important}
+}
+
 </style>
 </head>
 <body>
