@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createTable, addPlayer, startHand, act, disconnectPlayer } = require("./engine");
+const { createTable, addPlayer, startHand, act, disconnectPlayer, publicTableState } = require("./engine");
 
 test("creates a private table and deals a hand to seated players", () => {
   const table = createTable({ id: "room1", smallBlind: 5, bigBlind: 10 });
@@ -33,6 +33,9 @@ test("fold awards the pot to the last remaining player", () => {
   act(table, actor, "fold");
   assert.equal(table.hand.status, "complete");
   assert.equal(other.stack, before + 15);
+  assert.equal(table.hand.showdown, false);
+  const stateForWinner = publicTableState(table, other.id);
+  assert.equal(stateForWinner.players.find((player) => player.id === actor).holeCards, undefined);
 });
 
 test("allows a short all-in call that does not cover the big blind", () => {
@@ -175,6 +178,7 @@ test("public table state does not expose another player's hole cards", () => {
   assert.equal(a.holeCards.length, 2);
   assert.equal(b.holeCards, undefined);
   assert.equal(JSON.stringify(stateForA).includes(JSON.stringify(table.players.find((player) => player.id === "b").holeCards)), false);
+  assert.equal(stateForA.hand.showdown, false);
 });
 
 
@@ -203,7 +207,12 @@ test("side pots are awarded only to eligible players and odd chips go clockwise"
   act(table, "c", "fold");
 
   assert.equal(table.hand.status, "complete");
+  assert.equal(table.hand.showdown, true);
   assert.equal(table.hand.pot, 0);
+  const stateForA = publicTableState(table, "a");
+  assert.deepEqual(stateForA.players.find((player) => player.id === "b").holeCards,
+    table.players.find((player) => player.id === "b").holeCards);
+  assert.equal(stateForA.players.find((player) => player.id === "c").holeCards, undefined);
   const awards = Object.fromEntries(table.hand.winners.map((winner) => [winner.playerId, winner.amount]));
   assert.equal(awards.b, 8);
   assert.equal(awards.a, 7);
