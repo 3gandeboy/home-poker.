@@ -158,6 +158,55 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .card.red .center{color:#bd252c!important}
 .card:not(.red) .center{color:#171717!important}
 
+/* HARD OVERRIDE: player seat is layout only, never a card/box */
+#players .player,
+#players .player.active,
+#players .player.current-turn,
+#players .player.is-active,
+#players .seat,#players .player-seat,#players .player-slot,
+#players .player-box,#players .player-area,#players .player-wrap{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:0!important;
+  width:auto!important;
+  height:auto!important;
+  min-height:0!important;
+  border-radius:0!important;
+}
+#players .player::before,#players .player::after,
+#players .player.active::before,#players .player.active::after,
+#players .seat::before,#players .seat::after,
+#players .player-seat::before,#players .player-seat::after,
+#players .player-slot::before,#players .player-slot::after,
+#players .player-box::before,#players .player-box::after,
+#players .player-area::before,#players .player-area::after,
+#players .player-wrap::before,#players .player-wrap::after{
+  content:none!important;display:none!important;
+}
+#players .player.active{border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
+#players .player.active .avatar{box-shadow:0 0 0 2px #f4d88b,0 0 17px 5px #e6bd5d77,0 8px 14px #0009!important}
+#players .player .name,#players .player .info{width:max-content;max-width:110px}
+#players .player .bet-stack{position:relative;z-index:8;display:flex!important;align-items:flex-end;justify-content:center;gap:3px;height:34px;margin:3px 0 0;overflow:visible}
+#players .player .chip{
+  position:relative;display:block!important;flex:0 0 27px;width:27px;height:27px;
+  border-radius:50%;border:3px dashed #f8edcf;
+  background:radial-gradient(circle at 35% 28%,#f7a1a1 0 8%,#bd3434 34%,#741919 72%,#3b0d0d 100%);
+  box-shadow:0 2px 0 #3b1111,0 4px 0 #8e2525,0 6px 0 #0009,inset 0 1px 3px #fff8;
+}
+#players .player .chip:nth-child(2){background:radial-gradient(circle at 35% 28%,#fff 0 8%,#b5b2a7 35%,#65635b 75%,#302f2a 100%)}
+#players .player .chip:nth-child(3){background:radial-gradient(circle at 35% 28%,#9ce0b7 0 8%,#258354 35%,#105033 75%,#082719 100%)}
+#players .player .chip::after{content:"";position:absolute;inset:5px;border:1px solid #fff8;border-radius:50%;box-shadow:inset 0 1px 2px #0006}
+#players .player .bet-label{position:relative;z-index:8;display:inline-block;margin-top:1px}
+.card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:inherit!important;text-shadow:none!important}
+.card.red .center{color:#bd252c!important}
+.card:not(.red) .center{color:#171717!important}
+
 /* ACTION BADGES — compact poker speech bubbles */
 .player{overflow:visible}
 .action-badge{
@@ -311,24 +360,31 @@ function showHome() {
 
 function cardHTML(card) {
   if (!card) return "";
-  const value = typeof card === "string" ? card : (card.value || card.rank || "");
-  const suit = typeof card === "string" ? "" : (card.suit || "");
+  let value = "";
+  let suit = "";
+  if (typeof card === "string") {
+    const match = card.trim().match(/^(10|[2-9]|[AJQK])\s*([♠♥♦♣])$/i);
+    if (match) { value = match[1]; suit = match[2]; }
+    else value = card.trim();
+  } else {
+    value = card.value || card.rank || "";
+    suit = card.suit || "";
+  }
   const symbol = ({
     hearts:"♥", heart:"♥", h:"♥",
     diamonds:"♦", diamond:"♦", d:"♦",
     clubs:"♣", club:"♣", c:"♣",
     spades:"♠", spade:"♠", s:"♠"
   })[String(suit).toLowerCase()] || suit;
-
   const red = symbol === "♥" || symbol === "♦";
   const rank = String(value).toUpperCase();
   const face = ["J","Q","K","A"].includes(rank);
+  const center = rank === "A" ? symbol : (["J","Q","K"].includes(rank) ? rank : symbol);
   return '<div class="card '+(red ? "red " : "")+(face ? "face" : "")+'">'+
     '<span class="corner">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span>'+
-    '<span class="center">'+escapeHTML(symbol)+'</span>'+
+    '<span class="center">'+escapeHTML(center)+'</span>'+
     '<span class="corner bottom">'+escapeHTML(rank)+'<small>'+escapeHTML(symbol)+'</small></span></div>';
 }
-
 
 const actionBadgeTimers = new Map();
 let lastActionKey = null;
