@@ -71,7 +71,7 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .player .name{position:relative;z-index:4;font-size:12px;max-width:110px;padding:5px 9px;border-radius:8px;background:linear-gradient(180deg,#25251f,#10120f);border:1px solid #76613a;color:#f1dfb1;box-shadow:0 3px 8px #0008;overflow-wrap:anywhere}
 .player .info{position:relative;z-index:4;margin:0;padding:3px 7px;border-radius:6px;background:#090d0be8;color:#d5c9a8;font-size:10px;line-height:1.35}
 .player.active .avatar{box-shadow:0 0 0 2px #f4d88b,0 0 17px 5px #e6bd5d77,0 8px 14px #0009}
-.player.active .name{border-color:#e9cb7b;box-shadow:0 0 12px #d7b45b55,0 3px 8px #0008}
+.player.active .name{border-color:#76613a;box-shadow:0 3px 8px #0008}
 .player .bet-stack{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:27px;margin-top:1px}
 .chip{width:24px;height:8px;border-radius:50%;border:2px dashed #f8f0dc;background:linear-gradient(90deg,#b92d2d,#7b1717);box-shadow:0 2px 0 #4b1111,0 4px 0 #d9d0b6,0 6px 0 #7e1717,0 8px 5px #0009}
 .chip:nth-child(2){background:linear-gradient(90deg,#e5e0d1,#9b978d);box-shadow:0 2px 0 #68645b,0 4px 0 #eee9dc,0 6px 0 #77736a,0 8px 5px #0009}
@@ -88,7 +88,7 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .card .corner{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;align-items:center;line-height:1;font-size:12px}
 .card .corner.bottom{top:auto;left:auto;right:5px;bottom:4px;transform:rotate(180deg)}
 .card .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:27px}
-.card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:#b38a45;text-shadow:1px 1px #fff}
+.card.face .center{font-family:Georgia,serif;font-size:30px;font-weight:900;color:inherit;text-shadow:none}
 .card.red{color:#bd252c}
 .mycards{gap:0;margin:0;justify-content:center;min-height:100px;align-items:center}
 .mycards .card{width:67px;height:94px;font-size:25px;margin:0 -4px;transform:rotate(-7deg);box-shadow:0 9px 18px #0009}
@@ -106,6 +106,57 @@ button:active{transform:translateY(2px);box-shadow:0 2px 0 #71552e}
 .turn-timer.urgent{border-color:#b94d42;color:#ffb1a6}
 .turn-timer.urgent:before{background:#ff6557;box-shadow:0 0 9px #ff6557}
 
+
+/* PLAYER CONTAINER RESET — no rectangular seat plates */
+.seat,.player,.player-seat,.player-slot,.player-box,.player-area,.player-wrap,
+.players > .seat,.players > .player,.players > .player-seat,.players > .player-slot,
+.players > .player-box,.players > .player-area,.players > .player-wrap{
+  background:transparent!important;
+  background-color:transparent!important;
+  border:none!important;
+  outline:none!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  width:auto!important;
+  height:auto!important;
+  padding:0!important;
+}
+.seat::before,.seat::after,.player::before,.player::after,
+.player-seat::before,.player-seat::after,.player-slot::before,.player-slot::after,
+.player-box::before,.player-box::after,.player-area::before,.player-area::after,
+.player-wrap::before,.player-wrap::after{
+  content:none!important;
+  display:none!important;
+}
+.player.active,.player.current-turn,.player.is-active,
+.seat.active,.seat.current-turn,.seat.is-active,
+.player-seat.active,.player-slot.active,.player-box.active,.player-area.active,.player-wrap.active{
+  background:transparent!important;
+  border:none!important;
+  outline:none!important;
+  box-shadow:none!important;
+}
+/* Turn highlight belongs to the avatar only; name plaque stays neutral */
+.player.active .name,.player.current-turn .name,.player.is-active .name{
+  border-color:#76613a!important;
+  box-shadow:0 3px 8px #0008!important;
+}
+/* Bets stay on the felt, below the compact player label */
+.player .bet-stack,.player .bet-label{position:relative;z-index:6}
+.player .bet-stack{display:flex;visibility:visible;opacity:1}
+.player .chip{flex:0 0 24px}
+
+/* Classic card faces: no gold crests, shields, or emblems */
+.card.face .center{
+  color:inherit!important;
+  font-family:Georgia,serif;
+  font-size:30px;
+  font-weight:900;
+  text-shadow:none!important;
+}
+.card.red .center{color:#bd252c!important}
+.card:not(.red) .center{color:#171717!important}
 
 /* ACTION BADGES — compact poker speech bubbles */
 .player{overflow:visible}
