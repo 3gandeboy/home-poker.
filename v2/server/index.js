@@ -12,6 +12,14 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
     return res.end(JSON.stringify({ ok: true, app: "HOME POKER", version: "2.0.0" }));
   }
+  if (req.method === "GET" && pathname === "/room-background.avif") {
+    res.writeHead(200, {
+      "content-type": "image/avif",
+      "cache-control": "public, max-age=31536000, immutable",
+      "x-content-type-options": "nosniff"
+    });
+    return res.end(fs.readFileSync(path.join(__dirname, "../public/room-background.avif")));
+  }
   if (req.method === "GET" && (pathname === "/" || pathname === "/index.html")) {
     res.writeHead(200, {
       "content-type": "text/html; charset=utf-8",
