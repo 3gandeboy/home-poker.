@@ -4321,6 +4321,13 @@ main,#lobby,#game{position:relative;z-index:1}
  }
 }
 </style>
+
+<style id="home-poker-photo-room-background">
+html,body{background:#21180f!important;}
+body{background-image:none!important;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("/room-background.avif")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;}
+main,#lobby,#game{position:relative;z-index:1;}
+</style>
 </head>
 <body>
 <main>
