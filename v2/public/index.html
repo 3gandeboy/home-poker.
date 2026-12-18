@@ -4328,6 +4328,36 @@ body{background-image:none!important;}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("/room-background.avif")!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;}
 main,#lobby,#game{position:relative;z-index:1;}
 </style>
+
+<style id="home-poker-exact-photo-bg-final">
+/* The supplied room photo is the real page background on both lobby and table screens. */
+html{
+ background:#24180f!important;
+}
+body{
+ background-color:#24180f!important;
+ background-image:url("/room-background.avif?v=aca7b226")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ background-attachment:fixed!important;
+}
+/* Disable earlier illustrative pseudo-backgrounds so the uploaded photo is not covered. */
+body::before,body::after,#game::before,#game::after{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+}
+/* Transparent wrappers let the same photo show through in the lobby and in-game. */
+main,#lobby,#game,.winter-room,.table-wrap{
+ background-color:transparent!important;
+ background-image:none!important;
+}
+#game>.club-roomline,#game>.club-bottom{
+ background-color:rgba(18,22,20,.58)!important;
+}
+</style>
+
 </head>
 <body>
 <main>
